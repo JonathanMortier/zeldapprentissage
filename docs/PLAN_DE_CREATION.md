@@ -337,7 +337,7 @@ Projet Godot ├──────────────► Application iOS / 
 - Clavier virtuel à éviter dans les énigmes de français : préférer des **lettres ou mots à placer** (étiquettes) plutôt que la saisie libre.
 
 ### Écrans et orientation
-- **Mode paysage** obligatoire (la vue isométrique s'y prête mieux).
+- **Mode paysage** obligatoire pour le jeu (la vue isométrique s'y prête mieux). **Exception : l'espace parents** peut passer en **portrait sur téléphone**, plus naturel pour lire un tableau de bord (voir la maquette).
 - Interface **adaptative** : du petit smartphone (≈ 5,5") à la grande tablette et à l'écran d'ordinateur. Tester tôt sur un petit téléphone, c'est là que les textes deviennent illisibles.
 - Respect des **zones de sécurité** (encoche, coins arrondis, barre de navigation).
 - Sur le web : bouton plein écran et message « tourne ton téléphone » en mode portrait.
