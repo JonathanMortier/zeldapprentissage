@@ -1,6 +1,6 @@
 # Plan de création — Jeu d'aventure éducatif en vue isométrique
 
-> Document de travail — version 1 (21/12/2026)
+> Document de travail — version 2 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
 > Nom de code provisoire : **« Les Gardiens du Savoir »**
 
 ---
@@ -170,7 +170,7 @@ Toutes les fiches doivent être **relues par une personne qualifiée** (enseigna
 - **Voix off** sur tous les textes (indispensable pour cycles 1-2 et pour les enfants dyslexiques).
 - **Police adaptée** à la dyslexie (option), taille de texte réglable, contraste élevé.
 - **Mode daltonien** (les énigmes ne doivent jamais reposer uniquement sur la couleur).
-- Commandes simples : **tactile** (tablette), clavier/souris, manette.
+- Commandes simples, **pensées d'abord pour le tactile** (téléphone, tablette), puis clavier/souris dans le navigateur (voir §9 bis).
 - Pas de limite de temps stressante dans les énigmes (ou option pour la désactiver).
 - Représentation variée des personnages (filles/garçons, origines, handicaps).
 
@@ -180,13 +180,13 @@ Toutes les fiches doivent être **relues par une personne qualifiée** (enseigna
 
 | Sujet | Recommandation | Pourquoi |
 |---|---|---|
-| Moteur | **Godot 4** | Gratuit et open source, très bon support des tilemaps isométriques, export PC / Mac / Linux / Android / iOS / Web, idéal pour la 2D. |
-| Alternative web | Phaser 3 (JavaScript) | Si l'on veut un jeu 100 % navigateur dès le départ. |
+| Plateformes cibles | **Mobile (smartphone + tablette, Android et iOS) + navigateur web** | Une seule base de code pour les trois cibles (voir §9 bis). PC en bonus via le navigateur. |
+| Moteur | **Godot 4**, langage **GDScript**, rendu **« Compatibility »** (WebGL 2) | Gratuit et open source, très bon support des tilemaps isométriques, exporte la même base de code en application Android, iOS et en version Web. Le rendu « Compatibility » est celui qui fonctionne partout, y compris dans les navigateurs mobiles. |
+| Alternative | Phaser 3 (JavaScript) + Capacitor pour les stores | Option si la version web devient *la* priorité absolue (chargement quasi instantané), au prix d'un outillage d'édition de niveaux moins intégré (éditeur externe Tiled). |
 | Style graphique | **2D pixel art isométrique** ou 2D illustré | Coût de production maîtrisé, rendu chaleureux. La 3D isométrique (Godot 3D ou Unity) est possible mais bien plus coûteuse. |
 | Contenu éducatif | **Fichiers de données** (JSON/YAML) séparés du code | Les enseignants / rédacteurs peuvent ajouter des énigmes et des fiches sans toucher au code. |
-| Sauvegarde | Locale (hors ligne) d'abord, synchronisation cloud ensuite | Fonctionne sans Internet, plus simple pour la protection des données. |
-| Voix | Comédiens pour le récit + synthèse vocale de qualité pour les énigmes générées | Les énigmes aléatoires ne peuvent pas toutes être enregistrées. |
-| Plateformes cibles | **Tablette + PC** en priorité | Ce sont les appareils les plus utilisés par les enfants à la maison et à l'école. |
+| Sauvegarde | Locale (hors ligne) d'abord, synchronisation cloud ensuite | Fonctionne sans Internet, plus simple pour la protection des données. Sur le web, voir la mise en garde du §9 bis. |
+| Voix | Comédiens pour le récit + voix pré-générées pour les énigmes | Les énigmes aléatoires ne peuvent pas toutes être enregistrées par des comédiens : on pré-génère les fragments audio (nombres, mots) plutôt que de compter sur la synthèse vocale de l'appareil, très inégale selon les téléphones et navigateurs. |
 
 ### Architecture logicielle (simplifiée)
 ```
@@ -202,6 +202,66 @@ Toutes les fiches doivent être **relues par une personne qualifiée** (enseigna
 ```
 
 L'idée clé : un **gabarit d'énigme** (ex : « pont à poids ») + des **données** (cible = 24, blocs = [3, 4, 6, 8], compétence = `MATH-C3-CM1-MULT-02`) = une énigme. On peut ainsi produire des centaines d'énigmes avec une dizaine de gabarits.
+
+---
+
+## 9 bis. Mobile et navigateur web : contraintes et choix
+
+Viser le mobile **et** le web change plusieurs décisions dès le départ. Mieux vaut les intégrer dès le prototype que les découvrir à la fin.
+
+### Une seule base de code, trois sorties
+```
+            ┌──────────────► Application Android (Google Play)
+Projet Godot ├──────────────► Application iOS / iPadOS (App Store)
+            └──────────────► Version Web (WebAssembly + WebGL 2), jouable sur ordinateur, tablette et téléphone
+```
+- Le code, les scènes et le contenu sont **communs**. Seuls quelques réglages diffèrent par plateforme (sauvegarde, achats, liens externes).
+- **GDScript** et pas C# : dans Godot 4, les projets C# ne s'exportent pas vers le web.
+- Utiliser l'export web **sans multithreading** (disponible depuis Godot 4.3) : il évite les réglages serveur spéciaux (en-têtes « cross-origin isolation ») et fonctionne mieux sur Safari / iPhone.
+- Ces points techniques évoluent vite : **les revérifier sur la version de Godot en vigueur** au lancement du prototype.
+
+### Commandes tactiles (priorité n° 1)
+- Le jeu doit être **conçu d'abord pour le doigt**, la souris et le clavier venant en complément.
+- Déplacement : **toucher l'endroit où aller** (le héros s'y rend tout seul), ou joystick virtuel en option pour les plus grands.
+- Actions : 1 à 3 gros boutons contextuels maximum (« parler », « utiliser le pouvoir », « attaquer »).
+- Énigmes : **glisser-déposer** et gros boutons. Zones tactiles d'au moins ~1 cm (environ 48 px) : les doigts d'enfant sont moins précis.
+- Pas de gestes compliqués (double appui, appui long caché, pincement obligatoire).
+- Clavier virtuel à éviter dans les énigmes de français : préférer des **lettres ou mots à placer** (étiquettes) plutôt que la saisie libre.
+
+### Écrans et orientation
+- **Mode paysage** obligatoire (la vue isométrique s'y prête mieux).
+- Interface **adaptative** : du petit smartphone (≈ 5,5") à la grande tablette et à l'écran d'ordinateur. Tester tôt sur un petit téléphone, c'est là que les textes deviennent illisibles.
+- Respect des **zones de sécurité** (encoche, coins arrondis, barre de navigation).
+- Sur le web : bouton plein écran et message « tourne ton téléphone » en mode portrait.
+
+### Performances et taille de téléchargement
+- Cible : **téléphones et tablettes d'entrée de gamme de 4-5 ans**, souvent ceux qu'on laisse aux enfants.
+- Budget à respecter : 60 images/s visées, 30 minimum ; mémoire limitée ; peu d'effets lumineux coûteux.
+- La 2D isométrique (sprites, tilemaps) est un **atout** ici : bien plus légère que la 3D.
+- **Version web** : le moteur seul pèse plusieurs Mo. Il faut donc :
+  - un **premier chargement léger** (écran titre + première zone), puis le reste chargé **île par île** en arrière-plan ;
+  - des images compressées et un audio en format compressé (Ogg) ;
+  - un **écran de chargement animé** (avec Plume) pour que l'attente passe bien.
+- **Mobile natif** : viser une application de moins de ~150 Mo au départ, avec téléchargement des îles supplémentaires si nécessaire.
+
+### Audio
+- Les navigateurs (surtout sur iPhone) **bloquent le son tant que l'utilisateur n'a pas touché l'écran** : prévoir un écran « Touche pour commencer » avant toute musique ou voix off.
+- La voix off étant essentielle (enfants non lecteurs), elle doit être testée sur Safari iOS et Chrome Android dès le prototype.
+
+### Sauvegarde et hors-ligne
+- **Applications mobiles** : sauvegarde locale fiable, le jeu fonctionne sans réseau.
+- **Navigateur** : la sauvegarde est stockée dans le navigateur, qui peut l'**effacer** (navigation privée, nettoyage des données, Safari qui supprime les données de sites peu visités). Parades :
+  - proposer un **compte famille optionnel** avec synchronisation (même progression sur la tablette et sur l'ordinateur) ;
+  - ou, sans compte, un **code de sauvegarde** à recopier ou un fichier de sauvegarde à exporter ;
+  - avertir clairement les parents dans l'espace parents.
+- Option : rendre la version web **installable** (application web progressive, « Ajouter à l'écran d'accueil ») et jouable hors ligne après le premier chargement.
+
+### Distribution
+- **Web** : hébergement statique simple (aucun serveur de jeu nécessaire), sur un nom de domaine propre au jeu. Pratique pour les écoles : un simple lien, rien à installer.
+- **Google Play** : programme « Familles » de Google (règles strictes pour les applications destinées aux enfants : publicité, données, contenus).
+- **App Store** : catégorie « Enfants » d'Apple, qui impose notamment l'absence de publicité et de pistage par des tiers, et une **barrière parentale** avant tout lien externe, achat ou demande d'autorisation.
+- Prévoir les **comptes développeur** (Google : frais uniques ; Apple : abonnement annuel) et un **Mac** pour compiler et publier la version iOS.
+- Le modèle économique du §13 doit être compatible avec les deux stores : sur mobile, un achat de contenu doit passer par le système de paiement du store (avec sa commission). La version web peut proposer l'achat directement.
 
 ---
 
@@ -239,7 +299,9 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - Choisir le moteur (Godot 4 recommandé) et le style graphique (planches d'ambiance).
 
 ### Phase 1 — Prototype jouable (1-2 mois)
-- Déplacement isométrique du héros, caméra, collisions, une petite zone.
+- Déplacement isométrique du héros **au toucher** (et à la souris), caméra, collisions, une petite zone.
+- **Export web dès la première semaine**, mis en ligne sur une page privée : chaque version se teste immédiatement sur téléphone, tablette et ordinateur, sans installation.
+- Test régulier sur **un vieux téléphone Android, un iPhone/iPad (Safari) et un ordinateur** : performances, son, lisibilité des textes.
 - **3 gabarits d'énigmes** (ex : pont à poids, serrure des accords, frise chronologique).
 - Dialogues avec Plume, système d'indices gradués.
 - Objectif : **tester avec 5 à 10 enfants**. Questions clés : est-ce amusant ? les énigmes sont-elles comprises ? l'enfant veut-il continuer ?
@@ -250,17 +312,21 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - Moteur adaptatif v1, sauvegarde locale, 10-15 fiches culturelles, musée.
 - Espace parents v1 (profil, classe, temps de jeu, compétences).
 - Voix off, options d'accessibilité de base.
+- Chargement progressif de la version web, sauvegarde web avec code/fichier d'export.
+- Premières versions **Android** (test interne Google Play) et **iOS** (TestFlight).
 - **Durée de jeu visée : 2 à 3 heures.**
 
 ### Phase 3 — Bêta (4-6 mois)
 - 3-4 îles, couverture CM1-CM2 en maths, français, sciences, histoire-géo.
 - Tests élargis (familles, une ou deux classes).
 - Équilibrage de la difficulté grâce aux données de jeu (anonymisées).
-- Version tablette.
+- Bêta publique **web** + bêtas mobiles (test fermé Google Play, TestFlight).
+- Compte famille optionnel et synchronisation entre appareils.
+- Préparation des dossiers stores (programme Familles de Google, catégorie Enfants d'Apple).
 
 ### Phase 4 — Lancement (v1.0)
 - Toutes les îles pour le cycle 3, mode enseignant de base.
-- Distribution : stores mobiles, PC (Steam / itch.io), éventuellement version web.
+- Distribution simultanée : **Google Play, App Store et site web** (le web servant aussi de démo gratuite et d'accès pour les écoles).
 
 ### Phase 5 — Extensions
 - Contenus cycle 2 puis cycle 4 (mêmes îles, nouvelles énigmes et nouvelles zones).
@@ -298,6 +364,9 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 | Coût de production du contenu | Gabarits d'énigmes + données, outil d'édition de contenu. |
 | Trop ambitieux pour démarrer | Commencer par **une île, un niveau (CM1), deux matières**. |
 | Données des enfants | Hors ligne par défaut, collecte minimale, conformité RGPD dès la conception. |
+| Jeu lent ou trop lourd sur mobile / dans le navigateur | 2D légère, chargement île par île, tests hebdomadaires sur appareils modestes dès le prototype. |
+| Perte de sauvegarde dans le navigateur | Compte famille optionnel, code ou fichier de sauvegarde, avertissement aux parents. |
+| Refus de publication sur les stores | Lire les règles « enfants » de Google et d'Apple dès la phase 0 ; ni publicité ni pistage tiers ; barrière parentale. |
 | Ressemblance trop forte avec un jeu existant | Univers, personnages, graphismes et musique originaux dès les premières planches. |
 
 ---
@@ -307,4 +376,5 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 1. Valider ce plan et le public prioritaire (cycle 3 / CM1 ?).
 2. Choisir le nom définitif et le style graphique (je peux proposer des planches d'ambiance).
 3. Construire le tableur des compétences CM1 maths + français.
-4. Lancer le **prototype Godot** : une zone isométrique, le héros, Plume, et les 3 premiers gabarits d'énigmes.
+4. Lancer le **prototype Godot** : une zone isométrique jouable au doigt, le héros, Plume, et les 3 premiers gabarits d'énigmes, publié en version web dès le départ pour être testé sur téléphone et tablette.
+5. Ouvrir les comptes développeur Google Play et Apple (et prévoir l'accès à un Mac pour iOS).
