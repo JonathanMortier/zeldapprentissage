@@ -1,6 +1,6 @@
 # Plan de création — Jeu d'aventure éducatif en vue isométrique
 
-> Document de travail — version 3 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
+> Document de travail — version 4 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
 > Nom de code provisoire : **« Les Gardiens du Savoir »**
 
 ---
@@ -203,9 +203,73 @@ Dans le navigateur, un enfant débrouillard pourrait effacer les données du sit
 - Le jeu peut **suggérer** un changement (« Lina réussit presque tout en CM1 : passer au CM2 ? »), mais seul le parent décide, avec son code.
 - Un rappel automatique à la **rentrée scolaire** propose au parent de passer à la classe suivante.
 
-### 7.7 Autres fonctions de l'espace parents
-- **Tableau de bord** : temps de jeu, compétences travaillées, points forts, points à renforcer, présentés par discipline et en lien avec le programme.
-- **Contrôle du temps d'écran** : durée maximale par session/jour, fin de session « douce » (le jeu trouve un point d'arrêt naturel).
+### 7.7 Tableau de bord avec graphiques
+
+L'objectif : en **30 secondes**, le parent sait combien de temps son enfant a joué, s'il progresse, et dans quels domaines. Le détail reste accessible pour ceux qui veulent creuser.
+
+#### Écran d'accueil du tableau de bord (un enfant à la fois)
+```
+┌──────────────────────────────────────────────────────────────┐
+│ Lina · CM1            [ 7 jours | 4 semaines | Année ]       │
+├──────────────────────────────────────────────────────────────┤
+│ « Cette semaine, Lina a joué 2 h 10, dont 1 h 05 d'énigmes.  │
+│   Elle progresse nettement en fractions. L'accord du verbe   │
+│   avec le sujet est encore fragile. »                        │
+├──────────────┬──────────────┬──────────────┬─────────────────┤
+│ Temps de jeu │ Énigmes      │ Compétences  │ Compétences     │
+│ 2 h 10       │ réussies     │ acquises     │ en progrès      │
+│ ▲ +20 min    │ 84 %         │ 12 (+3)      │ 5               │
+├──────────────┴──────────────┴──────────────┴─────────────────┤
+│ ① Temps de jeu par jour         ② Niveau par domaine          │
+│ ③ Évolution dans le temps       ④ Points forts / à renforcer  │
+└──────────────────────────────────────────────────────────────┘
+```
+
+#### ① Temps de jeu par jour — histogramme
+- Une barre par jour (vue 7 jours) ou par semaine (vue 4 semaines / année).
+- Chaque barre est découpée en deux : **temps d'énigmes** (apprentissage) et **temps d'exploration / aventure**. Les parents voient ainsi la part réellement consacrée à apprendre.
+- Une **ligne horizontale** montre la limite de temps fixée par le parent.
+- Au toucher d'une barre : détail du jour (heures des sessions, matières travaillées).
+
+#### ② Niveau par domaine — barres horizontales
+- Une barre par discipline (Français, Maths, Sciences, Histoire-géo, Anglais…), longueur = **niveau de maîtrise** actuel.
+- Toucher une discipline la **déplie** en domaines du programme (ex. Maths → Nombres, Calcul, Géométrie, Grandeurs et mesures), puis en compétences.
+- Repère visuel : la zone des **« attendus de fin d'année »** du programme pour la classe choisie. On compare l'enfant **au programme**, jamais aux autres enfants.
+- Pas de graphique « radar » (en toile d'araignée) : joli mais difficile à lire et à comparer.
+
+#### ③ Évolution dans le temps — courbes
+- Une courbe par discipline montrant l'évolution du niveau de maîtrise semaine après semaine : c'est le graphique qui répond à « **est-ce qu'il s'améliore ?** ».
+- Par défaut, 2 ou 3 disciplines affichées à la fois pour rester lisible ; le parent choisit lesquelles.
+- Des **repères** sur la courbe : « île des Nombres terminée », « passage en CM2 ».
+
+#### ④ Points forts et points à renforcer — listes plutôt que graphique
+- **3 réussites** récentes (« Maîtrise maintenant les tables de 6 à 9 »).
+- **3 compétences à travailler**, chacune avec une idée simple d'activité hors écran (« Faire les courses ensemble et calculer la monnaie »).
+- Un mot sur les **efforts** (énigmes recommencées jusqu'à la réussite), pas seulement sur les résultats.
+
+#### Règles de présentation
+- **Langage simple**, pas de jargon : « acquis », « en cours », « à découvrir » plutôt qu'un pourcentage brut seul.
+- **Pas d'alarme sur peu de données** : en dessous d'un certain nombre d'énigmes, le jeu affiche « pas encore assez d'informations » au lieu d'un niveau trompeur.
+- **Résumé écrit en tête** de page, généré automatiquement à partir des chiffres, pour les parents qui ne lisent pas les graphiques.
+- **Pas de comparaison entre frères et sœurs** ni de classement.
+- Lisible pour tous : couleurs + libellés (jamais la couleur seule), lisible sur un petit téléphone, en mode clair et sombre.
+- L'enfant **n'a pas accès** à ces graphiques (ils sont derrière le code parent) ; il voit seulement ses badges et sa progression dans le jeu, toujours présentés positivement.
+
+#### Comment les chiffres sont calculés
+- Le jeu enregistre pour chaque énigme : date et heure, compétence(s), réussite ou non, nombre d'indices utilisés, durée. Il enregistre aussi le début et la fin de chaque session.
+- Le **niveau de maîtrise** d'une compétence (0 à 100) tient compte de la justesse, des indices utilisés et de la régularité dans le temps (une compétence réussie une fois il y a trois mois pèse moins qu'une réussite répétée récemment).
+- Le niveau d'un domaine ou d'une discipline est la moyenne de ses compétences, pondérée par ce que prévoit le programme pour la classe.
+- Une page « **Comment lire ces chiffres ?** » l'explique simplement aux parents.
+
+#### Technique et données
+- Les calculs et les graphiques sont faits **sur l'appareil**, dans l'espace parents du jeu : ils fonctionnent hors ligne, sur mobile comme dans le navigateur.
+- Avec le **compte famille** : historique conservé même en changeant d'appareil, tableau de bord consultable aussi depuis un navigateur, et **bilan hebdomadaire par e-mail** (optionnel, désactivé par défaut).
+- Export **PDF** d'un bilan (à montrer à l'enseignant, par exemple).
+- Ces données d'apprentissage concernent un mineur : aucune n'est partagée avec un tiers, et le parent peut les **effacer** à tout moment.
+
+### 7.8 Contrôle du temps d'écran
+- Durée maximale par session et par jour, plages horaires autorisées (ex. pas après 20 h).
+- Fin de session « douce » : le jeu prévient quelques minutes avant et trouve un point d'arrêt naturel (fin d'énigme, retour au village).
 
 ---
 
@@ -355,7 +419,8 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - **Une île complète** (ex : Montagnes des Nombres) : village, zone d'exploration, 1 donjon, 1 gardien, 1 pouvoir.
 - 8-10 gabarits d'énigmes, ~30 compétences CM1 couvertes.
 - Moteur adaptatif v1, sauvegarde locale, 10-15 fiches culturelles, musée.
-- Espace parents v1 : code parent, choix du niveau protégé, profils, temps de jeu, compétences.
+- Espace parents v1 : code parent, choix du niveau protégé, profils, limite de temps.
+- Tableau de bord v1 : résumé écrit, chiffres clés, **graphique du temps de jeu** ① et **niveau par domaine** ②.
 - Voix off, options d'accessibilité de base.
 - Chargement progressif de la version web, sauvegarde web avec code/fichier d'export.
 - Premières versions **Android** (test interne Google Play) et **iOS** (TestFlight).
@@ -367,6 +432,7 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - Équilibrage de la difficulté grâce aux données de jeu (anonymisées).
 - Bêta publique **web** + bêtas mobiles (test fermé Google Play, TestFlight).
 - Compte famille optionnel et synchronisation entre appareils.
+- Tableau de bord v2 : **courbes d'évolution** ③, points forts / à renforcer ④, export PDF, bilan hebdomadaire par e-mail (optionnel).
 - Préparation des dossiers stores (programme Familles de Google, catégorie Enfants d'Apple).
 
 ### Phase 4 — Lancement (v1.0)
@@ -396,7 +462,7 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 
 - **Plaisir** : durée moyenne des sessions, taux de retour d'un jour sur l'autre, retours des enfants.
 - **Apprentissage** : progression de la maîtrise par compétence, comparaison avant/après sur un petit test.
-- **Confiance des parents** : utilisation et satisfaction de l'espace parents.
+- **Confiance des parents** : utilisation et satisfaction de l'espace parents ; les parents comprennent-ils les graphiques ? (à tester avec quelques parents dès le MVP).
 
 ---
 
