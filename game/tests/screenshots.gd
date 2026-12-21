@@ -86,6 +86,47 @@ func _run() -> void:
 		await process_frame
 	await _shot("4f_etoiles_fin_de_serie")
 	world._close_overlay()
+	# L'arcade : le serpent débloqué (monde terminé), les deux autres encore fermés.
+	gs.complete_world("pied_des_montagnes")
+	gs.flags["record_serpent"] = 14
+	world.open_arcade()
+	await _shot("9a_arcade")
+	var arcade: Control = world.overlay
+	arcade.open_game("serpent")
+	var snake: Control = arcade.game
+	await process_frame
+	await _shot("9b_serpent_regle")
+	snake.start()
+	for i in 6:
+		snake.food = snake.body[0] + snake.direction
+		snake.step()
+	snake.turn(Vector2i.DOWN)
+	for i in 3:
+		snake.step()
+	snake.set_process(false)
+	await _shot("9c_serpent")
+	arcade.close_game()
+	arcade.parent_mode = true
+	arcade.open_game("briques")
+	var bk: Control = arcade.game
+	await process_frame
+	bk.start()
+	bk.launch()
+	for i in 50:
+		await process_frame
+	await _shot("9d_casse_briques")
+	arcade.close_game()
+	arcade.open_game("blocs")
+	var bl: Control = arcade.game
+	await process_frame
+	bl.start()
+	for i in 5:
+		bl.shift(-2 + i)
+		bl.drop()
+	for i in 20:
+		await process_frame
+	await _shot("9e_pluie_de_blocs")
+	world._close_overlay()
 	world.queue_free()
 
 	# Tableau de bord parents avec un historique de démonstration.

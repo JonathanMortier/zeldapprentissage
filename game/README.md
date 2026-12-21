@@ -44,6 +44,16 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    6 cristaux). Bruitages et petite musique ; le bouton haut-parleur coupe le son.
 
    ![Couper un buisson](../docs/captures/prototype_buisson.png)
+5d. **Mini-jeux** (bouton *Mini-jeux* du bandeau) : chaque monde terminé (tous ses cristaux
+   rallumés) débloque un mini-jeu. Le premier monde débloque **Le serpent gourmand** ;
+   **Casse-briques** et **Pluie de blocs** (des pièces de 1 à 5 carrés, pensées pour les enfants)
+   sont réservés aux mondes 2 et 3. Tout se joue au doigt (glisser, toucher, gros boutons) ou au
+   clavier, et le record de chaque jeu est gardé. Le temps passé dans les mini-jeux compte dans
+   le temps de jeu, et ils se ferment tout de suite quand le sablier est vide. Dans l'espace
+   parents, **Essayer les mini-jeux** ouvre les trois jeux, même ceux pas encore débloqués.
+   L'ordre de déblocage se règle dans `content/minijeux.json`.
+
+   ![L'arcade des mini-jeux](../docs/captures/prototype_minijeux.png)
 
    ![Une question du gardien des Langues](../docs/captures/prototype_question.png)
 6. **Temps de jeu** : le sablier en haut à droite décompte le temps ; quand il est écoulé,
@@ -89,6 +99,7 @@ game/
                            étincelles), Sons (bruitages, musique), WebKeyboard (clavier du téléphone)
     world/                 carte isométrique, héros, Plume, décor
     puzzles/               énigmes (pont à poids, questions des gardiens)
+    minigames/             arcade et mini-jeux (serpent, casse-briques, pluie de blocs)
     learning/              calcul de la maîtrise des compétences
     parent/                code parent, configuration, tableau de bord (calculs, graphiques, écran)
     ui/                    écrans et composants d'interface
@@ -154,7 +165,9 @@ des énigmes pour chaque niveau, puis jouent la zone de bout en bout (énigme, p
 Ils contrôlent aussi les calculs du tableau de bord (regroupement par jour, semaine et mois,
 rythme attendu, maîtrise rejouée dans le temps), affichent l'écran pour chaque période et
 modifient un réglage depuis le tableau de bord. Ils ramassent des étincelles, coupent un buisson,
-débloquent un chapeau, et vérifient que le sol n'est pas redessiné à chaque image.
+débloquent un chapeau, vérifient que le sol n'est pas redessiné à chaque image, puis
+débloquent et jouent les trois mini-jeux. Si une erreur de script interrompt un test, le
+bilan le signale (« le test … est allé jusqu'au bout »).
 
 Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screenshots.gd -- <dossier>`.
 

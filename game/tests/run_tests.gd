@@ -11,6 +11,7 @@ var Quiz: GDScript   ## chargé après les autoloads (le script utilise GameStat
 var failures := 0
 var checks := 0
 var zone_done := false
+var _finished: Array[String] = []   ## tests allés jusqu'au bout (une erreur de script en arrête un sans « échec »)
 
 
 func check(condition: bool, message: String) -> void:
@@ -41,10 +42,13 @@ func _run() -> void:
 	test_question_banks(gs)
 	await test_gardien(gs)
 	await test_world_fun(gs)
+	await test_minigames(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames"]:
+		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
 	quit(1 if failures > 0 else 0)
@@ -71,6 +75,7 @@ func test_iso() -> void:
 		var p := Iso.to_screen(cell)
 		check(Iso.to_cell(p) == cell, "aller-retour isométrique pour %s" % cell)
 		check(Iso.to_cell(p + Vector2(Iso.TILE_W * 0.3, 0)) == cell, "clic dans le losange %s" % cell)
+	_finished.append("test_iso")
 
 
 func test_parent_code(gs: Node) -> void:
@@ -89,6 +94,7 @@ func test_parent_code(gs: Node) -> void:
 	check(not gs.check_parent_code("482915"), "bon code refusé pendant le blocage")
 	gs.locked_until = 0
 	gs.failed_attempts = 0
+	_finished.append("test_parent_code")
 
 
 func test_mastery() -> void:
@@ -97,6 +103,7 @@ func test_mastery() -> void:
 	check(Mastery.update(10, false, 0) == 7, "erreur")
 	check(Mastery.update(99, true, 0) == 100, "plafond à 100")
 	check(Mastery.label(80) == "acquis", "libellé acquis")
+	_finished.append("test_mastery")
 
 
 func test_play_time(gs: Node) -> void:
@@ -115,6 +122,7 @@ func test_play_time(gs: Node) -> void:
 	gs.weekly_minutes = 240
 	gs.usage = {}
 	gs.bonus_today = {"date": "", "minutes": 0}
+	_finished.append("test_play_time")
 
 
 func test_puzzle_generation() -> void:
@@ -132,6 +140,7 @@ func test_puzzle_generation() -> void:
 				total += draw["blocs"][i]
 			check(total == draw["cible"], "solution juste (%s, tirage %d)" % [lv, seed])
 			check(draw["blocs"].size() == int(settings["nb_blocs"]), "nombre de blocs (%s)" % lv)
+	_finished.append("test_puzzle_generation")
 
 
 func test_full_zone(gs: Node) -> void:
@@ -183,6 +192,7 @@ func test_full_zone(gs: Node) -> void:
 	world.queue_free()
 	await process_frame
 	zone_done = true
+	_finished.append("test_full_zone")
 
 
 func test_dashboard_data() -> void:
@@ -222,6 +232,7 @@ func test_dashboard_data() -> void:
 	check(int(DashboardData.mastery_at(attempts, "2026-12-05").get("A", 0)) == 12, "maîtrise au 5 décembre")
 	check(int(DashboardData.mastery_at(attempts, "2026-12-31").get("A", 0)) == 24, "maîtrise au 31 décembre")
 	check(DashboardData.sentence("Lina", {"minutes": 0.0}, "semaine").contains("pas encore joué"), "phrase sans jeu")
+	_finished.append("test_dashboard_data")
 
 
 func test_dashboard(gs: Node) -> void:
@@ -295,6 +306,7 @@ func test_dashboard(gs: Node) -> void:
 	dash.queue_free()
 	await process_frame
 	_reset(gs)
+	_finished.append("test_dashboard")
 
 
 func test_touch_keyboard(gs: Node) -> void:
@@ -343,6 +355,7 @@ func test_touch_keyboard(gs: Node) -> void:
 	await process_frame
 	gs.child_name = "Lina"
 	gs.daily_minutes = 45
+	_finished.append("test_touch_keyboard")
 
 
 func test_question_banks(gs: Node) -> void:
@@ -389,6 +402,7 @@ func test_question_banks(gs: Node) -> void:
 	var first: Array = Quiz.pick(maths["questions"], "CM1", strong, rng2)
 	check(first[0]["competence"] == "MATH-C3-CM1-DUREE-04", "la compétence la plus fragile d'abord")
 	Quiz.recent.clear()
+	_finished.append("test_question_banks")
 
 
 func test_gardien(gs: Node) -> void:
@@ -457,6 +471,9 @@ func test_gardien(gs: Node) -> void:
 
 
 ## Étincelles, buissons, chapeaux, et un sol qui n'est pas redessiné à chaque image.
+	_finished.append("test_gardien")
+
+
 func test_world_fun(gs: Node) -> void:
 	gs.flags = {"intro_vue": true}
 	gs.pages = []
@@ -519,3 +536,138 @@ func test_world_fun(gs: Node) -> void:
 	world.queue_free()
 	await process_frame
 	_reset(gs)
+
+
+## Mini-jeux : déblocage à la fin du monde, règles de chaque jeu, temps de jeu.
+	_finished.append("test_world_fun")
+
+
+func test_minigames(gs: Node) -> void:
+	gs.flags = {"intro_vue": true, "pont_repare": true}
+	gs.pages = []
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	# Au départ, tout est fermé.
+	world.open_arcade()
+	var arcade: Control = world.overlay
+	check(arcade != null and not arcade.is_open("serpent") and not arcade.is_open("briques"), "mini-jeux fermés au départ")
+	arcade.open_game("serpent")
+	check(arcade.game == null, "un jeu fermé ne s'ouvre pas")
+	world._close_overlay()
+	# Rallumer les six cristaux termine le monde et débloque le serpent.
+	var last_cell := Vector2i(-1, -1)
+	for cell in world.gardiens:
+		last_cell = cell
+	for cell in world.gardiens:
+		if cell != last_cell:
+			gs.flags["gardien_" + world.gardiens[cell]] = true
+	world.open_quiz(last_cell)
+	var quiz: Control = world.overlay
+	for i in 3:
+		quiz.choose(quiz.current()["reponse"])
+		quiz._on_next()
+	quiz._finish()
+	check(gs.minigame_unlocked("serpent") and not gs.minigame_unlocked("briques"), "monde terminé : le serpent est débloqué")
+	var announced := false
+	for line in world.dialogue._lines:
+		announced = announced or String(line).contains("Le serpent gourmand")
+	check(announced, "Plume annonce le mini-jeu débloqué")
+	check(gs.complete_world("pied_des_montagnes") == "", "le déblocage n'est annoncé qu'une fois")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	# Le serpent : il mange, grandit, traverse les bords, et se mordre termine la partie.
+	world.open_arcade()
+	arcade = world.overlay
+	check(arcade.is_open("serpent") and not arcade.is_open("blocs"), "l'arcade montre le serpent ouvert, les autres fermés")
+	arcade.open_game("serpent")
+	var snake: Control = arcade.game
+	await process_frame
+	check(snake.state == snake.State.READY, "écran « touche pour commencer »")
+	var played: int = gs.played_today_seconds()
+	snake.start()
+	snake.set_process(false)
+	snake.food = snake.body[0] + Vector2i.RIGHT
+	check(snake.step() and snake.score == 1 and snake.body.size() == 4, "le serpent mange et grandit")
+	snake.body[0] = Vector2i(snake.COLS - 1, 3)
+	snake.direction = Vector2i.RIGHT
+	snake.food = Vector2i(5, 10)
+	snake.step()
+	check(snake.body[0] == Vector2i(0, 3), "le serpent traverse le bord")
+	snake.turn(Vector2i.LEFT)
+	check(snake._queued.is_empty(), "pas de demi-tour sur place")
+	snake.body.assign([Vector2i(5, 5), Vector2i(6, 5), Vector2i(6, 6), Vector2i(5, 6), Vector2i(4, 6)])
+	snake.direction = Vector2i.DOWN
+	check(not snake.step() and snake.state == snake.State.OVER, "se mordre la queue termine la partie")
+	check(int(gs.flags.get("record_serpent", 0)) == 1, "le record est gardé")
+	for i in 70:
+		await process_frame
+	check(gs.played_today_seconds() >= played, "le temps des mini-jeux compte dans le temps de jeu")
+	arcade.close_game()
+	# Le temps écoulé ferme les mini-jeux tout de suite.
+	arcade.open_game("serpent")
+	world._on_time_exhausted()
+	check(world.overlay == null, "temps écoulé : le mini-jeu se ferme")
+	world.queue_free()
+	await process_frame
+	# Les parents peuvent tout essayer depuis le tableau de bord.
+	var dash: Control = load("res://scripts/parent/parent_dashboard.gd").new()
+	root.add_child(dash)
+	await process_frame
+	dash.open_minigames()
+	var parent_arcade: Control = dash.get_child(dash.get_child_count() - 1)
+	check(parent_arcade.parent_mode and parent_arcade.is_open("briques") and parent_arcade.is_open("blocs"), "mode parent : tous les jeux ouverts")
+	# Casse-briques : une brique cassée rapporte des points ; perdre trois balles termine la partie.
+	parent_arcade.open_game("briques")
+	var bk: Control = parent_arcade.game
+	await process_frame
+	bk.start()
+	bk.set_process(false)
+	var count: int = bk.bricks.size()
+	var target := Vector2i(0, bk.ROWS - 1)
+	bk.attached = false
+	bk.ball = bk.brick_rect(target).get_center() + Vector2(0, 40)
+	bk.velocity = Vector2(0, -300)
+	bk.advance(0.2)
+	check(bk.bricks.size() == count - 1 and not bk.bricks.has(target) and bk.score == 10 and bk.velocity.y > 0, "la balle casse la brique du bas et rebondit")
+	bk.move_paddle(-500)
+	check(bk.paddle_x == bk.paddle_w / 2.0, "la barre reste dans le plateau")
+	for i in 3:
+		bk.attached = false
+		bk.velocity = Vector2(0, 300)
+		bk.ball = Vector2(400, bk.H + 20)
+		bk.advance(0.01)
+	check(bk.lives == 0 and bk.state == bk.State.OVER, "trois balles perdues : fin de partie")
+	parent_arcade.close_game()
+	# Pluie de blocs : une ligne pleine disparaît, et le haut bloqué termine la partie.
+	parent_arcade.open_game("blocs")
+	var bl: Control = parent_arcade.game
+	await process_frame
+	bl.start()
+	bl.set_process(false)
+	for x in bl.COLS - 1:
+		bl.grid[Vector2i(x, bl.ROWS - 1)] = Color.WHITE
+	bl.grid[Vector2i(0, bl.ROWS - 2)] = Color.RED
+	bl.piece = [Vector2i(0, 0)]
+	bl.piece_pos = Vector2i(bl.COLS - 1, 0)
+	bl.drop()
+	check(bl.lines == 1 and bl.score == 10, "une ligne pleine disparaît")
+	check(bl.grid.has(Vector2i(0, bl.ROWS - 1)) and bl.grid.size() == 1, "les blocs au-dessus descendent")
+	bl.piece = [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0)]
+	bl.piece_pos = Vector2i(0, 5)
+	bl.rotate_piece()
+	check(bl.piece.size() == 3 and bl.piece.has(Vector2i(0, 2)), "la pièce tourne")
+	bl.piece_pos = Vector2i(0, 5)
+	bl.shift(-1)
+	check(bl.piece_pos.x == 0, "la pièce ne sort pas du plateau")
+	for x in bl.COLS:
+		for y in 3:
+			if x != 4:
+				bl.grid[Vector2i(x, y)] = Color.WHITE
+	bl.grid[Vector2i(4, 2)] = Color.WHITE
+	bl.next_kind = 4
+	check(not bl.spawn() and bl.state == bl.State.OVER, "le haut bloqué termine la partie")
+	dash.queue_free()
+	await process_frame
+	_reset(gs)
+	_finished.append("test_minigames")

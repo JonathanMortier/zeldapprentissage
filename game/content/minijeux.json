@@ -1,0 +1,22 @@
+{
+  "_note": "Chaque monde terminé débloque un mini-jeu. Pour changer l'ordre, modifier « minijeu » dans la liste des mondes. Un monde est terminé quand tous ses cristaux brillent.",
+  "mondes": [
+    {"id": "pied_des_montagnes", "nom": "le pied des Montagnes des Nombres", "minijeu": "serpent"},
+    {"id": "monde_2", "nom": "le deuxième monde (bientôt)", "minijeu": "briques"},
+    {"id": "monde_3", "nom": "le troisième monde (bientôt)", "minijeu": "blocs"}
+  ],
+  "minijeux": {
+    "serpent": {
+      "nom": "Le serpent gourmand",
+      "regle": "Fais glisser ton doigt (ou touche à côté de sa tête) pour guider le serpent vers les étincelles. Il grandit à chaque bouchée : attention à ne pas te mordre la queue !"
+    },
+    "briques": {
+      "nom": "Casse-briques",
+      "regle": "Fais glisser ton doigt pour déplacer la barre et renvoyer la balle. Casse toutes les briques ! Touche l'écran pour lancer la balle."
+    },
+    "blocs": {
+      "nom": "Pluie de blocs",
+      "regle": "Les blocs tombent : déplace-les avec les flèches, tourne-les, et remplis des lignes entières pour les faire disparaître."
+    }
+  }
+}

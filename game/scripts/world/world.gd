@@ -19,6 +19,7 @@ const Quiz := preload("res://scripts/puzzles/quiz.gd")
 const GARDIEN_LETTERS := ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
 const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
+const Arcade := preload("res://scripts/minigames/arcade.gd")
 
 @export var map_id := "pied_des_montagnes"
 
@@ -49,7 +50,9 @@ func _ready() -> void:
 	_build_ui()
 	update_objective()
 	Sons.start_music()
-	GameState.play_time_exhausted.connect(func(): time_exhausted.emit())
+	if lit_crystals() == gardiens.size():
+		GameState.complete_world(map_id)   # partie commencée avant l'arrivée des mini-jeux
+	GameState.play_time_exhausted.connect(_on_time_exhausted)
 	if not GameState.has_flag("intro_vue"):
 		GameState.set_flag("intro_vue")
 		talk("accueil")
@@ -175,6 +178,7 @@ func _build_ui() -> void:
 	hud = Control.new()
 	hud.set_script(Hud)
 	hud.parent_requested.connect(_open_parent_gate)
+	hud.games_requested.connect(open_arcade)
 	ui.add_child(hud)
 	dialogue = Control.new()
 	dialogue.set_script(DialogueBox)
@@ -232,9 +236,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var busy := _ui_busy()
-	# Le temps compte pendant le jeu et les énigmes, pas dans l'espace parents.
+	# Le temps compte pendant le jeu, les énigmes et les mini-jeux, pas dans l'espace parents.
 	var in_puzzle: bool = overlay != null and overlay.get_script() in [BridgePuzzle, Quiz]
-	if overlay == null or in_puzzle:
+	var in_arcade: bool = overlay != null and overlay.get_script() == Arcade
+	if overlay == null or in_puzzle or in_arcade:
 		GameState.tick_play_time(delta, _input_this_frame or player.is_moving(), in_puzzle)
 	_input_this_frame = false
 	if busy or player.is_moving():
@@ -448,6 +453,10 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	if lit_crystals() == gardiens.size():
 		lines += ContentDB.get_lines("grand_final", values)
 		Effects.spawn(ui, get_viewport_rect().size / 2.0, "confetti", 80)
+		var game := GameState.complete_world(map_id)
+		if game != "":
+			var info: Dictionary = ContentDB.load_json("minijeux.json").get("minijeux", {}).get(game, {})
+			lines += ContentDB.get_lines("minijeu_debloque", {"prenom": GameState.child_name, "jeu": info.get("nom", game)})
 	_reward_series(earned, lines)
 
 
@@ -517,6 +526,24 @@ func _open_parent_gate() -> void:
 		panel.closed.connect(_close_overlay)
 		overlay = panel)
 	overlay = gate
+
+
+## L'arcade des mini-jeux (bouton « Mini-jeux » du bandeau).
+func open_arcade() -> void:
+	if _ui_busy():
+		return
+	var arcade := Control.new()
+	arcade.set_script(Arcade)
+	ui.add_child(arcade)
+	arcade.closed.connect(_close_overlay)
+	overlay = arcade
+
+
+## Temps écoulé : un mini-jeu s'arrête tout de suite (une énigme, elle, peut se finir).
+func _on_time_exhausted() -> void:
+	if overlay != null and overlay.get_script() == Arcade:
+		_close_overlay()
+	time_exhausted.emit()
 
 
 func _close_overlay() -> void:

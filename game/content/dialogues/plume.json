@@ -43,5 +43,9 @@
   "grand_final": [
     "Les six cristaux brillent ! Le pied des Montagnes est sauvé, {prenom} !",
     "Tu peux revenir voir les gardiens pour t'entraîner et gagner encore des étincelles."
+  ],
+  "minijeu_debloque": [
+    "Et ce n'est pas tout : tu as débloqué un mini-jeu, « {jeu} » !",
+    "Touche le bouton « Mini-jeux » en haut de l'écran pour y jouer."
   ]
 }

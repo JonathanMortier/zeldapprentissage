@@ -1,9 +1,10 @@
 extends Control
 ## Bandeau en haut de l'écran : pages retrouvées, objectif du moment, étincelles,
-## sablier du temps restant, bouton du son et bouton vers l'espace parents.
+## sablier du temps restant, mini-jeux, bouton du son et bouton vers l'espace parents.
 ## Les textes ne sont mis à jour que lorsqu'ils changent (léger pour les téléphones).
 
 signal parent_requested
+signal games_requested
 
 const Effects := preload("res://scripts/world/effects.gd")
 const REFRESH := 0.25   ## secondes entre deux mises à jour du sablier
@@ -56,6 +57,11 @@ func _ready() -> void:
 	_time = _outlined(22, Color.WHITE)
 	_time.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(_time)
+	var games := UiKit.button("Mini-jeux", 150)
+	games.add_theme_font_size_override("font_size", 20)
+	games.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	games.pressed.connect(func(): games_requested.emit())
+	row.add_child(games)
 	_sound = UiKit.button("", 64)
 	_sound.custom_minimum_size = Vector2(64, 64)
 	_sound.size_flags_vertical = Control.SIZE_SHRINK_BEGIN

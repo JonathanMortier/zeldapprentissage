@@ -298,8 +298,9 @@ func _settings_card() -> PanelContainer:
 		text += " Aucune limite de temps."
 	text += " Lancement : %s." % ("libre" if GameState.launch_mode == "libre" else "avec le code parent")
 	col.add_child(UiKit.label(text, 19, UiKit.INK))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	var row := HFlowContainer.new()   # les boutons passent à la ligne sur les petits écrans
+	row.add_theme_constant_override("h_separation", 12)
+	row.add_theme_constant_override("v_separation", 12)
 	var bonus := UiKit.button("+15 min aujourd'hui", 280)
 	bonus.pressed.connect(func():
 		GameState.grant_bonus(15)
@@ -308,6 +309,9 @@ func _settings_card() -> PanelContainer:
 	var settings := UiKit.button("Réglages de %s" % GameState.child_name, 280)
 	settings.pressed.connect(open_settings)
 	row.add_child(settings)
+	var games := UiKit.button("Essayer les mini-jeux", 280)
+	games.pressed.connect(open_minigames)
+	row.add_child(games)
 	if OS.is_debug_build():
 		# Uniquement en développement : remplit un historique fictif pour essayer les graphiques.
 		var demo := UiKit.button("Données de démo", 240)
@@ -318,6 +322,15 @@ func _settings_card() -> PanelContainer:
 		row.add_child(demo)
 	col.add_child(row)
 	return _panel(col)
+
+
+## Les parents peuvent essayer tous les mini-jeux, même ceux pas encore débloqués.
+func open_minigames() -> void:
+	var arcade := Control.new()
+	arcade.set_script(load("res://scripts/minigames/arcade.gd"))
+	arcade.parent_mode = true
+	add_child(arcade)
+	arcade.closed.connect(arcade.queue_free)
 
 
 func open_settings() -> void:

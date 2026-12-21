@@ -167,6 +167,27 @@ func add_to_museum(fiche_id: String) -> void:
 		save_game()
 
 
+# ============================ Mondes et mini-jeux ============================
+# Chaque monde terminé débloque un mini-jeu (voir content/minijeux.json).
+
+## Marque un monde comme terminé ; renvoie le mini-jeu débloqué ("" s'il l'était déjà).
+func complete_world(world_id: String) -> String:
+	var game := ""
+	for w in ContentDB.load_json("minijeux.json").get("mondes", []):
+		if w.get("id", "") == world_id:
+			game = w.get("minijeu", "")
+	var already := has_flag("monde_fini_" + world_id)
+	flags["monde_fini_" + world_id] = true
+	if game != "":
+		flags["minijeu_" + game] = true
+	save_game()
+	return "" if already else game
+
+
+func minigame_unlocked(game_id: String) -> bool:
+	return has_flag("minijeu_" + game_id)
+
+
 # ============================ Étincelles et chapeaux ============================
 # Les étincelles se ramassent sur l'île, dans les buissons, et se gagnent en répondant
 # du premier coup aux gardiens. Elles débloquent des chapeaux pour le héros.
