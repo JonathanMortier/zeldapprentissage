@@ -19,7 +19,9 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
 1. **Écran titre** « Touche pour commencer » (nécessaire sur le web pour le son).
 2. **Premier lancement** : un adulte crée le **code parent** (6 chiffres, codes trop simples
    refusés), choisit le **prénom**, le **niveau scolaire**, si l'enfant peut **lancer le jeu seul**,
-   et les **temps maximum par jour et par semaine**.
+   et les **temps maximum par jour et par semaine**. Sur un écran tactile, le jeu affiche
+   **son propre clavier** (pavé numérique pour le code, lettres pour le prénom) : dans un
+   navigateur de téléphone, le clavier du système ne s'ouvre pas toujours pour un jeu.
 3. **L'aventure** : Plume accueille l'enfant. On **touche le sol** (ou on clique) pour se déplacer,
    ou on utilise les **flèches du clavier**. Toucher Plume donne de l'aide.
 4. **Le pont est cassé** : toucher le pont ou le socle ouvre l'énigme du pont à poids.

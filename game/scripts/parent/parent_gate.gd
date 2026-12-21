@@ -6,6 +6,7 @@ signal cancelled
 
 var _code: LineEdit
 var _error: Label
+var keyboard := TouchKeyboard.new()   ## clavier du jeu (écrans tactiles)
 
 
 func setup(reason: String, can_cancel := true) -> void:
@@ -20,6 +21,10 @@ func setup(reason: String, can_cancel := true) -> void:
 	_code.custom_minimum_size = Vector2(0, 64)
 	_code.text_submitted.connect(func(_t): _submit())
 	column.add_child(_code)
+	keyboard.watch(_code, "digits")
+	if TouchKeyboard.needed():
+		keyboard.sticky = true
+		keyboard.open_for(_code, "digits")   # pavé visible tout de suite
 	_error = UiKit.label("", 20, Color("a52a1f"))
 	column.add_child(_error)
 	var row := HBoxContainer.new()

@@ -22,6 +22,7 @@ var _alone: CheckButton
 var _daily: SpinBox
 var _weekly: SpinBox
 var _error: Label
+var keyboard := TouchKeyboard.new()   ## clavier du jeu (écrans tactiles)
 
 
 func _ready() -> void:
@@ -37,6 +38,16 @@ func _ready() -> void:
 	_name = _line("Prénom ou pseudo de l'enfant", false)
 	_name.text = GameState.child_name
 	column.add_child(_name)
+	keyboard.watch(_code, "digits")
+	keyboard.watch(_code2, "digits")
+	keyboard.watch(_name, "letters")
+	keyboard.confirmed.connect(func(field: LineEdit):
+		if field == _code:
+			_code2.grab_focus()
+		elif field == _code2 and not edit_mode:
+			_name.grab_focus()
+		else:
+			keyboard.close())
 
 	var level_row := HBoxContainer.new()
 	var level_label := UiKit.label("Niveau scolaire", 24, UiKit.INK, false)
@@ -97,8 +108,23 @@ func _spin(column: VBoxContainer, text: String, value: int, max_value: int) -> S
 	s.max_value = max_value
 	s.step = 5
 	s.value = value
-	s.custom_minimum_size = Vector2(160, 60)
-	row.add_child(s)
+	s.custom_minimum_size = Vector2(120, 60)
+	if TouchKeyboard.needed():
+		s.get_line_edit().editable = false   # on règle avec – et +, sans clavier
+	# Les petites flèches du SpinBox sont remplacées par les boutons – et +.
+	var none := ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_RGBA8))
+	for icon in ["updown", "up", "down", "up_hover", "down_hover", "up_pressed", "down_pressed", "up_disabled", "down_disabled"]:
+		s.add_theme_icon_override(icon, none)
+	s.add_theme_constant_override("buttons_width", 0)
+	s.add_theme_constant_override("field_and_buttons_separation", 0)
+	s.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Gros boutons – et + (les petites flèches du SpinBox sont difficiles à toucher).
+	for direction in [-1, 1]:
+		var b := UiKit.button("–" if direction < 0 else "+", 64)
+		b.pressed.connect(func(): s.value += direction * s.step)
+		row.add_child(b)
+		if direction < 0:
+			row.add_child(s)
 	column.add_child(row)
 	return s
 

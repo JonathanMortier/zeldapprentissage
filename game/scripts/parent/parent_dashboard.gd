@@ -224,7 +224,7 @@ func _subjects_card(pace: float) -> PanelContainer:
 		head.flat = true
 		head.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		head.custom_minimum_size = Vector2(0, 44)
-		var arrow: String = "▾" if _open_disciplines.get(disc, false) else "▸"
+		var arrow: String = "–" if _open_disciplines.get(disc, false) else "+"
 		var status := "%d / %d acquises" % [r["acquired"], r["total"]]
 		if not r["enough"]:
 			status = "pas encore assez d'informations"
@@ -271,12 +271,12 @@ func _advice_row() -> HBoxContainer:
 	if data["strong"].is_empty():
 		strong.add_child(UiKit.label("Ils apparaîtront quand des compétences seront acquises.", 18, UiKit.MUTED))
 	for item in data["strong"]:
-		strong.add_child(UiKit.label("● %s  (%s)" % [item["intitule"], item["discipline"]], 19, UiKit.INK))
+		strong.add_child(UiKit.label("• %s  (%s)" % [item["intitule"], item["discipline"]], 19, UiKit.INK))
 	var weak := _card("À renforcer, avec une idée hors écran")
 	if data["weak"].is_empty():
 		weak.add_child(UiKit.label("Rien à signaler pour l'instant.", 18, UiKit.MUTED))
 	for item in data["weak"]:
-		weak.add_child(UiKit.label("● %s  (%s)" % [item["intitule"], item["discipline"]], 19, UiKit.INK))
+		weak.add_child(UiKit.label("• %s  (%s)" % [item["intitule"], item["discipline"]], 19, UiKit.INK))
 		if item["idee"] != "":
 			weak.add_child(UiKit.label("    Idée : %s" % item["idee"], 17, UiKit.MUTED))
 	for c in [strong, weak]:
