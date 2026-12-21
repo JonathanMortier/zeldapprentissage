@@ -6,7 +6,7 @@ const TitleScreen := preload("res://scripts/ui/title_screen.gd")
 const RestScreen := preload("res://scripts/ui/rest_screen.gd")
 const ParentSetup := preload("res://scripts/parent/parent_setup.gd")
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
-const ParentPanel := preload("res://scripts/parent/parent_panel.gd")
+const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 const WorldScene := preload("res://scenes/world.tscn")
 
 var _layer: CanvasLayer
@@ -87,7 +87,7 @@ func _open_parent_from_rest() -> void:
 	gate.cancelled.connect(_show_rest)
 	gate.accepted.connect(func():
 		var panel := Control.new()
-		panel.set_script(ParentPanel)
+		panel.set_script(ParentDashboard)
 		panel.closed.connect(_start_adventure)
 		_swap(panel))
 	_swap(gate)

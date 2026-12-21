@@ -31,6 +31,7 @@ var museum: Array = []             ## fiches culturelles découvertes
 
 # --- Temps de jeu ---------------------------------------------------------------
 var usage: Dictionary = {}         ## "AAAA-MM-JJ" -> secondes de jeu actif
+var usage_puzzle: Dictionary = {}  ## "AAAA-MM-JJ" -> dont secondes passées sur des énigmes
 var last_seen_unix := 0
 var _idle_time := 0.0
 
@@ -67,6 +68,7 @@ func load_game() -> void:
 	pages = data.get("pages", [])
 	museum = data.get("museum", [])
 	usage = data.get("usage", {})
+	usage_puzzle = data.get("usage_puzzle", {})
 	last_seen_unix = int(data.get("last_seen_unix", 0))
 
 
@@ -82,7 +84,7 @@ func save_game() -> void:
 		"child": {"name": child_name, "level": level},
 		"mastery": mastery, "attempts": attempts, "flags": flags,
 		"pages": pages, "museum": museum,
-		"usage": usage, "last_seen_unix": last_seen_unix,
+		"usage": usage, "usage_puzzle": usage_puzzle, "last_seen_unix": last_seen_unix,
 	}
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file == null:
@@ -168,7 +170,8 @@ func add_to_museum(fiche_id: String) -> void:
 # ============================ Temps de jeu ============================
 
 ## À appeler chaque image pendant que l'enfant joue (le jeu en pause ne compte pas).
-func tick_play_time(delta: float, active_input: bool) -> void:
+## in_puzzle = true : ce temps est aussi compté comme « énigmes » pour le tableau de bord.
+func tick_play_time(delta: float, active_input: bool, in_puzzle := false) -> void:
 	if active_input:
 		_idle_time = 0.0
 	else:
@@ -177,6 +180,8 @@ func tick_play_time(delta: float, active_input: bool) -> void:
 		return   # inactivité : le temps ne compte plus
 	var key := _today_key()
 	usage[key] = float(usage.get(key, 0.0)) + delta
+	if in_puzzle:
+		usage_puzzle[key] = float(usage_puzzle.get(key, 0.0)) + delta
 	if remaining_play_seconds() == 0:
 		play_time_exhausted.emit()
 
@@ -226,6 +231,10 @@ func _now_local_unix() -> int:
 	return now + int(Time.get_time_zone_from_system().get("bias", 0)) * 60
 
 
+func today_key() -> String:
+	return _today_key()
+
+
 func _today_key() -> String:
 	return Time.get_date_string_from_unix_time(_now_local_unix())
 
@@ -239,3 +248,47 @@ func _week_keys() -> PackedStringArray:
 	for i in range(days_since_monday + 1):
 		keys.append(Time.get_date_string_from_unix_time(now - i * 86400))
 	return keys
+
+
+# ============================ Données de démonstration ============================
+
+## Remplit quatre mois d'historique fictif (temps de jeu et énigmes) pour essayer
+## le tableau de bord. Réservé aux versions de développement et aux tests :
+## les réglages parents (code, limites) ne sont pas touchés.
+func seed_demo_data(seed_value := 7) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var comps: Array = []
+	for id in ContentDB.competences.keys():
+		var info = ContentDB.competences[id]
+		if typeof(info) == TYPE_DICTIONARY and info.get("classe", "") == level:
+			comps.append(id)
+	comps.sort()
+	usage = {}
+	usage_puzzle = {}
+	attempts = []
+	mastery = {}
+	var now := _now_local_unix()
+	var days := 120
+	for back in range(days, 0, -1):   # aujourd'hui reste libre
+		var key := Time.get_date_string_from_unix_time(now - back * 86400)
+		var weekday: int = Time.get_datetime_dict_from_unix_time(now - back * 86400)["weekday"]
+		if rng.randf() < (0.15 if weekday in [1, 2, 4, 5] else 0.35):
+			continue   # jour sans jeu
+		var minutes := rng.randi_range(12, 44 if weekday in [0, 3, 6] else 30)
+		usage[key] = minutes * 60.0
+		var puzzle_part := rng.randf_range(0.3, 0.55)
+		usage_puzzle[key] = snappedf(minutes * 60.0 * puzzle_part, 1.0)
+		var progress := 1.0 - float(back) / days   # l'enfant progresse avec le temps
+		for i in rng.randi_range(2, 5):
+			var comp: String = comps[rng.randi_range(0, comps.size() - 1)]
+			# Certaines compétences sont plus difficiles (pour avoir des « à renforcer »).
+			var difficulty := 0.25 if comp.contains("FRAC") or comp.contains("ACC") else 0.0
+			var success := rng.randf() < clampf(0.35 + 0.5 * progress - difficulty, 0.1, 0.95)
+			var hints := 0 if rng.randf() < 0.5 + 0.3 * progress else rng.randi_range(1, 3)
+			mastery[comp] = Mastery.update(int(mastery.get(comp, 0)), success, hints)
+			attempts.append({
+				"competence": comp, "reussi": success, "indices": hints,
+				"duree": snappedf(rng.randf_range(20, 140), 0.1), "date": key,
+			})
+	save_game()

@@ -6,6 +6,7 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
 
 ![Plume accueille l'enfant](../docs/captures/prototype_accueil.png)
 ![L'énigme du pont à poids](../docs/captures/prototype_enigme_pont.png)
+![Le tableau de bord parents](../docs/captures/prototype_tableau_de_bord.png)
 
 ## Ouvrir le projet
 
@@ -28,8 +29,27 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
 5. **Le pont réparé**, on traverse, on lit la **pierre gravée** (fiche culturelle) et on ouvre le
    **coffre** : une page du Grand Livre, rangée dans le musée.
 6. **Temps de jeu** : le sablier en haut à droite décompte le temps ; quand il est écoulé,
-   « Plume se repose ». Le bouton **Espace parents** (avec le code) montre le temps joué,
-   les compétences travaillées, et permet d'accorder **+15 min**.
+   « Plume se repose ». Le temps passé dans une énigme est compté à part (« énigmes »),
+   le temps passé dans l'espace parents ne compte pas.
+7. **Tableau de bord parents** (bouton *Espace parents*, avec le code), d'après la maquette :
+   - période **7 jours / 4 semaines / Année** (de septembre à juin) ;
+   - une phrase de synthèse et 4 chiffres clés : temps de jeu, temps d'énigmes,
+     énigmes réussies, compétences du niveau acquises ;
+   - **temps de jeu** en barres empilées (énigmes / aventure) avec la **limite** en pointillé
+     rouge ; toucher une colonne affiche le détail ;
+   - **progrès par matière** : part des compétences du niveau acquises, avec un repère
+     « rythme attendu » (part de l'année scolaire écoulée) ; toucher une matière montre ses domaines.
+     Sous 5 énigmes, la jauge est grisée : « pas encore assez d'informations » ;
+   - **évolution** : une courbe par matière et le rythme attendu ;
+   - **points forts** et **à renforcer**, avec une idée d'activité hors écran ;
+   - **+15 min aujourd'hui**, **Réglages** (niveau, lancement seul ou avec code, limites,
+     changement de code) et **Verrouiller**.
+
+   Pour essayer les graphiques sans jouer des semaines, le bouton gris **Données de démo**
+   (visible seulement quand on lance le jeu depuis l'éditeur, jamais dans une version exportée)
+   remplit quatre mois d'historique fictif. Attention, il remplace la progression enregistrée.
+
+![L'évolution par matière](../docs/captures/prototype_tableau_de_bord_evolution.png)
 
 ## Organisation des fichiers
 
@@ -49,7 +69,7 @@ game/
     world/                 carte isométrique, héros, Plume, décor
     puzzles/               énigmes (pont à poids)
     learning/              calcul de la maîtrise des compétences
-    parent/                code parent, configuration, espace parents
+    parent/                code parent, configuration, tableau de bord (calculs, graphiques, écran)
     ui/                    écrans et composants d'interface
   tests/                 tests automatiques et captures d'écran
 ```
@@ -69,6 +89,9 @@ godot --headless --path game -s res://tests/run_tests.gd
 Ils vérifient les conversions isométriques, le code parent (codes simples refusés, blocage après
 5 erreurs, code jamais stocké en clair), le temps de jeu (limites jour/semaine, bonus), la génération
 des énigmes pour chaque niveau, puis jouent la zone de bout en bout (énigme, pont, coffre).
+Ils contrôlent aussi les calculs du tableau de bord (regroupement par jour, semaine et mois,
+rythme attendu, maîtrise rejouée dans le temps), affichent l'écran pour chaque période et
+modifient un réglage depuis le tableau de bord.
 
 Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screenshots.gd -- <dossier>`.
 
@@ -91,4 +114,8 @@ Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screen
 - La voix de Plume utilise la **synthèse vocale de l'appareil** quand elle existe ; le jeu final
   utilisera des voix enregistrées.
 - Les fiches culturelles portent `"a_verifier": true` : elles doivent être relues par un enseignant.
-- Le **tableau de bord parents** complet (graphiques) n'est pas encore codé : voir la maquette.
+- Le **tableau de bord parents** est pensé pour l'écran paysage de la tablette ; la mise en page
+  téléphone en portrait de la maquette n'est pas encore faite. Le référentiel de compétences
+  (`content/competences.json`) n'est qu'un extrait : 12 compétences de CM1 pour la démonstration.
+- L'Anglais n'a pas encore de compétences : il apparaîtra dans le tableau de bord dès qu'elles
+  seront ajoutées au contenu.

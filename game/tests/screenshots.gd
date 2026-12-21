@@ -55,5 +55,24 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	await _shot("4_pont_repare")
+	world.queue_free()
+
+	# Tableau de bord parents avec un historique de démonstration.
+	gs.level = "CM1"
+	gs.seed_demo_data()
+	var dash: Control = load("res://scripts/parent/parent_dashboard.gd").new()
+	root.add_child(dash)
+	await _shot("5_tableau_de_bord_semaine")
+	dash.set_period("annee")
+	dash._open_disciplines["Mathématiques"] = true
+	dash.refresh()
+	await _shot("6_tableau_de_bord_annee")
+	dash._open_disciplines.clear()
+	dash.refresh()
+	await process_frame
+	dash._scroll.scroll_vertical = 560
+	await _shot("7_tableau_de_bord_evolution")
+	dash._scroll.scroll_vertical = 100000
+	await _shot("8_tableau_de_bord_conseils")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
 	quit()

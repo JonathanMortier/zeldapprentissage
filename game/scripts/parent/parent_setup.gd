@@ -1,8 +1,13 @@
 extends Control
 ## Premier lancement : le parent crée son code, choisit le niveau de l'enfant,
 ## le mode de lancement et les limites de temps (voir le plan, §7).
+## En mode réglages (edit_mode, depuis l'espace parents), le code peut rester vide
+## pour garder l'actuel.
 
 signal done
+signal cancelled
+
+var edit_mode := false   ## à fixer avant d'ajouter le nœud à l'arbre
 
 const LEVELS := [
 	["Cycle 2", ["CP", "CE1", "CE2"]],
@@ -21,11 +26,11 @@ var _error: Label
 
 func _ready() -> void:
 	var column := UiKit.centered_card(self, UiKit.NIGHT, 820, true)
-	var scroll_hint := UiKit.label("Cette étape est réservée à un adulte.", 30, UiKit.NIGHT)
-	column.add_child(scroll_hint)
+	var title := "Réglages de %s" % GameState.child_name if edit_mode else "Cette étape est réservée à un adulte."
+	column.add_child(UiKit.label(title, 30, UiKit.NIGHT))
 
-	_code = _line("Créer le code parent (6 chiffres)", true)
-	_code2 = _line("Confirmer le code parent", true)
+	_code = _line("Nouveau code parent (vide = garder l'actuel)" if edit_mode else "Créer le code parent (6 chiffres)", true)
+	_code2 = _line("Confirmer le nouveau code" if edit_mode else "Confirmer le code parent", true)
 	column.add_child(_code)
 	column.add_child(_code2)
 
@@ -59,9 +64,16 @@ func _ready() -> void:
 
 	_error = UiKit.label("", 20, Color("a52a1f"))
 	column.add_child(_error)
-	var go := UiKit.button("Commencer l'aventure", 360)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var go := UiKit.button("Enregistrer" if edit_mode else "Commencer l'aventure", 360)
 	go.pressed.connect(_submit)
-	column.add_child(go)
+	row.add_child(go)
+	if edit_mode:
+		var cancel := UiKit.button("Annuler", 200)
+		cancel.pressed.connect(func(): cancelled.emit())
+		row.add_child(cancel)
+	column.add_child(row)
 
 
 func _line(placeholder: String, secret: bool) -> LineEdit:
@@ -95,10 +107,11 @@ func _submit() -> void:
 	if _code.text != _code2.text:
 		_error.text = "Les deux codes ne sont pas identiques."
 		return
-	var problem := GameState.set_parent_code(_code.text)
-	if problem != "":
-		_error.text = problem
-		return
+	if not (edit_mode and _code.text == ""):
+		var problem := GameState.set_parent_code(_code.text)
+		if problem != "":
+			_error.text = problem
+			return
 	GameState.child_name = _name.text.strip_edges() if _name.text.strip_edges() != "" else "Héros"
 	GameState.level = _level.get_item_metadata(_level.selected)
 	GameState.launch_mode = "libre" if _alone.button_pressed else "code"

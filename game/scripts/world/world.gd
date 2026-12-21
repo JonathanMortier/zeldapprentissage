@@ -13,7 +13,7 @@ const DialogueBox := preload("res://scripts/ui/dialogue_box.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const BridgePuzzle := preload("res://scripts/puzzles/pont_a_poids.gd")
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
-const ParentPanel := preload("res://scripts/parent/parent_panel.gd")
+const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 
 @export var map_id := "pied_des_montagnes"
 
@@ -151,8 +151,13 @@ func path_to(target: Vector2i) -> Array[Vector2i]:
 
 # ============================ Commandes ============================
 
+func _input(event: InputEvent) -> void:
+	# Toute action de l'enfant (y compris dans une énigme) compte comme activité.
+	if event is InputEventScreenTouch or event is InputEventMouseButton or event is InputEventKey or event is InputEventScreenDrag:
+		_input_this_frame = true
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	_input_this_frame = true
 	if _ui_busy():
 		return
 	if event is InputEventScreenTouch and event.pressed:
@@ -162,8 +167,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	var busy := _ui_busy()
-	if not busy:
-		GameState.tick_play_time(delta, _input_this_frame or player.is_moving())
+	# Le temps compte pendant le jeu et les énigmes, pas dans l'espace parents.
+	var in_puzzle: bool = overlay != null and overlay.get_script() == BridgePuzzle
+	if overlay == null or in_puzzle:
+		GameState.tick_play_time(delta, _input_this_frame or player.is_moving(), in_puzzle)
 	_input_this_frame = false
 	if busy or player.is_moving():
 		return
@@ -291,7 +298,7 @@ func _open_parent_gate() -> void:
 	gate.accepted.connect(func():
 		_close_overlay()
 		var panel := Control.new()
-		panel.set_script(ParentPanel)
+		panel.set_script(ParentDashboard)
 		ui.add_child(panel)
 		panel.closed.connect(_close_overlay)
 		overlay = panel)

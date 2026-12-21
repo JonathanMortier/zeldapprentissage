@@ -4,6 +4,7 @@ extends SceneTree
 ## Ils vérifient la logique (conversions isométriques, code parent, maîtrise,
 ## temps de jeu, génération d'énigmes) puis jouent la zone de bout en bout :
 ## aller au pont, résoudre l'énigme, traverser, ouvrir le coffre.
+## Enfin, ils vérifient les calculs et l'affichage du tableau de bord parents.
 
 var failures := 0
 var checks := 0
@@ -33,6 +34,8 @@ func _run() -> void:
 	test_play_time(gs)
 	test_puzzle_generation()
 	await test_full_zone(gs)
+	test_dashboard_data()
+	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
 	print("%d vérifications, %d échec(s)" % [checks, failures])
@@ -48,6 +51,7 @@ func _reset(gs: Node) -> void:
 	gs.pages = []
 	gs.museum = []
 	gs.usage = {}
+	gs.usage_puzzle = {}
 	gs.level = "CM1"
 	gs.daily_minutes = 45
 	gs.weekly_minutes = 240
@@ -140,6 +144,10 @@ func test_full_zone(gs: Node) -> void:
 			break
 	check(world.overlay != null, "énigme ouverte en arrivant au socle")
 	var puzzle: Control = world.overlay
+	var before: float = gs.usage_puzzle.get(gs.today_key(), 0.0)
+	for i in 5:
+		await process_frame
+	check(gs.usage_puzzle.get(gs.today_key(), 0.0) > before, "le temps passé sur l'énigme est compté comme « énigmes »")
 	# Une erreur ne bloque pas le jeu.
 	puzzle.placed.assign([])
 	puzzle._on_check()
@@ -167,3 +175,115 @@ func test_full_zone(gs: Node) -> void:
 	world.queue_free()
 	await process_frame
 	zone_done = true
+
+
+func test_dashboard_data() -> void:
+	# Rythme attendu : part de l'année scolaire écoulée (1er septembre → 30 juin).
+	check(DashboardData.school_year_start("2027-03-10") == "2026-09-01", "début d'année scolaire (mars)")
+	check(DashboardData.school_year_start("2026-10-02") == "2026-09-01", "début d'année scolaire (octobre)")
+	check(is_zero_approx(DashboardData.expected_pace("2026-09-01")), "rythme attendu nul à la rentrée")
+	check(is_equal_approx(DashboardData.expected_pace("2027-06-30"), 1.0), "rythme attendu complet fin juin")
+	check(is_equal_approx(DashboardData.expected_pace("2027-08-15"), 1.0), "rythme attendu plafonné l'été")
+	var mid := DashboardData.expected_pace("2027-01-31")
+	check(mid > 0.5 and mid < 0.55, "rythme attendu à mi-année (%.2f)" % mid)
+	check(DashboardData.school_months("2026-12-16").size() == 10, "dix mois d'école")
+	check(DashboardData.school_months("2026-12-16")[9][2] == "2027-06-30", "dernier jour de juin")
+
+	# Graphique du temps : 16 décembre 2026 = mercredi.
+	var usage := {"2026-12-16": 600.0, "2026-12-14": 1200.0, "2026-12-07": 900.0, "2026-10-01": 300.0}
+	var puzzle := {"2026-12-16": 300.0, "2026-12-14": 9999.0}
+	var week := DashboardData.time_bars(usage, puzzle, "semaine", "2026-12-16")
+	check(week.size() == 7, "7 colonnes pour la semaine")
+	check(week[6]["label"] == "mer." and is_equal_approx(week[6]["total"], 10.0), "aujourd'hui : 10 min")
+	check(is_equal_approx(week[6]["puzzle"], 5.0) and is_equal_approx(week[6]["adventure"], 5.0), "énigmes + aventure = total")
+	check(is_equal_approx(week[4]["puzzle"], 20.0), "le temps d'énigmes ne dépasse jamais le temps total")
+	var month := DashboardData.time_bars(usage, puzzle, "mois", "2026-12-16")
+	check(month.size() == 4, "4 colonnes pour le mois")
+	check(is_equal_approx(month[3]["total"], 30.0) and is_equal_approx(month[2]["total"], 15.0), "regroupement par semaine (lundi)")
+	var year := DashboardData.time_bars(usage, puzzle, "annee", "2026-12-16")
+	check(year.size() == 10 and year[0]["label"] == "sept.", "année scolaire de septembre à juin")
+	check(is_equal_approx(year[3]["total"], 45.0) and is_equal_approx(year[1]["total"], 5.0), "regroupement par mois")
+	check(year[4]["future"] and not year[3]["future"], "les mois à venir sont marqués")
+	check(DashboardData.format_minutes(75) == "1 h 15" and DashboardData.format_minutes(9.6) == "10 min", "format des durées")
+
+	# Maîtrise rejouée à une date donnée.
+	var attempts := [
+		{"competence": "A", "reussi": true, "indices": 0, "date": "2026-12-01"},
+		{"competence": "A", "reussi": true, "indices": 0, "date": "2026-12-10"},
+	]
+	check(int(DashboardData.mastery_at(attempts, "2026-12-05").get("A", 0)) == 12, "maîtrise au 5 décembre")
+	check(int(DashboardData.mastery_at(attempts, "2026-12-31").get("A", 0)) == 24, "maîtrise au 31 décembre")
+	check(DashboardData.sentence("Lina", {"minutes": 0.0}, "semaine").contains("pas encore joué"), "phrase sans jeu")
+
+
+func test_dashboard(gs: Node) -> void:
+	var comps: Dictionary = root.get_node("ContentDB").competences
+	gs.level = "CM1"
+	gs.seed_demo_data()
+	var today: String = gs.today_key()
+	check(gs.usage.size() > 40, "données de démo : temps de jeu (%d jours)" % gs.usage.size())
+	check(not gs.usage.has(today), "données de démo : aujourd'hui reste libre")
+	check(gs.attempts.size() > 100, "données de démo : énigmes")
+	var ok := true
+	for key in gs.usage:
+		if float(gs.usage_puzzle.get(key, 0.0)) > float(gs.usage[key]):
+			ok = false
+	check(ok, "données de démo : énigmes ≤ temps total")
+
+	var groups := DashboardData.level_competences(comps, "CM1")
+	var count := 0
+	for d in groups:
+		count += groups[d].size()
+	check(groups.size() == 4 and count == 12, "compétences de CM1 par matière (%d)" % count)
+	var rows := DashboardData.discipline_progress(comps, "CM1", gs.mastery, gs.attempts)
+	check(rows.size() == 4 and rows[0]["discipline"] == "Français", "matières dans l'ordre de la maquette")
+	for r in rows:
+		check(r["ratio"] >= 0.0 and r["ratio"] <= 1.0 and r["acquired"] <= r["total"], "progrès borné (%s)" % r["discipline"])
+	var s := DashboardData.summary(gs, comps, "annee", today)
+	var since_sept := 0
+	for at in gs.attempts:
+		if at["date"] >= DashboardData.school_year_start(today):
+			since_sept += 1
+	check(s["attempts"] == since_sept, "résumé : les énigmes depuis la rentrée (%d)" % since_sept)
+	check(s["puzzle_minutes"] <= s["minutes"] and s["acquired"] <= s["competences"], "résumé cohérent")
+	var series := DashboardData.progress_series(comps, "CM1", gs.attempts, "mois", today)
+	check(series["labels"].size() == 4 and series["series"].size() == 4, "courbes : 4 points, 4 matières")
+	var advice := DashboardData.strengths_and_gaps(comps, "CM1", gs.mastery, gs.attempts)
+	check(advice["strong"].size() <= 3 and advice["weak"].size() <= 3, "au plus 3 points forts et 3 à renforcer")
+	for item in advice["weak"]:
+		check(item["idee"] != "", "idée hors écran pour %s" % item["id"])
+
+	# L'écran lui-même : chaque période s'affiche, les réglages s'ouvrent et se ferment.
+	gs.set_parent_code("418253")
+	var hash_before: String = gs.parent_hash
+	var dash: Control = load("res://scripts/parent/parent_dashboard.gd").new()
+	root.add_child(dash)
+	await process_frame
+	for p in ["semaine", "mois", "annee"]:
+		dash.set_period(p)
+		await process_frame
+		await process_frame
+		check(dash._content.get_child_count() >= 5, "tableau de bord affiché (%s)" % p)
+	var limit_shown := false
+	dash.set_period("semaine")
+	await process_frame
+	for node in dash.find_children("*", "Control", true, false):
+		if node is Charts.TimeBars:
+			limit_shown = node.limit_minutes == 45.0
+	check(limit_shown, "limite du jour sur le graphique de la semaine")
+	dash.open_settings()
+	await process_frame
+	var setup: Control = dash.get_child(dash.get_child_count() - 1)
+	setup._daily.value = 30
+	setup._submit()
+	await process_frame
+	check(gs.daily_minutes == 30, "réglages modifiés depuis le tableau de bord")
+	check(gs.parent_hash == hash_before, "code vide dans les réglages = code inchangé")
+	check(not is_instance_valid(setup) or setup.is_queued_for_deletion(), "réglages refermés")
+	var closed := [false]
+	dash.closed.connect(func(): closed[0] = true)
+	dash.closed.emit()
+	check(closed[0], "bouton Verrouiller")
+	dash.queue_free()
+	await process_frame
+	_reset(gs)
