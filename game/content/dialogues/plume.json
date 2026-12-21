@@ -2,7 +2,7 @@
   "accueil": [
     "Bonjour {prenom} ! Je suis Plume, ta chouette-lanterne.",
     "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
-    "Six gardiens du savoir protègent les pages. Réponds à leurs questions pour rallumer leurs cristaux !",
+    "Six gardiens du savoir protègent les pages. Réussis toutes leurs questions pour remplir leurs cristaux et terminer le monde !",
     "Ramasse aussi les étincelles dorées : il y en a partout, et même cachées dans les buissons. Touche un buisson pour le couper.",
     "Avec assez d'étincelles, tu gagneras des chapeaux. Touche le sol pour te déplacer, et touche-moi si tu as besoin d'aide !"
   ],
@@ -26,8 +26,8 @@
     "Plume se repose. On se retrouve {retour} !"
   ],
   "gardien_page": [
-    "Bravo, {prenom} ! {gardien} te confie une page du Grand Livre.",
-    "Elle brille déjà dans ton musée !"
+    "Bravo, {prenom} ! Tu as réussi toutes les questions de {gardien}.",
+    "Son cristal brille en or, et il te confie une page du Grand Livre !"
   ],
   "gardien_revu": [
     "Bien joué, {prenom} ! {gardien} est content de t'avoir revu.",
@@ -41,11 +41,18 @@
     "Ramasse des étincelles : à 5, tu gagneras un nouveau chapeau !"
   ],
   "grand_final": [
-    "Les six cristaux brillent ! Le pied des Montagnes est sauvé, {prenom} !",
+    "Tu as réussi toutes les questions des six gardiens : le monde est terminé, {prenom} !",
     "Tu peux revenir voir les gardiens pour t'entraîner et gagner encore des étincelles."
   ],
   "minijeu_debloque": [
     "Et ce n'est pas tout : tu as débloqué un mini-jeu, « {jeu} » !",
     "Touche le bouton « Mini-jeux » en haut de l'écran pour y jouer."
+  ],
+  "gardien_progres": [
+    "Bien joué, {prenom} ! {gardien} : {faites} questions réussies sur {total}.",
+    "Il en reste {reste} à découvrir. Reviens le voir pour remplir son cristal !"
+  ],
+  "gardien_progres_un": [
+    "Presque, {prenom} ! Il ne reste plus qu'une question à découvrir chez {gardien}."
   ]
 }

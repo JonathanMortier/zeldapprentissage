@@ -93,6 +93,9 @@ game/
     questions/             questions des gardiens, un fichier par matière
     maps/                  cartes dessinées avec des lettres (voir la légende dans le fichier)
   assets/sons/           bruitages et musique (fabriqués par tools/generer_sons.py)
+  assets/images/         dessins du décor et des personnages (SVG : arbres, héros, chapeaux…)
+  assets/shaders/        la mer animée (calculée par la carte graphique)
+  tools/                 générateurs : île du premier monde, sons, aperçu web
   scenes/                main.tscn (point d'entrée), world.tscn (la zone)
   scripts/
     autoload/              ContentDB (lecture du contenu), GameState (sauvegarde, code parent, temps,
@@ -106,9 +109,22 @@ game/
   tests/                 tests automatiques et captures d'écran
 ```
 
-**Modifier la carte** : dans `content/maps/pied_des_montagnes.json` (30 × 20 cases), chaque
-lettre est une case (`T` arbre, `~` rivière, `=` pont, `C` coffre, `f` fleurs, `R` rocher,
-`1` à `9` gardiens…, la légende complète est dans le fichier). **Changer la difficulté** : dans
+**Modifier la carte** : le premier monde est une île de 56 × 42 cases, fabriquée par
+`python3 game/tools/generer_ile.py` (forme de la côte, rivière, lac, chemins, forêts ; changer
+`SEED` donne une autre île, le script vérifie que tout reste atteignable). Le résultat est
+`content/maps/pied_des_montagnes.json`, où chaque lettre est une case (`o` mer, `p` plage,
+`T` arbre, `~` rivière, `=` pont, `C` coffre, `f` fleurs, `R` rocher, `1` à `9` gardiens…, la
+légende complète est dans le fichier) : on peut aussi le retoucher à la main.
+
+**Terminer un monde** : il faut réussir **toutes** les questions de chaque gardien (celles du
+niveau de l'enfant). Chaque série en pose 3, en commençant par celles pas encore réussies ; la
+jauge autour du cristal montre l'avancée. Quand un gardien est complet, son cristal devient
+doré et l'enfant gagne une page du Grand Livre ; quand tous le sont, le monde est terminé et
+le mini-jeu suivant se débloque.
+
+**Dessins** : les décors et personnages sont des fichiers SVG dans `assets/images/` (dessinés
+deux fois plus grands, affichés à moitié pour rester nets). `scripts/world/art.gd` indique pour
+chacun le point posé au sol ; on peut remplacer un dessin par un autre du même nom. **Changer la difficulté** : dans
 `content/puzzles/pont_a_poids.json`, chaque niveau a son nombre de blocs et ses valeurs min/max.
 
 ### Ajouter des questions
@@ -164,7 +180,8 @@ Ils vérifient les conversions isométriques, le code parent (codes simples refu
 des énigmes pour chaque niveau, puis jouent la zone de bout en bout (énigme, pont, coffre).
 Ils contrôlent aussi les calculs du tableau de bord (regroupement par jour, semaine et mois,
 rythme attendu, maîtrise rejouée dans le temps), affichent l'écran pour chaque période et
-modifient un réglage depuis le tableau de bord. Ils ramassent des étincelles, coupent un buisson,
+modifient un réglage depuis le tableau de bord. Ils vérifient qu'un gardien n'est terminé
+qu'après toutes ses questions, et qu'une série de révision ne redonne pas de page. Ils ramassent des étincelles, coupent un buisson,
 débloquent un chapeau, vérifient que le sol n'est pas redessiné à chaque image, puis
 débloquent et jouent les trois mini-jeux. Si une erreur de script interrompt un test, le
 bilan le signale (« le test … est allé jusqu'au bout »).
@@ -172,10 +189,11 @@ bilan le signale (« le test … est allé jusqu'au bout »).
 Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screenshots.gd -- <dossier>`.
 
 Légèreté sur téléphone : `godot --headless --path game -s res://tests/bench_monde.gd` affiche le
-temps de calcul moyen d'une image sur la carte (environ 0,4 ms sur un ordinateur ; un téléphone
+temps de calcul moyen d'une image sur la carte (environ 0,7 ms sur un ordinateur ; un téléphone
 dans un navigateur est 5 à 10 fois plus lent). Pour que ça reste fluide : le sol n'est dessiné
-qu'une fois (seules les vagues sont animées, 12 fois par seconde), seuls les éléments animés
-sont redessinés, et la version web limite la finesse de l'image à 2 pixels par point
+qu'une fois, par morceaux de 8 × 8 cases (ceux hors de l'écran ne sont pas affichés), la mer
+est animée par la carte graphique, les dessins sont des images préparées une fois, seuls les
+éléments animés sont redessinés, et la version web limite la finesse de l'image à 2 pixels par point
 (les téléphones récents en ont souvent 3, ce qui fait plus du double de pixels à calculer).
 
 **Sons** : bruitages et musique sont fabriqués par `python3 game/tools/generer_sons.py`

@@ -19,14 +19,9 @@ func hit(point: Vector2) -> bool:
 
 
 func _draw() -> void:
-	var y := -60.0 + sin(_time * 3.0) * 5.0
-	draw_circle(Vector2(0, y), 30, Color(1.0, 0.85, 0.4, 0.18))       # halo de lanterne
-	draw_circle(Vector2(0, y), 18, Color("c98b4a"))                     # corps
-	draw_circle(Vector2(0, y + 5), 11, Color("e8c294"))                 # ventre
-	draw_circle(Vector2(-7, y - 5), 6, Color.WHITE)
-	draw_circle(Vector2(7, y - 5), 6, Color.WHITE)
-	draw_circle(Vector2(-7, y - 5), 3, Color("191919"))
-	draw_circle(Vector2(7, y - 5), 3, Color("191919"))
-	draw_colored_polygon(PackedVector2Array([Vector2(-3, y), Vector2(3, y), Vector2(0, y + 5)]), Color("f2a600"))
-	draw_colored_polygon(PackedVector2Array([Vector2(-16, y - 12), Vector2(-10, y - 24), Vector2(-6, y - 14)]), Color("c98b4a"))
-	draw_colored_polygon(PackedVector2Array([Vector2(16, y - 12), Vector2(10, y - 24), Vector2(6, y - 14)]), Color("c98b4a"))
+	var y := -64.0 + sin(_time * 3.0) * 5.0
+	draw_colored_polygon(PackedVector2Array([Vector2(-14, 0), Vector2(0, -5), Vector2(14, 0), Vector2(0, 5)]), Color(0, 0, 0, 0.15))
+	draw_circle(Vector2(0, y), 36, Color(1.0, 0.85, 0.4, 0.16))       # halo de lanterne
+	draw_circle(Vector2(0, y), 27, Color(1.0, 0.9, 0.5, 0.14))
+	var flip := target != null and target.position.x < position.x
+	Art.draw(self, "plume", Vector2(0, y), flip)

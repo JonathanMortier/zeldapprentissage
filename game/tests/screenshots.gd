@@ -56,16 +56,17 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	await _shot("4_pont_repare")
-	world.player.place_at(Vector2i(19, 6))
+	world.player.place_at(_walkable_near(world, world.special["M"] + Vector2i(2, 2)))
 	for i in 30:
 		await process_frame
 	await _shot("4b_village_des_gardiens")
 	# Couper un buisson qui cache une étincelle (avec un chapeau de magicien).
-	world.player.place_at(Vector2i(14, 4))
+	var bush: Vector2i = world.bushes.keys().filter(func(c): return world.bushes[c])[0]
+	world.player.place_at(_walkable_near(world, bush + Vector2i(1, 0)))
 	world.player.hat = "magicien"
 	for i in 20:
 		await process_frame
-	world.cut_bush(Vector2i(13, 4))
+	world.cut_bush(bush)
 	for i in 6:
 		await process_frame
 	await _shot("4e_buisson_coupe")
@@ -148,3 +149,13 @@ func _run() -> void:
 	await _shot("8_tableau_de_bord_conseils")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
 	quit()
+
+
+func _walkable_near(world: Node2D, cell: Vector2i) -> Vector2i:
+	for r in 6:
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c := cell + Vector2i(dx, dy)
+				if world.is_walkable(c):
+					return c
+	return cell

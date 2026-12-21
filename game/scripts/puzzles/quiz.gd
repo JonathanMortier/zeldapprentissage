@@ -35,18 +35,29 @@ var _hint: Button
 var _results: Control
 
 
-## Choisit les questions d'une série : celles de la classe de l'enfant (sinon toutes),
-## en évitant les questions récentes, les compétences les moins maîtrisées d'abord.
-static func pick(all: Array, level: String, mastery: Dictionary, rng: RandomNumberGenerator, count := SERIES) -> Array:
+## Les questions d'un gardien pour ce niveau (toutes s'il y en a moins de 3 pour ce niveau).
+## Ce sont elles qu'il faut toutes réussir pour terminer le monde.
+static func pool_for(all: Array, level: String) -> Array:
 	var pool: Array = all.filter(func(q): return level in q.get("classes", []))
-	if pool.size() < count:
-		pool = all.duplicate()
+	return pool if pool.size() >= SERIES else all.duplicate()
+
+
+## Identifiant d'une question pour la sauvegarde (unique entre les matières).
+static func key(bank_id: String, q: Dictionary) -> String:
+	return "%s/%s" % [bank_id, q.get("id", "")]
+
+
+## Choisit les questions d'une série : d'abord celles pas encore réussies, puis les
+## compétences les moins maîtrisées, en évitant les questions récentes.
+static func pick(all: Array, level: String, mastery: Dictionary, rng: RandomNumberGenerator, count := SERIES, bank_id := "") -> Array:
+	var pool: Array = pool_for(all, level)
 	var fresh: Array = pool.filter(func(q): return not recent.has(q["id"]))
 	if fresh.size() >= count:
 		pool = fresh
 	var scored: Array = []
 	for q in pool:
-		scored.append([int(mastery.get(q["competence"], 0)) + rng.randf() * 25.0, q])
+		var solved := 1000 if bank_id != "" and GameState.is_question_solved(key(bank_id, q)) else 0
+		scored.append([solved + int(mastery.get(q["competence"], 0)) + rng.randf() * 25.0, q])
 	scored.sort_custom(func(a, b): return a[0] < b[0])
 	var out: Array = []
 	for s in scored.slice(0, count):
@@ -59,7 +70,7 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 	if rng == null:
 		rng = RandomNumberGenerator.new()
 		rng.randomize()
-	questions = pick(bank.get("questions", []), level, GameState.mastery, rng)
+	questions = pick(bank.get("questions", []), level, GameState.mastery, rng, SERIES, bank.get("id", ""))
 	for q in questions:
 		recent.append(q["id"])
 	recent = recent.slice(-12)
@@ -147,6 +158,7 @@ func choose(answer: String, button: Button = null) -> bool:
 	var duration := (Time.get_ticks_msec() - _started_ms) / 1000.0
 	if answer == q.get("reponse", ""):
 		_solved = true
+		GameState.mark_question_solved(key(bank.get("id", ""), q))
 		if not _failed:
 			stars += 1
 			GameState.record_attempt(q["competence"], true, hints_used, duration)

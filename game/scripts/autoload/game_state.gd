@@ -167,6 +167,23 @@ func add_to_museum(fiche_id: String) -> void:
 		save_game()
 
 
+# ============================ Questions réussies ============================
+# Une question compte quand l'enfant a fini par trouver la bonne réponse.
+# Un monde est terminé quand toutes les questions de ses gardiens sont réussies.
+
+func mark_question_solved(key: String) -> void:
+	var solved: Dictionary = flags.get("questions_reussies", {})
+	if solved.has(key):
+		return
+	solved[key] = true
+	flags["questions_reussies"] = solved
+	save_game()
+
+
+func is_question_solved(key: String) -> bool:
+	return Dictionary(flags.get("questions_reussies", {})).has(key)
+
+
 # ============================ Mondes et mini-jeux ============================
 # Chaque monde terminé débloque un mini-jeu (voir content/minijeux.json).
 

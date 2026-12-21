@@ -2,21 +2,28 @@ extends Node2D
 ## Élément du décor posé sur une case : arbre, rocher, buisson, étincelle, coffre,
 ## socle d'énigme, pierre gravée, gardien du savoir.
 ## Rangé dans un nœud trié par profondeur (y_sort) pour passer devant ou derrière le héros.
+## Les illustrations viennent d'assets/images (voir art.gd).
 
 const Effects := preload("res://scripts/world/effects.gd")
+const TREES := ["arbre_rond", "arbre_rond", "arbre_clair", "sapin"]
 
 var kind := "tree"
+var variant := 0           ## arbres : quelle illustration (choisie selon la case)
 var opened := false
 var label_text := ""
 var color := Color.WHITE   ## couleur de la matière (gardiens)
-var done := false          ## gardien : série de questions déjà réussie
+var done := false          ## gardien : toutes ses questions sont réussies
+var progress := 0.0:       ## gardien : part des questions réussies (0 à 1)
+	set(value):
+		progress = value
+		queue_redraw()
 var _time := 0.0
 var _base_y := 0.0
 
 
 func _ready() -> void:
 	# Seuls les gardiens et les étincelles sont animés : les arbres, rochers et
-	# buissons ne coûtent rien à chaque image.
+	# buissons sont dessinés une fois pour toutes.
 	set_process(kind == "gardien" or kind == "spark")
 	_base_y = position.y
 	_time = randf() * TAU
@@ -34,60 +41,66 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	match kind:
 		"tree":
-			draw_rect(Rect2(-5, -26, 10, 26), Color("6f4a26"))
-			draw_circle(Vector2(0, -46), 26, Color("3f7f45"))
-			draw_circle(Vector2(-12, -38), 16, Color("4b9152"))
-			draw_circle(Vector2(10, -56), 14, Color("57a05d"))
-		"chest":
-			var body := Color("b07a3a") if not opened else Color("8a5d2b")
-			draw_rect(Rect2(-22, -26, 44, 26), body)
-			draw_rect(Rect2(-22, -26, 44, 26), Color("5a3a18"), false, 3.0)
-			if opened:
-				draw_rect(Rect2(-22, -40, 44, 12), Color("c9944f"))
-				draw_circle(Vector2(0, -36), 8, Color("f2c75c"))
-			else:
-				draw_rect(Rect2(-22, -34, 44, 10), Color("c9944f"))
-				draw_rect(Rect2(-4, -22, 8, 10), Color("f2c75c"))
-		"socle":
-			draw_colored_polygon(PackedVector2Array([Vector2(0, -16), Vector2(28, -4), Vector2(0, 8), Vector2(-28, -4)]), Color("9aa0a6"))
-			draw_colored_polygon(PackedVector2Array([Vector2(-28, -4), Vector2(0, 8), Vector2(0, 14), Vector2(-28, 2)]), Color("7b8187"))
-			draw_colored_polygon(PackedVector2Array([Vector2(28, -4), Vector2(0, 8), Vector2(0, 14), Vector2(28, 2)]), Color("6a7076"))
-			if label_text != "":
-				draw_string(ThemeDB.fallback_font, Vector2(-16, -1), label_text, HORIZONTAL_ALIGNMENT_CENTER, 32, 16, Color("22335b"))
-		"rock":
-			draw_colored_polygon(PackedVector2Array([Vector2(-26, 2), Vector2(-20, -22), Vector2(-4, -32), Vector2(16, -26), Vector2(26, 0)]), Color("8d9196"))
-			draw_colored_polygon(PackedVector2Array([Vector2(-4, -32), Vector2(16, -26), Vector2(8, -14), Vector2(-8, -18)]), Color("a9adb1"))
-		"gardien":
-			# Une colonne de pierre surmontée d'un cristal à la couleur de la matière.
-			# Le cristal brille tant que la page n'a pas été gagnée.
-			draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-14, -48), Vector2(14, -48), Vector2(18, 0)]), Color("b9b2a3"))
-			draw_colored_polygon(PackedVector2Array([Vector2(-18, 0), Vector2(-14, -48), Vector2(-6, -48), Vector2(-8, 0)]), Color("a39c8e"))
-			draw_rect(Rect2(-20, -54, 40, 8), Color("8f887a"))
-			var y := -76 + sin(_time * 2.0) * 4.0
-			var crystal := PackedVector2Array([Vector2(0, y - 18), Vector2(13, y), Vector2(0, y + 18), Vector2(-13, y)])
-			if not done:
-				draw_circle(Vector2(0, y), 24 + sin(_time * 3.0) * 3.0, Color(color, 0.25))
-			draw_colored_polygon(crystal, color if not done else Color("f2c75c"))
-			draw_polyline(crystal + PackedVector2Array([crystal[0]]), Color(0, 0, 0, 0.35), 2.0)
-			if label_text != "":
-				draw_string(ThemeDB.fallback_font, Vector2(-14, -20), label_text, HORIZONTAL_ALIGNMENT_CENTER, 28, 20, Color("22335b"))
+			Art.draw(self, TREES[variant % TREES.size()], Vector2.ZERO, variant % 2 == 1)
 		"bush":
-			draw_colored_polygon(_blob(Vector2(0, -12), 24, 15), Color("2f6b36"))
-			draw_colored_polygon(_blob(Vector2(-8, -18), 14, 10), Color("3f8a46"))
-			draw_colored_polygon(_blob(Vector2(9, -16), 12, 9), Color("4b9a52"))
-			draw_circle(Vector2(-12, -10), 2.5, Color("e74c3c"))
-			draw_circle(Vector2(6, -22), 2.5, Color("e74c3c"))
-			draw_circle(Vector2(14, -8), 2.5, Color("e74c3c"))
+			Art.draw(self, "buisson_baies" if variant % 2 == 0 else "buisson")
+		"rock":
+			Art.draw(self, "rocher", Vector2.ZERO, variant % 2 == 1)
+		"chest":
+			Art.draw(self, "coffre_ouvert" if opened else "coffre")
+		"stone":
+			Art.draw(self, "stele")
+		"socle":
+			Art.draw(self, "socle")
+			if label_text != "":
+				_label(Vector2(0, -2), label_text, 18, Color("22335b"))
 		"spark":
 			draw_colored_polygon(_blob(Vector2(0, 2), 10, 4), Color(0, 0, 0, 0.15))
-			draw_circle(Vector2(0, -26), 15, Color(1.0, 0.9, 0.4, 0.3))
-			draw_colored_polygon(Effects.star(Vector2(0, -26), 14, 5, 4), Color("f2c75c"))
-			draw_colored_polygon(Effects.star(Vector2(0, -26), 7, 2.5, 4), Color("fff8d6"))
-		"stone":
-			draw_colored_polygon(PackedVector2Array([Vector2(-16, 0), Vector2(-14, -40), Vector2(0, -50), Vector2(14, -40), Vector2(16, 0)]), Color("a7a9ac"))
-			draw_line(Vector2(-8, -34), Vector2(8, -34), Color("5f6368"), 2.0)
-			draw_line(Vector2(-8, -24), Vector2(8, -24), Color("5f6368"), 2.0)
-			draw_line(Vector2(-8, -14), Vector2(6, -14), Color("5f6368"), 2.0)
+			draw_circle(Vector2(0, -26), 16, Color(1.0, 0.9, 0.4, 0.3))
+			draw_colored_polygon(Effects.star(Vector2(0, -26), 15, 5, 4), Color("b8860b"))
+			draw_colored_polygon(Effects.star(Vector2(0, -26), 12.5, 4, 4), Color("f2c75c"))
+			draw_colored_polygon(Effects.star(Vector2(0, -26), 6, 2.2, 4), Color("fff8d6"))
+		"gardien":
+			_draw_gardien()
+
+
+## Une colonne de pierre surmontée d'un cristal à la couleur de la matière.
+## La jauge autour du cristal se remplit avec les questions réussies ;
+## quand tout est réussi, le cristal devient doré.
+func _draw_gardien() -> void:
+	Art.draw(self, "colonne")
+	_label(Vector2(0, -26), label_text, 22, Color("3f3a30"))
+	var y := -92.0 + sin(_time * 2.0) * 4.0
+	var center := Vector2(0, y)
+	var main := Color("f2c75c") if done else color
+	# Halo et jauge
+	draw_circle(center, 28 + sin(_time * 3.0) * 2.0, Color(main, 0.22 if not done else 0.4))
+	draw_arc(center, 25, 0, TAU, 32, Color(0, 0, 0, 0.25), 5.0)
+	if progress > 0.0:
+		draw_arc(center, 25, -PI / 2, -PI / 2 + TAU * clampf(progress, 0.0, 1.0), 32, Color("fff3b0") if not done else Color.WHITE, 5.0)
+	# Cristal à facettes (le côté gauche plus clair).
+	var top := center + Vector2(0, -19)
+	var bottom := center + Vector2(0, 19)
+	var left := center + Vector2(-13, 0)
+	var right := center + Vector2(13, 0)
+	var light := main.lightened(0.35)
+	var dark := main.darkened(0.25)
+	draw_colored_polygon(PackedVector2Array([top, left, center]), light)
+	draw_colored_polygon(PackedVector2Array([top, right, center]), main)
+	draw_colored_polygon(PackedVector2Array([bottom, left, center]), main)
+	draw_colored_polygon(PackedVector2Array([bottom, right, center]), dark)
+	draw_polyline(PackedVector2Array([top, right, bottom, left, top]), main.darkened(0.6), 2.5)
+	draw_circle(center + Vector2(-5, -8), 2.5, Color(1, 1, 1, 0.8))
+	if done:
+		var t := fmod(_time, 2.5)
+		if t < 0.6:   # petit éclat qui passe de temps en temps
+			draw_colored_polygon(Effects.star(center + Vector2(8, -12), 8 * sin(t / 0.6 * PI), 2, 4), Color.WHITE)
+
+
+func _label(at: Vector2, text: String, size: int, col: Color) -> void:
+	if text == "":
+		return
+	draw_string(ThemeDB.fallback_font, at + Vector2(-20, size * 0.35), text, HORIZONTAL_ALIGNMENT_CENTER, 40, size, col)
 
 
 static func _blob(center: Vector2, rx: float, ry: float) -> PackedVector2Array:

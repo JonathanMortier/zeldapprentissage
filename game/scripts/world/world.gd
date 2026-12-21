@@ -51,7 +51,7 @@ func _ready() -> void:
 	update_objective()
 	Sons.start_music()
 	if lit_crystals() == gardiens.size():
-		GameState.complete_world(map_id)   # partie commencée avant l'arrivée des mini-jeux
+		GameState.complete_world(map_id)   # monde déjà terminé (sauvegarde existante)
 	GameState.play_time_exhausted.connect(_on_time_exhausted)
 	if not GameState.has_flag("intro_vue"):
 		GameState.set_flag("intro_vue")
@@ -83,7 +83,7 @@ func _build_world() -> void:
 				special[ch] = cell
 			match ch:
 				"T":
-					_add_prop(cell, "tree")
+					_add_prop(cell, "tree").variant = int(GroundScript.cell_hash(cell, 99) * 4.0)
 				"C":
 					var chest := _add_prop(cell, "chest")
 					chest.opened = GameState.pages.has(map.get("fiche_coffre", ""))
@@ -93,10 +93,10 @@ func _build_world() -> void:
 				"M":
 					_add_prop(cell, "stone")
 				"R":
-					_add_prop(cell, "rock")
+					_add_prop(cell, "rock").variant = cell.x + cell.y
 				"b", "g":
 					if not GameState.has_flag(_key("buisson", cell)):
-						_add_prop(cell, "bush")
+						_add_prop(cell, "bush").variant = 0 if ch == "g" else 1   # les buissons à baies cachent une étincelle
 						bushes[cell] = ch == "g"
 					elif ch == "g" and not GameState.has_flag(_key("etincelle", cell)):
 						_add_spark(cell)
@@ -109,8 +109,8 @@ func _build_world() -> void:
 				var g := _add_prop(cell, "gardien")
 				g.color = DashboardData.color_for(bank.get("discipline", ""))
 				g.label_text = String(bank.get("sigle", String(bank.get("discipline", "?")).substr(0, 1)))
-				g.done = GameState.has_flag("gardien_" + bank_id)
 				gardiens[cell] = bank_id
+				_refresh_gardien(cell)
 			astar.set_point_solid(cell, not is_walkable(cell))
 
 	player = Node2D.new()
@@ -189,7 +189,7 @@ func _build_ui() -> void:
 
 func cell_char(cell: Vector2i) -> String:
 	if cell.y < 0 or cell.y >= grid.size() or cell.x < 0 or cell.x >= grid[cell.y].length():
-		return "T"
+		return "o"
 	return grid[cell.y][cell.x]
 
 
@@ -199,7 +199,7 @@ func is_walkable(cell: Vector2i) -> bool:
 		return GameState.has_flag("pont_repare")
 	if ch == "b" or ch == "g":
 		return not bushes.has(cell)
-	return ch in [".", "s", "f", "*", "P", "L", "B"]
+	return ch in [".", "s", "f", "p", "*", "P", "L", "B"]
 
 
 ## Chemin vers une case ; si elle est bloquée, vers la case libre voisine la plus proche.
@@ -386,19 +386,46 @@ func change_hat() -> void:
 	Effects.spawn(entities, player.position + Vector2(0, -70), "sparkle", 8)
 
 
+## Questions réussies / questions à réussir chez ce gardien (pour le niveau de l'enfant).
+func bank_progress(bank_id: String) -> Vector2i:
+	var pool: Array = Quiz.pool_for(ContentDB.get_questions(bank_id).get("questions", []), GameState.level)
+	var solved := pool.filter(func(q): return GameState.is_question_solved(Quiz.key(bank_id, q))).size()
+	return Vector2i(solved, pool.size())
+
+
+func world_progress() -> Vector2i:
+	var total := Vector2i.ZERO
+	for id in gardiens.values():
+		total += bank_progress(id)
+	return total
+
+
+## Gardiens dont toutes les questions sont réussies (leur cristal brille).
 func lit_crystals() -> int:
-	return gardiens.values().filter(func(id): return GameState.has_flag("gardien_" + id)).size()
+	return gardiens.values().filter(func(id): return _bank_complete(id)).size()
+
+
+func _bank_complete(bank_id: String) -> bool:
+	var p := bank_progress(bank_id)
+	return p.x >= p.y
+
+
+func _refresh_gardien(cell: Vector2i) -> void:
+	var p := bank_progress(gardiens[cell])
+	props[cell].progress = float(p.x) / maxf(1.0, p.y)
+	props[cell].done = p.x >= p.y
 
 
 ## Le but du moment, affiché sous le compteur de pages.
 func update_objective() -> void:
 	var text := ""
+	var p := world_progress()
 	if not GameState.has_flag("pont_repare"):
-		text = "Objectif : réparer le pont"
-	elif lit_crystals() < gardiens.size():
-		text = "Objectif : rallumer les cristaux (%d / %d)" % [lit_crystals(), gardiens.size()]
+		text = "Objectif : réparer le pont · questions %d / %d" % [p.x, p.y]
+	elif p.x < p.y:
+		text = "Objectif : réussir toutes les questions des gardiens (%d / %d)" % [p.x, p.y]
 	else:
-		text = "Tous les cristaux brillent ! Cherche les étincelles cachées."
+		text = "Monde terminé ! Cherche les étincelles cachées."
 	hud.set_objective(text)
 
 
@@ -435,15 +462,21 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	var earned: int = overlay.stars if overlay and overlay.get_script() == Quiz else 0
 	_close_overlay()
 	var bank := ContentDB.get_questions(bank_id)
-	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien")}
-	if GameState.has_flag("gardien_" + bank_id):
+	_refresh_gardien(cell)
+	update_objective()
+	var p := bank_progress(bank_id)
+	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien"),
+		"reste": p.y - p.x, "faites": p.x, "total": p.y}
+	if p.x < p.y:
+		_reward_series(earned, ContentDB.get_lines("gardien_progres" if p.y - p.x > 1 else "gardien_progres_un", values))
+		return
+	if GameState.has_flag("gardien_fini_" + bank_id):
 		_reward_series(earned, ContentDB.get_lines("gardien_revu", values))
 		return
-	# Première série réussie : le gardien confie une page du Grand Livre
-	# et son cristal se rallume.
-	GameState.set_flag("gardien_" + bank_id)
+	# Toutes les questions de ce gardien sont réussies : il confie une page du
+	# Grand Livre et son cristal s'illumine en doré.
+	GameState.set_flag("gardien_fini_" + bank_id)
 	GameState.add_page("page_" + bank_id)
-	props[cell].done = true
 	Sons.play("recompense")
 	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "sparkle", 24)
 	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "confetti", 30)

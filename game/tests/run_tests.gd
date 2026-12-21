@@ -419,7 +419,7 @@ func test_gardien(gs: Node) -> void:
 		if world.gardiens[cell] == "maths":
 			maths_cell = cell
 		var reachable_before: bool = not world.path_to(cell).is_empty()
-		var side_before: bool = cell.x < world.special["B"].x
+		var side_before: bool = world.gardiens[cell] in ["maths", "francais"]
 		check(reachable_before == side_before, "gardien %s accessible seulement du bon côté du pont" % world.gardiens[cell])
 	# Toucher le gardien : le héros y va et la série de questions s'ouvre.
 	world._on_cell_tapped(maths_cell)
@@ -451,18 +451,36 @@ func test_gardien(gs: Node) -> void:
 	quiz._finish()
 	check(world.overlay == null, "série terminée : retour au jeu")
 	check(gs.sparks() == sparks_before + 2, "chaque étoile donne une étincelle")
-	check(world.hud._objective.text.contains("1 / 6") or not gs.has_flag("pont_repare"), "l'objectif compte les cristaux")
-	check(gs.has_flag("gardien_maths") and gs.pages.has("page_maths"), "le gardien confie une page")
-	check(world.props[maths_cell].done, "le cristal du gardien change de couleur")
+	var progress: Vector2i = world.bank_progress("maths")
+	check(progress.x == 3 and progress.y >= 9, "3 questions réussies sur toutes celles du gardien")
+	check(world.hud._objective.text.contains("3 / %d" % world.world_progress().y), "l'objectif compte les questions réussies")
+	check(not gs.pages.has("page_maths") and not world.props[maths_cell].done, "pas de page tant que toutes les questions ne sont pas réussies")
+	check(is_equal_approx(world.props[maths_cell].progress, 3.0 / progress.y), "le cristal se remplit")
 	while world.dialogue.is_open():
 		world.dialogue._advance()
-	# Une deuxième série ne redonne pas de page.
+	# Les séries suivantes proposent d'abord les questions pas encore réussies.
+	var rounds := 0
+	while world.bank_progress("maths").x < progress.y and rounds < 10:
+		rounds += 1
+		var before_round: int = world.bank_progress("maths").x
+		world.open_quiz(maths_cell)
+		quiz = world.overlay
+		for i in 3:
+			quiz.choose(quiz.current()["reponse"])
+			quiz._on_next()
+		quiz._finish()
+		check(world.bank_progress("maths").x == mini(before_round + 3, progress.y), "chaque série apporte des questions nouvelles")
+		while world.dialogue.is_open():
+			world.dialogue._advance()
+	check(quiz.stars == 3, "trois étoiles quand tout est juste du premier coup")
+	check(gs.has_flag("gardien_fini_maths") and gs.pages.has("page_maths"), "toutes les questions réussies : le gardien confie une page")
+	check(world.props[maths_cell].done, "le cristal du gardien devient doré")
+	# Une série de révision ne redonne pas de page.
 	world.open_quiz(maths_cell)
 	quiz = world.overlay
 	for i in 3:
 		quiz.choose(quiz.current()["reponse"])
 		quiz._on_next()
-	check(quiz.stars == 3, "trois étoiles quand tout est juste du premier coup")
 	quiz._finish()
 	check(gs.pages.size() == 1, "pas de deuxième page pour le même gardien")
 	world.queue_free()
@@ -488,18 +506,18 @@ func test_world_fun(gs: Node) -> void:
 	check(world.sparks.size() >= 15 and world.bushes.size() >= 15, "des étincelles et des buissons sur la carte")
 	check(world.hud._objective.text.contains("pont"), "premier objectif : réparer le pont")
 	# Ramasser une étincelle en marchant dessus.
-	var spark_cell := Vector2i(2, 3)
-	check(world.sparks.has(spark_cell), "étincelle posée en (2, 3)")
+	var spark_cell := _nearest(world, world.sparks.keys())
+	check(world.sparks.has(spark_cell), "une étincelle accessible avant le pont")
 	world._on_cell_tapped(spark_cell)
 	for i in 600:
 		await process_frame
 		if not world.player.is_moving():
 			break
 	check(not world.sparks.has(spark_cell) and gs.sparks() == 1, "étincelle ramassée en passant dessus")
-	check(gs.has_flag("etincelle_2_3"), "étincelle ramassée retenue dans la sauvegarde")
+	check(gs.has_flag("etincelle_%d_%d" % [spark_cell.x, spark_cell.y]), "étincelle ramassée retenue dans la sauvegarde")
 	# Couper un buisson qui cache une étincelle.
-	var bush := Vector2i(9, 2)
-	check(world.bushes.get(bush, false), "buisson à étincelle en (9, 2)")
+	var bush := _nearest(world, world.bushes.keys().filter(func(c): return world.bushes[c]))
+	check(world.bushes.get(bush, false), "un buisson à étincelle accessible avant le pont")
 	check(not world.is_walkable(bush), "un buisson bloque le passage")
 	world._on_cell_tapped(bush)
 	for i in 600:
@@ -513,7 +531,7 @@ func test_world_fun(gs: Node) -> void:
 		await process_frame
 		if not world.player.is_moving():
 			break
-	check(not world.sparks.has(bush) and gs.has_flag("etincelle_9_2"), "l'étincelle du buisson se ramasse")
+	check(not world.sparks.has(bush) and gs.has_flag("etincelle_%d_%d" % [bush.x, bush.y]), "l'étincelle du buisson se ramasse")
 	# Chapeaux : la 5e étincelle débloque la casquette, toucher le héros en change.
 	while world.dialogue.is_open():
 		world.dialogue._advance()
@@ -559,9 +577,14 @@ func test_minigames(gs: Node) -> void:
 	var last_cell := Vector2i(-1, -1)
 	for cell in world.gardiens:
 		last_cell = cell
+	# Toutes les questions réussies, sauf les 3 dernières du dernier gardien.
 	for cell in world.gardiens:
-		if cell != last_cell:
-			gs.flags["gardien_" + world.gardiens[cell]] = true
+		var id: String = world.gardiens[cell]
+		var pool: Array = Quiz.pool_for(root.get_node("ContentDB").get_questions(id)["questions"], gs.level)
+		for i in pool.size():
+			if cell != last_cell or i >= 3:
+				gs.mark_question_solved(Quiz.key(id, pool[i]))
+	check(not gs.minigame_unlocked("serpent"), "il reste des questions : le monde n'est pas terminé")
 	world.open_quiz(last_cell)
 	var quiz: Control = world.overlay
 	for i in 3:
@@ -671,3 +694,15 @@ func test_minigames(gs: Node) -> void:
 	await process_frame
 	_reset(gs)
 	_finished.append("test_minigames")
+
+
+## La case la plus proche du héros (en nombre de pas) parmi celles qu'il peut atteindre.
+func _nearest(world: Node2D, cells: Array) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	var best_len := 1 << 30
+	for c in cells:
+		var path: Array = world.path_to(c)
+		if not path.is_empty() and path.size() < best_len:
+			best_len = path.size()
+			best = c
+	return best
