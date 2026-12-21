@@ -1,6 +1,6 @@
 # Plan de création — Jeu d'aventure éducatif en vue isométrique
 
-> Document de travail — version 2 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
+> Document de travail — version 3 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
 > Nom de code provisoire : **« Les Gardiens du Savoir »**
 
 ---
@@ -32,8 +32,8 @@ Le contenu s'adapte à l'âge et au niveau scolaire de l'enfant, en suivant le *
 **Recommandation** : commencer par le **cycle 3 (CM1-CM2)**, le public le plus à l'aise avec un jeu d'aventure et pour qui le programme se prête bien aux énigmes. Étendre ensuite vers le cycle 2, puis le cycle 4. Le cycle 1 demande un game design très différent (à traiter en dernier, éventuellement comme un mode à part).
 
 **Comment l'âge est pris en compte :**
-- À la création du profil, le parent indique la **classe** de l'enfant → choix du « socle » de contenus.
-- Ensuite, un **moteur adaptatif** ajuste la difficulté par compétence (un enfant peut être en avance en calcul et en difficulté en orthographe).
+- **C'est le parent, et lui seul, qui choisit le niveau** (la classe) de chaque enfant. Ce réglage est protégé par un **code parent** : l'enfant ne peut pas le modifier (détails au §7).
+- Ensuite, un **moteur adaptatif** ajuste la difficulté par compétence, **mais uniquement à l'intérieur du niveau choisi** (un enfant peut être en avance en calcul et en difficulté en orthographe). Il ne change jamais le niveau lui-même : au mieux, il *suggère* au parent un changement dans l'espace parents.
 - Le monde reste le même pour tous ; ce sont les énigmes, les textes et l'aide qui changent.
 
 ---
@@ -158,10 +158,54 @@ Toutes les fiches doivent être **relues par une personne qualifiée** (enseigna
 
 ## 7. Espace parents (et enseignants)
 
-- **Création des profils** (plusieurs enfants par compte), classe, options (combat, temps de jeu).
+### 7.1 Premier lancement : le parent configure le jeu
+Au tout premier lancement, le jeu s'ouvre sur l'**espace parents**, pas sur l'aventure :
+1. Un écran explique en une phrase : « Cette étape est réservée à un adulte. »
+2. Le parent **crée son code parent** (saisi deux fois pour confirmation).
+3. Il crée le profil de chaque enfant : prénom ou pseudo, avatar, et **niveau scolaire** (de la petite section à la 3e, regroupé par cycle).
+4. Il règle les options (combat oui/non, temps de jeu maximal, voix off, police adaptée…).
+5. Il « rend la main » à l'enfant : l'aventure commence.
+
+Le jeu ne démarre pas tant qu'aucun code parent n'a été créé.
+
+### 7.2 Le code parent
+- **Forme** : un code de **6 chiffres** plutôt qu'un mot de passe. Sur téléphone et tablette, c'est beaucoup plus pratique à saisir, et 6 chiffres sont suffisants pour un enfant qui tente au hasard. (Variante possible : mot de passe libre pour les parents qui préfèrent.)
+- **Refus des codes trop simples** : 000000, 123456, 111111, l'année de naissance… sont refusés.
+- **Saisie masquée** (points à la place des chiffres) et clavier numérique dont les touches **ne laissent pas deviner** le code (pas de touche mise en évidence).
+- **Anti-essais** : après 5 erreurs, attente de 1 minute, puis délais de plus en plus longs. Le parent voit dans le tableau de bord qu'il y a eu des tentatives ratées.
+- **Sécurité du stockage** : le code n'est **jamais enregistré en clair**, seulement sous forme d'empreinte chiffrée (« hachage »), pour qu'on ne puisse pas le lire en fouillant les fichiers de sauvegarde.
+- **Session parent temporaire** : une fois le code saisi, l'espace parents reste ouvert quelques minutes, puis se **verrouille automatiquement** (et immédiatement si l'on retourne au jeu).
+
+### 7.3 Ce que protège le code parent
+| Protégé par le code | Libre pour l'enfant |
+|---|---|
+| Choix et changement du **niveau scolaire** | Jouer, explorer, résoudre les énigmes |
+| Création / suppression d'un profil enfant | Choisir son profil sur l'écran d'accueil (sans code) |
+| Temps de jeu maximal, mode sans combat | Personnaliser son héros, sa maison, son compagnon |
+| Tableau de bord détaillé, réinitialisation de la progression | Réglages de confort : volume, taille du texte |
+| Liens vers l'extérieur, achats, compte famille (exigé par les stores, voir §9 bis) | Consulter le musée et ses badges |
+
+Le simple calcul « pour adultes » qu'on voit dans beaucoup d'applications ne suffit **pas** ici : un enfant de CM2 ou de collège sait le résoudre. Le code parent le remplace pour tout ce qui est sensible.
+
+### 7.4 Code oublié
+- **Avec un compte famille** (adresse e-mail du parent) : lien de réinitialisation envoyé par e-mail. C'est la solution la plus sûre.
+- **Sans compte** (jeu 100 % hors ligne) : à la création du code, le jeu affiche un **code de secours** à usage unique, à noter sur papier ou à garder dans le téléphone du parent. Ce code permet de choisir un nouveau code parent.
+- En dernier recours : réinstallation du jeu, ce qui efface la progression (le parent en est prévenu à l'avance).
+
+### 7.5 Limite à connaître (version web)
+Dans le navigateur, un enfant débrouillard pourrait effacer les données du site et repartir de zéro avec un nouveau profil et le niveau de son choix. Il perdrait toute sa progression, ce qui est déjà dissuasif. Pour verrouiller complètement :
+- avec un **compte famille**, le niveau est stocké **sur le serveur** et rétabli à la reconnexion ;
+- sur mobile, les **contrôles parentaux du système** (Google Family Link, Temps d'écran d'Apple) empêchent l'enfant de désinstaller ou réinstaller l'application.
+
+### 7.6 Changer le niveau en cours d'année
+- Le parent peut changer le niveau à tout moment (passage en classe supérieure en septembre, enfant en avance ou en difficulté).
+- **Rien n'est perdu** : l'histoire, les objets et les pouvoirs sont conservés ; seuls les contenus des énigmes changent. Le niveau de maîtrise de chaque compétence est conservé aussi.
+- Le jeu peut **suggérer** un changement (« Lina réussit presque tout en CM1 : passer au CM2 ? »), mais seul le parent décide, avec son code.
+- Un rappel automatique à la **rentrée scolaire** propose au parent de passer à la classe suivante.
+
+### 7.7 Autres fonctions de l'espace parents
 - **Tableau de bord** : temps de jeu, compétences travaillées, points forts, points à renforcer, présentés par discipline et en lien avec le programme.
 - **Contrôle du temps d'écran** : durée maximale par session/jour, fin de session « douce » (le jeu trouve un point d'arrêt naturel).
-- **Accès protégé** (code parent ou petite opération à résoudre, adaptée aux adultes).
 
 ---
 
@@ -269,7 +313,7 @@ Projet Godot ├──────────────► Application iOS / 
 
 Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - Respect du **RGPD** et des recommandations de la **CNIL** sur les mineurs ; consentement parental pour toute donnée en ligne.
-- **Collecte minimale** : un prénom/pseudo et une classe suffisent, pas de nom complet, pas d'adresse, pas de photo.
+- **Collecte minimale** : un prénom/pseudo et une classe suffisent, pas de nom complet, pas d'adresse, pas de photo. L'e-mail du parent n'est demandé que s'il crée un compte famille (synchronisation, récupération du code parent).
 - Pas de chat libre entre joueurs, pas de publicité, pas de pistage publicitaire.
 - Hébergement des données en Europe si synchronisation cloud.
 - Classification **PEGI 3** visée.
@@ -304,13 +348,14 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - Test régulier sur **un vieux téléphone Android, un iPhone/iPad (Safari) et un ordinateur** : performances, son, lisibilité des textes.
 - **3 gabarits d'énigmes** (ex : pont à poids, serrure des accords, frise chronologique).
 - Dialogues avec Plume, système d'indices gradués.
+- Écran de premier lancement avec **création du code parent** et **choix du niveau** (version simple, sans tableau de bord).
 - Objectif : **tester avec 5 à 10 enfants**. Questions clés : est-ce amusant ? les énigmes sont-elles comprises ? l'enfant veut-il continuer ?
 
 ### Phase 2 — Tranche verticale / MVP (3-4 mois)
 - **Une île complète** (ex : Montagnes des Nombres) : village, zone d'exploration, 1 donjon, 1 gardien, 1 pouvoir.
 - 8-10 gabarits d'énigmes, ~30 compétences CM1 couvertes.
 - Moteur adaptatif v1, sauvegarde locale, 10-15 fiches culturelles, musée.
-- Espace parents v1 (profil, classe, temps de jeu, compétences).
+- Espace parents v1 : code parent, choix du niveau protégé, profils, temps de jeu, compétences.
 - Voix off, options d'accessibilité de base.
 - Chargement progressif de la version web, sauvegarde web avec code/fichier d'export.
 - Premières versions **Android** (test interne Google Play) et **iOS** (TestFlight).
@@ -365,6 +410,8 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 | Trop ambitieux pour démarrer | Commencer par **une île, un niveau (CM1), deux matières**. |
 | Données des enfants | Hors ligne par défaut, collecte minimale, conformité RGPD dès la conception. |
 | Jeu lent ou trop lourd sur mobile / dans le navigateur | 2D légère, chargement île par île, tests hebdomadaires sur appareils modestes dès le prototype. |
+| L'enfant contourne le code parent | Code à 6 chiffres non trivial, anti-essais, code jamais stocké en clair, niveau stocké côté serveur avec le compte famille, contrôles parentaux du système. |
+| Le parent oublie son code | Réinitialisation par e-mail (compte famille) ou code de secours affiché à la création. |
 | Perte de sauvegarde dans le navigateur | Compte famille optionnel, code ou fichier de sauvegarde, avertissement aux parents. |
 | Refus de publication sur les stores | Lire les règles « enfants » de Google et d'Apple dès la phase 0 ; ni publicité ni pistage tiers ; barrière parentale. |
 | Ressemblance trop forte avec un jeu existant | Univers, personnages, graphismes et musique originaux dès les premières planches. |
