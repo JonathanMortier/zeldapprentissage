@@ -1,0 +1,39 @@
+; Fichier de configuration du projet Godot.
+; Ouvrir ce dossier (game/) dans Godot 4.8 ou plus récent.
+
+config_version=5
+
+[application]
+
+config/name="Les Gardiens du Savoir"
+config/description="Jeu d'aventure éducatif en vue isométrique, aligné sur le programme scolaire français."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[audio]
+
+general/text_to_speech=true
+
+[autoload]
+
+ContentDB="*res://scripts/autoload/content_db.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.33, 0.55, 0.45, 1)

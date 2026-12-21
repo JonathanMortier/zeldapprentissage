@@ -1,0 +1,108 @@
+extends Control
+## Premier lancement : le parent crée son code, choisit le niveau de l'enfant,
+## le mode de lancement et les limites de temps (voir le plan, §7).
+
+signal done
+
+const LEVELS := [
+	["Cycle 2", ["CP", "CE1", "CE2"]],
+	["Cycle 3", ["CM1", "CM2", "6e"]],
+]
+
+var _code: LineEdit
+var _code2: LineEdit
+var _name: LineEdit
+var _level: OptionButton
+var _alone: CheckButton
+var _daily: SpinBox
+var _weekly: SpinBox
+var _error: Label
+
+
+func _ready() -> void:
+	var column := UiKit.centered_card(self, UiKit.NIGHT, 820, true)
+	var scroll_hint := UiKit.label("Cette étape est réservée à un adulte.", 30, UiKit.NIGHT)
+	column.add_child(scroll_hint)
+
+	_code = _line("Créer le code parent (6 chiffres)", true)
+	_code2 = _line("Confirmer le code parent", true)
+	column.add_child(_code)
+	column.add_child(_code2)
+
+	_name = _line("Prénom ou pseudo de l'enfant", false)
+	_name.text = GameState.child_name
+	column.add_child(_name)
+
+	var level_row := HBoxContainer.new()
+	var level_label := UiKit.label("Niveau scolaire", 24, UiKit.INK, false)
+	level_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	level_row.add_child(level_label)
+	_level = OptionButton.new()
+	_level.custom_minimum_size = Vector2(260, 64)
+	for group in LEVELS:
+		_level.add_separator(group[0])
+		for lv in group[1]:
+			_level.add_item(lv)
+			_level.set_item_metadata(_level.item_count - 1, lv)
+			if lv == GameState.level:
+				_level.select(_level.item_count - 1)
+	level_row.add_child(_level)
+	column.add_child(level_row)
+
+	_alone = CheckButton.new()
+	_alone.text = "L'enfant peut lancer le jeu seul (sans code)"
+	_alone.button_pressed = GameState.launch_mode == "libre"
+	column.add_child(_alone)
+
+	_daily = _spin(column, "Temps maximum par jour (min, 0 = sans limite)", GameState.daily_minutes, 120)
+	_weekly = _spin(column, "Temps maximum par semaine (min, 0 = sans limite)", GameState.weekly_minutes, 840)
+
+	_error = UiKit.label("", 20, Color("a52a1f"))
+	column.add_child(_error)
+	var go := UiKit.button("Commencer l'aventure", 360)
+	go.pressed.connect(_submit)
+	column.add_child(go)
+
+
+func _line(placeholder: String, secret: bool) -> LineEdit:
+	var e := LineEdit.new()
+	e.placeholder_text = placeholder
+	e.secret = secret
+	e.custom_minimum_size = Vector2(0, 60)
+	if secret:
+		e.max_length = ParentCode.LENGTH
+		e.virtual_keyboard_type = LineEdit.KEYBOARD_TYPE_NUMBER
+	return e
+
+
+func _spin(column: VBoxContainer, text: String, value: int, max_value: int) -> SpinBox:
+	var row := HBoxContainer.new()
+	var l := UiKit.label(text, 22)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	var s := SpinBox.new()
+	s.min_value = 0
+	s.max_value = max_value
+	s.step = 5
+	s.value = value
+	s.custom_minimum_size = Vector2(160, 60)
+	row.add_child(s)
+	column.add_child(row)
+	return s
+
+
+func _submit() -> void:
+	if _code.text != _code2.text:
+		_error.text = "Les deux codes ne sont pas identiques."
+		return
+	var problem := GameState.set_parent_code(_code.text)
+	if problem != "":
+		_error.text = problem
+		return
+	GameState.child_name = _name.text.strip_edges() if _name.text.strip_edges() != "" else "Héros"
+	GameState.level = _level.get_item_metadata(_level.selected)
+	GameState.launch_mode = "libre" if _alone.button_pressed else "code"
+	GameState.daily_minutes = int(_daily.value)
+	GameState.weekly_minutes = int(_weekly.value)
+	GameState.save_game()
+	done.emit()

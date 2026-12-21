@@ -1,0 +1,9 @@
+{
+  "_note": "Extrait de démonstration. Le référentiel complet sera construit à partir des programmes officiels (Bulletin officiel, repères annuels de progression sur eduscol).",
+  "MATH-C2-CP-ADD-01":  { "cycle": 2, "classe": "CP",  "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Calculer des sommes simples (nombres jusqu'à 10)" },
+  "MATH-C2-CE1-ADD-01": { "cycle": 2, "classe": "CE1", "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Additionner plusieurs nombres jusqu'à 20" },
+  "MATH-C2-CE2-ADD-02": { "cycle": 2, "classe": "CE2", "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Calculer mentalement des sommes de nombres jusqu'à 100" },
+  "MATH-C3-CM1-CALC-01": { "cycle": 3, "classe": "CM1", "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Calcul mental : additionner et décomposer des nombres" },
+  "MATH-C3-CM2-CALC-02": { "cycle": 3, "classe": "CM2", "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Calcul mental avec des multiples de 5 et de 10" },
+  "MATH-C3-6E-CALC-03":  { "cycle": 3, "classe": "6e",  "discipline": "Mathématiques", "domaine": "Nombres et calcul", "intitule": "Stratégies de calcul mental sur des nombres jusqu'à 1 000" }
+}

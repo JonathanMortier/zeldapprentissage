@@ -1,0 +1,30 @@
+{
+  "id": "pied_des_montagnes",
+  "nom": "Le pied des Montagnes des Nombres",
+  "legende": {
+    "T": "arbre (bloque le passage)",
+    ".": "herbe",
+    "s": "chemin de sable",
+    "~": "rivière (bloque le passage)",
+    "=": "pont cassé (bloque jusqu'à l'énigme réussie)",
+    "P": "départ du héros",
+    "L": "Plume, la chouette-lanterne",
+    "B": "socle de l'énigme du pont à poids",
+    "C": "coffre contenant une page du Grand Livre",
+    "M": "pierre gravée (fiche culturelle)"
+  },
+  "lignes": [
+    "TTTTTTTTTTTTTTTT",
+    "T......~~....CsT",
+    "T.P....~~....s.T",
+    "T..s...~~..T.s.T",
+    "T..L.sB==ssssM.T",
+    "T......~~......T",
+    "T.T....~~...T..T",
+    "T......~~......T",
+    "TTTTTTTTTTTTTTTT"
+  ],
+  "enigme_pont": "pont_a_poids",
+  "fiche_pierre": "pythagore_tables",
+  "fiche_coffre": "page_nombres"
+}

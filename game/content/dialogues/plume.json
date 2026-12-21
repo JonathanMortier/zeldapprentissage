@@ -1,0 +1,26 @@
+{
+  "accueil": [
+    "Bonjour {prenom} ! Je suis Plume, ta chouette-lanterne.",
+    "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
+    "Une page est cachée de l'autre côté de la rivière. Mais le pont est cassé…",
+    "Touche le sol pour te déplacer. Touche-moi si tu as besoin d'aide !"
+  ],
+  "aide_avant_pont": [
+    "Le pont s'ouvre avec le pont à poids, juste devant la rivière.",
+    "Approche-toi du socle et essaie : tu as le droit de te tromper, je suis là pour t'aider."
+  ],
+  "aide_apres_pont": [
+    "Le pont est réparé ! Le coffre est au nord-est, près du chemin de sable."
+  ],
+  "pont_ferme": [
+    "Le pont est cassé. Il faut d'abord résoudre l'énigme du socle."
+  ],
+  "coffre_ouvert": [
+    "Tu as retrouvé une page du Grand Livre ! Les couleurs reviennent sur l'île.",
+    "Elle est rangée dans ton musée. Bravo, {prenom} !"
+  ],
+  "fin_du_temps": [
+    "Je commence à fatiguer… On a bien joué aujourd'hui !",
+    "Plume se repose. On se retrouve {retour} !"
+  ]
+}

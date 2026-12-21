@@ -1,0 +1,19 @@
+{
+  "id": "pont_a_poids",
+  "titre": "Le pont à poids",
+  "consigne": "Pose des blocs sur le plateau pour que leur total fasse exactement le nombre gravé sur le pont.",
+  "niveaux": {
+    "CP":  { "competence": "MATH-C2-CP-ADD-01",  "nb_blocs": 4, "min": 1,  "max": 5,   "taille_solution": [2, 2], "pas": 1 },
+    "CE1": { "competence": "MATH-C2-CE1-ADD-01", "nb_blocs": 5, "min": 1,  "max": 10,  "taille_solution": [2, 3], "pas": 1 },
+    "CE2": { "competence": "MATH-C2-CE2-ADD-02", "nb_blocs": 5, "min": 5,  "max": 30,  "taille_solution": [2, 3], "pas": 1 },
+    "CM1": { "competence": "MATH-C3-CM1-CALC-01", "nb_blocs": 6, "min": 8,  "max": 60,  "taille_solution": [3, 3], "pas": 1 },
+    "CM2": { "competence": "MATH-C3-CM2-CALC-02", "nb_blocs": 6, "min": 15, "max": 150, "taille_solution": [3, 4], "pas": 5 },
+    "6e":  { "competence": "MATH-C3-6E-CALC-03",  "nb_blocs": 7, "min": 25, "max": 400, "taille_solution": [3, 4], "pas": 5 }
+  },
+  "indices": [
+    "Plume : Commence par le plus grand bloc qui ne dépasse pas {cible}.",
+    "Rappel : il te manque {manque}. Cherche un bloc qui vaut {manque}, ou deux blocs qui font {manque} ensemble.",
+    "Regarde les blocs qui brillent : ce sont eux qui font {cible}. Pose-les sur le plateau."
+  ],
+  "bravo": "Bravo ! {calcul} = {cible}. Le pont se répare !"
+}
