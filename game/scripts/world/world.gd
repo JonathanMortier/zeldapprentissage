@@ -43,7 +43,16 @@ var _pending := ""                  ## action à faire en arrivant ("puzzle", "c
 var _input_this_frame := false
 
 
+const ARROWS := {
+	"ui_up": Vector2i(0, -1), "ui_down": Vector2i(0, 1),
+	"ui_left": Vector2i(-1, 0), "ui_right": Vector2i(1, 0),
+}
+
+
 func _ready() -> void:
+	# Après le héros : quand il atteint une case, le pas suivant part dans la même image
+	# (pas d'à-coup quand on garde une flèche enfoncée).
+	process_priority = 1
 	map = ContentDB.get_map(map_id)
 	grid.assign(map.get("lignes", []))
 	_build_world()
@@ -244,18 +253,16 @@ func _process(delta: float) -> void:
 	_input_this_frame = false
 	if busy or player.is_moving():
 		return
-	var step := Vector2i.ZERO
-	if Input.is_action_just_pressed("ui_up"):
-		step = Vector2i(0, -1)
-	elif Input.is_action_just_pressed("ui_down"):
-		step = Vector2i(0, 1)
-	elif Input.is_action_just_pressed("ui_left"):
-		step = Vector2i(-1, 0)
-	elif Input.is_action_just_pressed("ui_right"):
-		step = Vector2i(1, 0)
-	if step != Vector2i.ZERO:
-		_input_this_frame = true
-		_on_cell_tapped(player.cell + step)
+	# Flèches : le héros avance tant que la touche reste enfoncée. Une touche maintenue
+	# s'arrête devant un obstacle ; un nouvel appui sert à parler, couper, ouvrir…
+	for a in ARROWS:
+		if not Input.is_action_pressed(a):
+			continue
+		var target: Vector2i = player.cell + ARROWS[a]
+		if is_walkable(target) or Input.is_action_just_pressed(a):
+			_input_this_frame = true
+			_on_cell_tapped(target)
+		break
 
 
 func _ui_busy() -> bool:

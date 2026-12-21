@@ -515,6 +515,33 @@ func test_world_fun(gs: Node) -> void:
 			break
 	check(not world.sparks.has(spark_cell) and gs.sparks() == 1, "étincelle ramassée en passant dessus")
 	check(gs.has_flag("etincelle_%d_%d" % [spark_cell.x, spark_cell.y]), "étincelle ramassée retenue dans la sauvegarde")
+	# Garder une flèche enfoncée : le héros avance case après case, puis s'arrête au relâché.
+	var held := ""
+	for a in world.ARROWS:
+		var ok := true
+		for k in range(1, 5):
+			ok = ok and world.is_walkable(world.player.cell + world.ARROWS[a] * k)
+		if ok:
+			held = a
+			break
+	check(held != "", "une direction libre sur 4 cases pour tester les flèches")
+	if held != "":
+		var from: Vector2i = world.player.cell
+		Input.action_press(held)
+		for i in 600:
+			await process_frame
+			if world.player.cell == from + world.ARROWS[held] * 3:
+				break
+		Input.action_release(held)
+		check(world.player.cell == from + world.ARROWS[held] * 3, "flèche maintenue : le héros avance plusieurs cases")
+		for i in 600:
+			await process_frame
+			if not world.player.is_moving():
+				break
+		await process_frame
+		check(world.player.cell == from + world.ARROWS[held] * 4 or world.player.cell == from + world.ARROWS[held] * 3,
+			"flèche relâchée : le héros s'arrête")
+		check(not world.player.is_moving(), "le héros est bien arrêté")
 	# Couper un buisson qui cache une étincelle.
 	var bush := _nearest(world, world.bushes.keys().filter(func(c): return world.bushes[c]))
 	check(world.bushes.get(bush, false), "un buisson à étincelle accessible avant le pont")
