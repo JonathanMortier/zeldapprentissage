@@ -19,6 +19,7 @@ general/text_to_speech=true
 
 ContentDB="*res://scripts/autoload/content_db.gd"
 GameState="*res://scripts/autoload/game_state.gd"
+WebKeyboard="*res://scripts/autoload/web_keyboard.gd"
 
 [display]
 

@@ -34,26 +34,6 @@ func _run() -> void:
 	await _shot("1_configuration_parent")
 	setup.queue_free()
 
-	# Écran tactile : le jeu affiche son propre clavier.
-	TouchKeyboard.force = true
-	setup = Control.new()
-	setup.set_script(load("res://scripts/parent/parent_setup.gd"))
-	root.add_child(setup)
-	await process_frame
-	setup._code.grab_focus()
-	for d in "418":
-		setup.keyboard.press(d)
-	await _shot("1b_code_pave_numerique")
-	setup._name.grab_focus()
-	await _shot("1c_prenom_clavier_lettres")
-	setup.queue_free()
-	var gate: Control = Control.new()
-	gate.set_script(load("res://scripts/parent/parent_gate.gd"))
-	gate.setup("Saisissez le code parent pour ouvrir l'espace parents.")
-	root.add_child(gate)
-	await _shot("1d_code_parent_tactile")
-	gate.queue_free()
-	TouchKeyboard.force = false
 
 	var world: Node2D = load("res://scenes/world.tscn").instantiate()
 	root.add_child(world)

@@ -22,7 +22,6 @@ var _alone: CheckButton
 var _daily: SpinBox
 var _weekly: SpinBox
 var _error: Label
-var keyboard := TouchKeyboard.new()   ## clavier du jeu (écrans tactiles)
 
 
 func _ready() -> void:
@@ -38,16 +37,20 @@ func _ready() -> void:
 	_name = _line("Prénom ou pseudo de l'enfant", false)
 	_name.text = GameState.child_name
 	column.add_child(_name)
-	keyboard.watch(_code, "digits")
-	keyboard.watch(_code2, "digits")
-	keyboard.watch(_name, "letters")
-	keyboard.confirmed.connect(func(field: LineEdit):
-		if field == _code:
-			_code2.grab_focus()
-		elif field == _code2 and not edit_mode:
-			_name.grab_focus()
-		else:
-			keyboard.close())
+	# Clavier du téléphone (version web) ; le code passe tout seul au champ suivant
+	# (le pavé numérique de l'iPhone n'a pas de touche Entrée).
+	WebKeyboard.watch(_code, "digits", "next")
+	WebKeyboard.watch(_code2, "digits")
+	WebKeyboard.watch(_name, "text")
+	_code.text_changed.connect(func(t: String):
+		if t.length() == ParentCode.LENGTH:
+			_code2.grab_focus())
+	_code.text_submitted.connect(func(_t): _code2.grab_focus())
+	_code2.text_changed.connect(func(t: String):
+		if t.length() == ParentCode.LENGTH:
+			_code2.release_focus())
+	_code2.text_submitted.connect(func(_t): _code2.release_focus())
+	_name.text_submitted.connect(func(_t): _name.release_focus())
 
 	var level_row := HBoxContainer.new()
 	var level_label := UiKit.label("Niveau scolaire", 24, UiKit.INK, false)
@@ -109,7 +112,7 @@ func _spin(column: VBoxContainer, text: String, value: int, max_value: int) -> S
 	s.step = 5
 	s.value = value
 	s.custom_minimum_size = Vector2(120, 60)
-	if TouchKeyboard.needed():
+	if DisplayServer.is_touchscreen_available():
 		s.get_line_edit().editable = false   # on règle avec – et +, sans clavier
 	# Les petites flèches du SpinBox sont remplacées par les boutons – et +.
 	var none := ImageTexture.create_from_image(Image.create(1, 1, false, Image.FORMAT_RGBA8))

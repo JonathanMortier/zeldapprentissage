@@ -291,41 +291,29 @@ func test_dashboard(gs: Node) -> void:
 
 
 func test_touch_keyboard(gs: Node) -> void:
-	# Sur téléphone, le clavier du système peut ne pas s'ouvrir : le jeu a le sien.
-	TouchKeyboard.force = true
+	# Saisie au clavier du téléphone : on simule ce que fait WebKeyboard
+	# (le texte arrive d'un coup, puis text_changed ; Entrée = text_submitted).
+	var type_in := func(field: LineEdit, text: String):
+		field.text = text
+		field.text_changed.emit(text)
 	var setup: Control = load("res://scripts/parent/parent_setup.gd").new()
 	root.add_child(setup)
 	await process_frame
-	var kb: TouchKeyboard = setup.keyboard
-	check(not kb.visible, "clavier caché au départ")
 	setup._code.grab_focus()
 	await process_frame
-	check(kb.visible and kb.target == setup._code, "pavé numérique sous le champ du code")
-	check(kb.get_parent() == setup._code.get_parent() and kb.get_index() == setup._code.get_index() + 1, "pavé placé juste sous le champ")
-	for d in "4182539":
-		kb.press(d)
-	check(setup._code.text == "418253", "6 chiffres au plus")
-	kb.press("effacer")
-	kb.press("3")
-	check(setup._code.text == "418253", "effacement")
-	kb.press("OK")
+	var wk: Node = root.get_node("WebKeyboard")
+	check(wk.field == setup._code, "le clavier suit le champ touché")
+	type_in.call(setup._code, "418253")
 	await process_frame
-	check(kb.target == setup._code2, "OK passe au champ de confirmation")
-	check(kb.get_index() == setup._code2.get_index() + 1, "pavé déplacé sous le champ de confirmation")
-	for d in "418253":
-		kb.press(d)
-	kb.press("OK")
+	check(setup._code2.has_focus(), "6 chiffres : passage automatique à la confirmation")
+	type_in.call(setup._code2, "418253")
 	await process_frame
-	check(kb.target == setup._name and kb._mode == "letters", "clavier de lettres pour le prénom")
-	for i in setup._name.text.length():
-		kb.press("effacer")
-	check(setup._name.text == "", "le prénom proposé s'efface avec « effacer »")
-	for k in ["l", "o", "u", "-", "a", "n", "n", "e"]:
-		kb.press(k)
-	check(setup._name.text == "Lou-Anne", "majuscules automatiques (%s)" % setup._name.text)
-	kb.press("OK")
+	check(not setup._code2.has_focus() and wk.field == null, "confirmation complète : le clavier se ferme")
+	setup._name.grab_focus()
+	setup._name.text_submitted.emit("Lou")
+	setup._name.text = "Lou"
 	await process_frame
-	check(not kb.visible, "OK referme le clavier des lettres")
+	check(not setup._name.has_focus(), "Entrée referme le clavier du prénom")
 	var before: float = setup._daily.value
 	for b in setup.find_children("*", "Button", true, false):
 		if b.text == "+":
@@ -333,7 +321,7 @@ func test_touch_keyboard(gs: Node) -> void:
 			break
 	check(setup._daily.value == before + 5, "bouton + du temps par jour")
 	setup._submit()
-	check(gs.child_name == "Lou-Anne" and gs.has_parent_code(), "configuration faite au clavier du jeu")
+	check(gs.child_name == "Lou" and gs.has_parent_code(), "configuration faite")
 	setup.queue_free()
 
 	var gate: Control = load("res://scripts/parent/parent_gate.gd").new()
@@ -342,13 +330,9 @@ func test_touch_keyboard(gs: Node) -> void:
 	await process_frame
 	var ok := [false]
 	gate.accepted.connect(func(): ok[0] = true)
-	check(gate.keyboard.visible, "pavé numérique affiché d'office pour le code parent")
-	for d in "418253":
-		gate.keyboard.press(d)
-	gate.keyboard.press("OK")
-	check(ok[0], "code parent accepté avec le pavé du jeu")
+	type_in.call(gate._code, "418253")
+	check(ok[0], "code parent validé au 6e chiffre")
 	gate.queue_free()
 	await process_frame
-	TouchKeyboard.force = false
 	gs.child_name = "Lina"
 	gs.daily_minutes = 45
