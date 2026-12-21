@@ -205,6 +205,12 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   puis *Projet › Exporter › Web*. Le résultat (dans `build/web/`) se met sur n'importe quel
   hébergement de fichiers statiques. Le préréglage utilise la version **sans multithreading**,
   qui n'a pas besoin de réglages spéciaux du serveur et marche mieux sur iPhone.
+- **GitHub Pages (automatique)** : `.github/workflows/pages.yml` lance les tests, exporte le
+  préréglage « Web » et met le jeu en ligne à chaque envoi sur `main`, à l'adresse
+  `https://<compte>.github.io/zeldaprentissage/`. À faire une seule fois : sur GitHub,
+  *Settings › Pages › Build and deployment › Source* : choisir **GitHub Actions**, puis relancer
+  le flux dans l'onglet *Actions* (« Run workflow »). Pour un dépôt privé, Pages demande un
+  compte payant (GitHub Pro) ; sinon il faut rendre le dépôt public. Le site, lui, est public.
 - **Aperçu sur claude.ai** : le préréglage « Web (aperçu) » exporte une version sans
   installation (pas de service worker) dans `build/apercu/`. L'hébergeur ne sert pas les
   fichiers `.pck` : `python3 game/tools/preparer_apercu_web.py build/apercu` convertit les

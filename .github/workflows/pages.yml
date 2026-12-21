@@ -1,0 +1,83 @@
+# Met le jeu en ligne sur GitHub Pages à chaque envoi sur main.
+# Le jeu est vérifié par les tests automatiques, exporté pour le web avec Godot,
+# puis publié à l'adresse https://<compte>.github.io/<dépôt>/.
+name: Mise en ligne (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.8"
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot et modèles d'export (en cache)
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-web
+
+      - name: Télécharger Godot
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          v="${GODOT_VERSION}-stable"
+          base="https://github.com/godotengine/godot-builds/releases/download/$v"
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip "$base/Godot_v${v}_linux.x86_64.zip"
+          unzip -q godot.zip && rm godot.zip
+          mv "Godot_v${v}_linux.x86_64" godot
+          # Des modèles d'export, on ne garde que ceux du web (le fichier complet est très gros).
+          curl -fsSL -o modeles.tpz "$base/Godot_v${v}_export_templates.tpz"
+          unzip -q modeles.tpz 'templates/web*' 'templates/version.txt'
+          rm modeles.tpz
+
+      - name: Installer Godot
+        run: |
+          v="${GODOT_VERSION}.stable"
+          mkdir -p ~/.local/share/godot/export_templates/$v
+          cp ~/godot/templates/* ~/.local/share/godot/export_templates/$v/
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+
+      - name: Importer les ressources
+        run: godot --headless --path game --import || true
+
+      - name: Tests automatiques
+        run: |
+          godot --headless --path game -s res://tests/run_tests.gd 2>&1 | tee tests.log
+          grep -q " 0 échec(s)" tests.log
+
+      - name: Exporter pour le web
+        run: |
+          mkdir -p build/web
+          godot --headless --path game --export-release "Web" ../build/web/index.html
+          test -f build/web/index.wasm
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
