@@ -52,10 +52,24 @@ func _run() -> void:
 	world._on_bridge_solved("Bravo !")
 	while world.dialogue.is_open():
 		world.dialogue._advance()
-	world.player.place_at(Vector2i(10, 4))
+	world.player.place_at(world.special["B"] + Vector2i(3, 0))
 	for i in 30:
 		await process_frame
 	await _shot("4_pont_repare")
+	world.player.place_at(Vector2i(19, 6))
+	for i in 30:
+		await process_frame
+	await _shot("4b_village_des_gardiens")
+	for cell in world.gardiens:
+		if world.gardiens[cell] == "anglais":
+			world.open_quiz(cell)
+	var quiz: Control = world.overlay
+	var q: Dictionary = quiz.current()
+	quiz.choose(q["choix"].filter(func(c): return c != q["reponse"])[0])
+	await _shot("4c_question_anglais")
+	quiz.choose(q["reponse"])
+	await _shot("4d_question_reussie")
+	world._close_overlay()
 	world.queue_free()
 
 	# Tableau de bord parents avec un historique de démonstration.

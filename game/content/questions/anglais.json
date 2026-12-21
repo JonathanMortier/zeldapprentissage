@@ -1,0 +1,187 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "anglais",
+  "a_verifier": true,
+  "discipline": "Anglais",
+  "gardien": "Le gardien des Langues",
+  "sigle": "A",
+  "accueil": "Hello ! Je viens d'un pays où l'on parle anglais. Réponds à trois questions !",
+  "questions": [
+    {
+      "id": "an-01",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « rouge » en anglais ?",
+      "choix": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "reponse": "red",
+      "indice": "C'est la couleur des fraises.",
+      "explication": "Rouge se dit « red ». Blue = bleu, green = vert, yellow = jaune.",
+      "audio": {
+        "texte": "red",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-02",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « dog » ?",
+      "choix": [
+        "chien",
+        "chat",
+        "oiseau",
+        "cheval"
+      ],
+      "reponse": "chien",
+      "indice": "Cet animal aboie : woof woof !",
+      "explication": "« Dog » veut dire chien. Chat se dit « cat ».",
+      "audio": {
+        "texte": "dog",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-03",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment écrit-on le nombre 12 en anglais ?",
+      "choix": [
+        "twelve",
+        "twenty",
+        "two",
+        "eleven"
+      ],
+      "reponse": "twelve",
+      "indice": "Ten, eleven, …",
+      "explication": "12 se dit « twelve ». Twenty = 20, eleven = 11.",
+      "audio": {
+        "texte": "twelve",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-04",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « my sister » ?",
+      "choix": [
+        "ma sœur",
+        "mon frère",
+        "ma mère",
+        "ma cousine"
+      ],
+      "reponse": "ma sœur",
+      "indice": "« Brother » veut dire frère.",
+      "explication": "« My sister » = ma sœur. « My brother » = mon frère.",
+      "audio": {
+        "texte": "my sister",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-05",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que dit-on pour saluer quelqu'un le matin ?",
+      "choix": [
+        "Good morning!",
+        "Good night!",
+        "Goodbye!",
+        "Thank you!"
+      ],
+      "reponse": "Good morning!",
+      "indice": "« Morning » veut dire matin.",
+      "explication": "« Good morning! » = bonjour (le matin). « Good night! » se dit avant d'aller dormir."
+    },
+    {
+      "id": "an-06",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "On te demande « What's your name? ». Que réponds-tu ?",
+      "choix": [
+        "My name is Tom.",
+        "I am ten.",
+        "I'm fine, thank you.",
+        "I like apples."
+      ],
+      "reponse": "My name is Tom.",
+      "indice": "« Name » veut dire nom.",
+      "explication": "« What's your name? » = comment t'appelles-tu ? On répond « My name is… ».",
+      "audio": {
+        "texte": "What's your name?",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-07",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« How old are you? » : que te demande-t-on ?",
+      "choix": [
+        "ton âge",
+        "ton prénom",
+        "où tu habites",
+        "ta couleur préférée"
+      ],
+      "reponse": "ton âge",
+      "indice": "« Old » veut dire vieux, âgé.",
+      "explication": "« How old are you? » = quel âge as-tu ? On répond par exemple « I am nine. ».",
+      "audio": {
+        "texte": "How old are you?",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "an-08",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « merci » en anglais ?",
+      "choix": [
+        "Thank you",
+        "Please",
+        "Sorry",
+        "Hello"
+      ],
+      "reponse": "Thank you",
+      "indice": "On le dit quand on reçoit un cadeau.",
+      "explication": "Merci = « thank you ». Please = s'il te plaît, sorry = pardon."
+    }
+  ]
+}

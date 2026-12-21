@@ -12,6 +12,8 @@ const GroundScript := preload("res://scripts/world/ground.gd")
 const DialogueBox := preload("res://scripts/ui/dialogue_box.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const BridgePuzzle := preload("res://scripts/puzzles/pont_a_poids.gd")
+const Quiz := preload("res://scripts/puzzles/quiz.gd")
+const GARDIEN_LETTERS := ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
 const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 
@@ -26,6 +28,7 @@ var ground: Node2D
 var entities: Node2D
 var props: Dictionary = {}          ## case -> nœud du décor
 var special: Dictionary = {}        ## lettre -> case (P, L, B, C, M)
+var gardiens: Dictionary = {}       ## case -> identifiant de la banque de questions
 var ui: CanvasLayer
 var dialogue: Control
 var overlay: Control                ## énigme ou écran parent ouvert
@@ -78,6 +81,16 @@ func _build_world() -> void:
 					socle.label_text = "?"
 				"M":
 					_add_prop(cell, "stone")
+				"R":
+					_add_prop(cell, "rock")
+			if ch in GARDIEN_LETTERS and map.get("gardiens", {}).has(ch):
+				var bank_id: String = map["gardiens"][ch]
+				var bank := ContentDB.get_questions(bank_id)
+				var g := _add_prop(cell, "gardien")
+				g.color = DashboardData.color_for(bank.get("discipline", ""))
+				g.label_text = String(bank.get("sigle", String(bank.get("discipline", "?")).substr(0, 1)))
+				g.done = GameState.has_flag("gardien_" + bank_id)
+				gardiens[cell] = bank_id
 			astar.set_point_solid(cell, not is_walkable(cell))
 
 	player = Node2D.new()
@@ -168,7 +181,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	var busy := _ui_busy()
 	# Le temps compte pendant le jeu et les énigmes, pas dans l'espace parents.
-	var in_puzzle: bool = overlay != null and overlay.get_script() == BridgePuzzle
+	var in_puzzle: bool = overlay != null and overlay.get_script() in [BridgePuzzle, Quiz]
 	if overlay == null or in_puzzle:
 		GameState.tick_play_time(delta, _input_this_frame or player.is_moving(), in_puzzle)
 	_input_this_frame = false
@@ -213,6 +226,8 @@ func _on_cell_tapped(cell: Vector2i) -> void:
 			_pending = "chest"
 		"M":
 			_pending = "stone"
+	if gardiens.has(cell):
+		_pending = "gardien:%d,%d" % [cell.x, cell.y]
 	var path := path_to(cell)
 	if path.is_empty():
 		_pending = ""
@@ -231,6 +246,9 @@ func _on_arrived(cell: Vector2i) -> void:
 			_open_chest()
 		"stone":
 			_show_fiche(map.get("fiche_pierre", ""))
+		_ when action.begins_with("gardien:"):
+			var xy := action.trim_prefix("gardien:").split(",")
+			open_quiz(Vector2i(int(xy[0]), int(xy[1])))
 		_:
 			if cell == special.get("B") and not GameState.has_flag("pont_repare"):
 				open_bridge_puzzle()
@@ -251,6 +269,34 @@ func open_bridge_puzzle() -> void:
 	puzzle.solved.connect(_on_bridge_solved)
 	puzzle.closed.connect(_close_overlay)
 	overlay = puzzle
+
+
+## Ouvre la série de questions du gardien posé sur cette case.
+func open_quiz(cell: Vector2i) -> void:
+	var bank_id: String = gardiens.get(cell, "")
+	if bank_id == "":
+		return
+	var quiz := Control.new()
+	quiz.set_script(Quiz)
+	ui.add_child(quiz)
+	quiz.setup(ContentDB.get_questions(bank_id), GameState.level)
+	quiz.finished.connect(_on_quiz_finished.bind(cell))
+	quiz.closed.connect(_close_overlay)
+	overlay = quiz
+
+
+func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
+	_close_overlay()
+	var bank := ContentDB.get_questions(bank_id)
+	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien")}
+	if GameState.has_flag("gardien_" + bank_id):
+		dialogue.show_lines(ContentDB.get_lines("gardien_revu", values))
+		return
+	# Première série réussie : le gardien confie une page du Grand Livre.
+	GameState.set_flag("gardien_" + bank_id)
+	GameState.add_page("page_" + bank_id)
+	props[cell].done = true
+	dialogue.show_lines(ContentDB.get_lines("gardien_page", values))
 
 
 func _on_bridge_solved(summary: String) -> void:

@@ -2,15 +2,17 @@
   "accueil": [
     "Bonjour {prenom} ! Je suis Plume, ta chouette-lanterne.",
     "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
-    "Une page est cachée de l'autre côté de la rivière. Mais le pont est cassé…",
+    "Des gardiens du savoir protègent les pages : réponds à leurs questions pour les retrouver.",
+    "De l'autre côté de la rivière, il y a d'autres gardiens et un coffre. Mais le pont est cassé…",
     "Touche le sol pour te déplacer. Touche-moi si tu as besoin d'aide !"
   ],
   "aide_avant_pont": [
-    "Le pont s'ouvre avec le pont à poids, juste devant la rivière.",
-    "Approche-toi du socle et essaie : tu as le droit de te tromper, je suis là pour t'aider."
+    "Le pont s'ouvre avec le pont à poids, sur le socle juste devant la rivière.",
+    "Les gardiens des Nombres et des Mots t'attendent aussi de ce côté-ci. Tu as le droit de te tromper, je suis là pour t'aider."
   ],
   "aide_apres_pont": [
-    "Le pont est réparé ! Le coffre est au nord-est, près du chemin de sable."
+    "Le pont est réparé ! De l'autre côté, quatre gardiens t'attendent : Langues, Temps, Cartes et Nature.",
+    "Le coffre est tout au nord-est, au bout du chemin de sable."
   ],
   "pont_ferme": [
     "Le pont est cassé. Il faut d'abord résoudre l'énigme du socle."
@@ -22,5 +24,13 @@
   "fin_du_temps": [
     "Je commence à fatiguer… On a bien joué aujourd'hui !",
     "Plume se repose. On se retrouve {retour} !"
+  ],
+  "gardien_page": [
+    "Bravo, {prenom} ! {gardien} te confie une page du Grand Livre.",
+    "Elle brille déjà dans ton musée !"
+  ],
+  "gardien_revu": [
+    "Bien joué, {prenom} ! {gardien} est content de t'avoir revu.",
+    "Tu peux revenir t'entraîner quand tu veux."
   ]
 }

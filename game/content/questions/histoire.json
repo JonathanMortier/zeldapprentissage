@@ -1,0 +1,162 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "histoire",
+  "a_verifier": true,
+  "discipline": "Histoire-géographie",
+  "gardien": "La gardienne du Temps",
+  "sigle": "H",
+  "accueil": "Je me souviens de tout ce qui s'est passé il y a très longtemps. Voyons ce que tu sais !",
+  "questions": [
+    {
+      "id": "hi-01",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment appelle-t-on les habitants de la Gaule avant la conquête romaine ?",
+      "choix": [
+        "les Gaulois",
+        "les Vikings",
+        "les Normands",
+        "les Américains"
+      ],
+      "reponse": "les Gaulois",
+      "indice": "Le pays s'appelait la Gaule.",
+      "explication": "Les Gaulois vivaient en Gaule, avant d'être conquis par les Romains de Jules César."
+    },
+    {
+      "id": "hi-02",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel chef gaulois a combattu Jules César à Alésia, en 52 avant J.-C. ?",
+      "choix": [
+        "Vercingétorix",
+        "Charlemagne",
+        "Clovis",
+        "Napoléon"
+      ],
+      "reponse": "Vercingétorix",
+      "indice": "Son nom est très long et commence par un V.",
+      "explication": "Vercingétorix a été battu à Alésia en 52 avant J.-C. : la Gaule est devenue romaine."
+    },
+    {
+      "id": "hi-03",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "En quelle année Charlemagne a-t-il été couronné empereur ?",
+      "choix": [
+        "800",
+        "1789",
+        "1515",
+        "52 avant J.-C."
+      ],
+      "reponse": "800",
+      "indice": "C'est un nombre rond, il y a plus de 1 200 ans.",
+      "explication": "Charlemagne a été couronné empereur en l'an 800."
+    },
+    {
+      "id": "hi-04",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel roi est surnommé le « Roi-Soleil » ?",
+      "choix": [
+        "Louis XIV",
+        "Louis XVI",
+        "Henri IV",
+        "François Ier"
+      ],
+      "reponse": "Louis XIV",
+      "indice": "Il a fait agrandir le château de Versailles.",
+      "explication": "Louis XIV, le Roi-Soleil, a régné très longtemps et a installé sa cour à Versailles."
+    },
+    {
+      "id": "hi-05",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "En quelle année commence la Révolution française ?",
+      "choix": [
+        "1789",
+        "1515",
+        "1914",
+        "800"
+      ],
+      "reponse": "1789",
+      "indice": "Le 14 juillet de cette année-là, on a pris la Bastille.",
+      "explication": "La Révolution commence en 1789, avec la prise de la Bastille le 14 juillet."
+    },
+    {
+      "id": "hi-06",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Lequel de ces événements est le plus ancien ?",
+      "choix": [
+        "la bataille d'Alésia",
+        "le couronnement de Charlemagne",
+        "la prise de la Bastille"
+      ],
+      "reponse": "la bataille d'Alésia",
+      "indice": "Cherche la date la plus éloignée de nous.",
+      "explication": "Alésia (52 avant J.-C.), puis Charlemagne (800), puis la Bastille (1789)."
+    },
+    {
+      "id": "hi-07",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien d'années y a-t-il dans un siècle ?",
+      "choix": [
+        "100",
+        "10",
+        "1 000",
+        "50"
+      ],
+      "reponse": "100",
+      "indice": "Le mot « siècle » ressemble à « cent » en latin.",
+      "explication": "Un siècle dure 100 ans."
+    },
+    {
+      "id": "hi-08",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CM1",
+        "CM2",
+        "6e"
+      ],
+      "question": "L'année 1789 appartient à quel siècle ?",
+      "choix": [
+        "le XVIIIe siècle",
+        "le XVIIe siècle",
+        "le XIXe siècle",
+        "le XVe siècle"
+      ],
+      "reponse": "le XVIIIe siècle",
+      "indice": "Les années 1701 à 1800 forment le XVIIIe siècle.",
+      "explication": "1789 est entre 1701 et 1800 : c'est le XVIIIe siècle (le 18e)."
+    }
+  ]
+}

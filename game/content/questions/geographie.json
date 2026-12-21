@@ -1,0 +1,162 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "geographie",
+  "a_verifier": true,
+  "discipline": "Histoire-géographie",
+  "gardien": "Le gardien des Cartes",
+  "sigle": "G",
+  "accueil": "Je connais tous les chemins, les fleuves et les montagnes. À toi de jouer !",
+  "questions": [
+    {
+      "id": "ge-01",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle est la capitale de la France ?",
+      "choix": [
+        "Paris",
+        "Lyon",
+        "Marseille",
+        "Bordeaux"
+      ],
+      "reponse": "Paris",
+      "indice": "La tour Eiffel s'y trouve.",
+      "explication": "Paris est la capitale de la France."
+    },
+    {
+      "id": "ge-02",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le plus long fleuve de France ?",
+      "choix": [
+        "la Loire",
+        "la Seine",
+        "le Rhône",
+        "la Garonne"
+      ],
+      "reponse": "la Loire",
+      "indice": "Ce fleuve traverse des villes pleines de châteaux.",
+      "explication": "La Loire est le plus long fleuve de France : environ 1 000 km."
+    },
+    {
+      "id": "ge-03",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le plus haut sommet de France ?",
+      "choix": [
+        "le mont Blanc",
+        "le puy de Dôme",
+        "le Canigou",
+        "le Ventoux"
+      ],
+      "reponse": "le mont Blanc",
+      "indice": "Il est dans les Alpes et toujours couvert de neige.",
+      "explication": "Le mont Blanc, dans les Alpes, mesure plus de 4 800 m."
+    },
+    {
+      "id": "ge-04",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelles montagnes séparent la France de l'Espagne ?",
+      "choix": [
+        "les Pyrénées",
+        "les Alpes",
+        "le Jura",
+        "les Vosges"
+      ],
+      "reponse": "les Pyrénées",
+      "indice": "Elles sont au sud-ouest de la France.",
+      "explication": "Les Pyrénées forment la frontière entre la France et l'Espagne."
+    },
+    {
+      "id": "ge-05",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel océan borde l'ouest de la France ?",
+      "choix": [
+        "l'océan Atlantique",
+        "l'océan Pacifique",
+        "l'océan Indien",
+        "l'océan Arctique"
+      ],
+      "reponse": "l'océan Atlantique",
+      "indice": "On le traverse pour aller en Amérique.",
+      "explication": "À l'ouest, la France est bordée par l'océan Atlantique."
+    },
+    {
+      "id": "ge-06",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle mer borde le sud de la France ?",
+      "choix": [
+        "la mer Méditerranée",
+        "la mer du Nord",
+        "la Manche",
+        "la mer Baltique"
+      ],
+      "reponse": "la mer Méditerranée",
+      "indice": "On y trouve Marseille et Nice.",
+      "explication": "Au sud, la France est bordée par la mer Méditerranée."
+    },
+    {
+      "id": "ge-07",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "À quoi sert la légende d'une carte ?",
+      "choix": [
+        "à expliquer les couleurs et les symboles",
+        "à donner le titre de la carte",
+        "à raconter une histoire"
+      ],
+      "reponse": "à expliquer les couleurs et les symboles",
+      "indice": "Elle est souvent dans un petit cadre, dans un coin.",
+      "explication": "La légende explique ce que veulent dire les couleurs et les symboles de la carte."
+    },
+    {
+      "id": "ge-08",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur la plupart des cartes, où se trouve le nord ?",
+      "choix": [
+        "en haut",
+        "en bas",
+        "à gauche",
+        "à droite"
+      ],
+      "reponse": "en haut",
+      "indice": "Cherche la flèche ou la rose des vents.",
+      "explication": "Sur la plupart des cartes, le nord est en haut (une flèche N l'indique)."
+    }
+  ]
+}

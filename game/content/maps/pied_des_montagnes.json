@@ -11,20 +11,42 @@
     "L": "Plume, la chouette-lanterne",
     "B": "socle de l'énigme du pont à poids",
     "C": "coffre contenant une page du Grand Livre",
-    "M": "pierre gravée (fiche culturelle)"
+    "M": "pierre gravée (fiche culturelle)",
+    "f": "fleurs (on peut marcher dessus)",
+    "R": "rocher (bloque le passage)",
+    "1-6": "gardiens du savoir : voir « gardiens » plus bas"
   },
   "lignes": [
-    "TTTTTTTTTTTTTTTT",
-    "T......~~....CsT",
-    "T.P....~~....s.T",
-    "T..s...~~..T.s.T",
-    "T..L.sB==ssssM.T",
-    "T......~~......T",
-    "T.T....~~...T..T",
-    "T......~~......T",
-    "TTTTTTTTTTTTTTTT"
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTT........~~................T",
+    "TT....1.T..~~.T......ssssssC.T",
+    "T........T.~~.....3.s.....s..T",
+    "T..P.......~~..T....s..T..s..T",
+    "T..sL......~~.......s....4s..T",
+    "T..s....T..~~T...f..s.....s..T",
+    "T..s.ff....~~.......s.T...s..T",
+    "T.fs.......~~.......s.....s.TT",
+    "T..sssssssB==sssssssssssssss.T",
+    "T..........~~.f.....s..M.....T",
+    "TT....f..R.~~..~~...s.......RT",
+    "T.T..R.T...~~..~~~..s...f..T.T",
+    "T.......T..~~.......s.T......T",
+    "T..........~~T.....fs....6...T",
+    "T...2..f...~~...5...s........T",
+    "T........T.~~........R......TT",
+    "TT....T....~~.T...T.....T..f.T",
+    "T.T........~~................T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
   ],
   "enigme_pont": "pont_a_poids",
   "fiche_pierre": "pythagore_tables",
-  "fiche_coffre": "page_nombres"
+  "fiche_coffre": "page_nombres",
+  "gardiens": {
+    "1": "maths",
+    "2": "francais",
+    "3": "anglais",
+    "4": "histoire",
+    "5": "geographie",
+    "6": "sciences"
+  }
 }

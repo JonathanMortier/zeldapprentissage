@@ -50,5 +50,10 @@ func get_lines(key: String, values: Dictionary = {}) -> PackedStringArray:
 	return lines
 
 
+## Banque de questions d'une matière (content/questions/<id>.json).
+func get_questions(bank_id: String) -> Dictionary:
+	return load_json("questions/%s.json" % bank_id)
+
+
 func get_fiche(fiche_id: String) -> Dictionary:
 	return fiches.get(fiche_id, {})

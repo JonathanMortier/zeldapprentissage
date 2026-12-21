@@ -1,0 +1,174 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "francais",
+  "a_verifier": true,
+  "discipline": "Français",
+  "gardien": "La gardienne des Mots",
+  "sigle": "F",
+  "accueil": "Les mots s'envolent quand on les oublie ! Aide-moi avec trois questions.",
+  "questions": [
+    {
+      "id": "fr-01",
+      "competence": "FR-C3-CM1-ACC-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Les enfants ___ dans le jardin. »",
+      "choix": [
+        "jouent",
+        "joue",
+        "jouer",
+        "jouez"
+      ],
+      "reponse": "jouent",
+      "indice": "Qui joue ? « Les enfants » : c'est un sujet au pluriel.",
+      "explication": "Le sujet « les enfants » est au pluriel (ils) : le verbe s'écrit « jouent »."
+    },
+    {
+      "id": "fr-02",
+      "competence": "FR-C3-CM1-ACC-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Le chat de mes voisins ___ noir. »",
+      "choix": [
+        "est",
+        "sont",
+        "et",
+        "es"
+      ],
+      "reponse": "est",
+      "indice": "Qui est noir ? Le chat, ou les voisins ?",
+      "explication": "C'est le chat qui est noir : un seul chat, donc « est »."
+    },
+    {
+      "id": "fr-03",
+      "competence": "FR-C3-CM1-HOMO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Il ___ un vélo rouge. »",
+      "choix": [
+        "a",
+        "à"
+      ],
+      "reponse": "a",
+      "indice": "Essaie de remplacer par « avait ».",
+      "explication": "« Il avait un vélo rouge » marche : on écrit « a » sans accent (verbe avoir)."
+    },
+    {
+      "id": "fr-04",
+      "competence": "FR-C3-CM1-HOMO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Je vais ___ l'école. »",
+      "choix": [
+        "à",
+        "a"
+      ],
+      "reponse": "à",
+      "indice": "Essaie de remplacer par « avait » : est-ce que ça marche ?",
+      "explication": "« Je vais avait l'école » ne veut rien dire : on écrit « à » avec un accent."
+    },
+    {
+      "id": "fr-05",
+      "competence": "FR-C3-CM1-HOMO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Le chien ___ le chat jouent ensemble. »",
+      "choix": [
+        "et",
+        "est"
+      ],
+      "reponse": "et",
+      "indice": "Essaie de remplacer par « et puis ».",
+      "explication": "« Le chien et puis le chat » marche : c'est « et », le mot qui relie."
+    },
+    {
+      "id": "fr-06",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot veut dire presque la même chose que « content » ?",
+      "choix": [
+        "joyeux",
+        "triste",
+        "fatigué",
+        "fâché"
+      ],
+      "reponse": "joyeux",
+      "indice": "Un synonyme a presque le même sens.",
+      "explication": "« Content » et « joyeux » sont des synonymes."
+    },
+    {
+      "id": "fr-07",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le contraire de « léger » ?",
+      "choix": [
+        "lourd",
+        "petit",
+        "rapide",
+        "mince"
+      ],
+      "reponse": "lourd",
+      "indice": "Pense à une plume et à un gros caillou.",
+      "explication": "Le contraire de « léger » est « lourd »."
+    },
+    {
+      "id": "fr-08",
+      "competence": "FR-C3-CM1-LECT-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« Léa prend son parapluie, car il pleut à verse. » Pourquoi Léa prend-elle son parapluie ?",
+      "choix": [
+        "parce qu'il pleut beaucoup",
+        "parce qu'il fait très chaud",
+        "parce qu'elle va à la plage"
+      ],
+      "reponse": "parce qu'il pleut beaucoup",
+      "indice": "Le mot « car » annonce la raison.",
+      "explication": "« Il pleut à verse » veut dire qu'il pleut très fort."
+    },
+    {
+      "id": "fr-09",
+      "competence": "FR-C3-CM1-LECT-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« Tom a oublié son goûter. Sa copine Inès partage sa pomme avec lui. » Qui a oublié son goûter ?",
+      "choix": [
+        "Tom",
+        "Inès",
+        "la maîtresse"
+      ],
+      "reponse": "Tom",
+      "indice": "Relis la première phrase.",
+      "explication": "C'est Tom qui a oublié son goûter ; Inès partage le sien."
+    }
+  ]
+}

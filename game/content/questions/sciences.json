@@ -1,0 +1,159 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "sciences",
+  "a_verifier": true,
+  "discipline": "Sciences",
+  "gardien": "La gardienne de la Nature",
+  "sigle": "S",
+  "accueil": "J'observe l'eau, les plantes, les animaux et le ciel. Observe bien avec moi !",
+  "questions": [
+    {
+      "id": "sc-01",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "À quelle température l'eau pure gèle-t-elle ?",
+      "choix": [
+        "0 °C",
+        "100 °C",
+        "10 °C",
+        "-20 °C"
+      ],
+      "reponse": "0 °C",
+      "indice": "C'est la température où l'on voit apparaître la glace en hiver.",
+      "explication": "L'eau pure gèle à 0 °C et bout à 100 °C."
+    },
+    {
+      "id": "sc-02",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quand l'eau bout, en quoi se transforme-t-elle ?",
+      "choix": [
+        "en vapeur d'eau",
+        "en glace",
+        "en sel",
+        "en sable"
+      ],
+      "reponse": "en vapeur d'eau",
+      "indice": "Regarde au-dessus d'une casserole qui chauffe.",
+      "explication": "En bouillant, l'eau liquide devient un gaz : la vapeur d'eau."
+    },
+    {
+      "id": "sc-03",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Un glaçon fond dans un verre. Il devient…",
+      "choix": [
+        "de l'eau liquide",
+        "de la vapeur d'eau",
+        "du sable"
+      ],
+      "reponse": "de l'eau liquide",
+      "indice": "Laisse un glaçon au soleil et observe.",
+      "explication": "Le glaçon passe de l'état solide à l'état liquide : c'est la fusion."
+    },
+    {
+      "id": "sc-04",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "L'herbe est mangée par le lapin, et le lapin est mangé par le renard. Qui mange le lapin ?",
+      "choix": [
+        "le renard",
+        "l'herbe",
+        "personne"
+      ],
+      "reponse": "le renard",
+      "indice": "Relis la phrase jusqu'au bout.",
+      "explication": "Dans cette chaîne alimentaire, le renard mange le lapin, qui mange l'herbe."
+    },
+    {
+      "id": "sc-05",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Le lapin ne mange que des plantes. C'est un animal…",
+      "choix": [
+        "herbivore",
+        "carnivore",
+        "omnivore"
+      ],
+      "reponse": "herbivore",
+      "indice": "« Herbi » comme herbe.",
+      "explication": "Un herbivore mange des plantes ; un carnivore mange de la viande ; un omnivore mange des deux."
+    },
+    {
+      "id": "sc-06",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Qui fabrique sa propre matière grâce à la lumière du soleil ?",
+      "choix": [
+        "la plante",
+        "le lapin",
+        "le renard",
+        "le hibou"
+      ],
+      "reponse": "la plante",
+      "indice": "Ce n'est pas un animal.",
+      "explication": "Les plantes vertes fabriquent leur matière avec la lumière, l'eau et l'air."
+    },
+    {
+      "id": "sc-07",
+      "competence": "SC-C3-CM1-TERRE-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Autour de quoi la Terre tourne-t-elle ?",
+      "choix": [
+        "autour du Soleil",
+        "autour de la Lune",
+        "autour de Mars"
+      ],
+      "reponse": "autour du Soleil",
+      "indice": "Un tour complet prend une année.",
+      "explication": "La Terre tourne autour du Soleil en un an environ."
+    },
+    {
+      "id": "sc-08",
+      "competence": "SC-C3-CM1-TERRE-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de temps la Terre met-elle pour faire un tour sur elle-même ?",
+      "choix": [
+        "environ 24 heures",
+        "une semaine",
+        "un mois",
+        "un an"
+      ],
+      "reponse": "environ 24 heures",
+      "indice": "C'est ce qui fait le jour et la nuit.",
+      "explication": "La Terre fait un tour sur elle-même en environ 24 heures : c'est l'alternance du jour et de la nuit."
+    }
+  ]
+}

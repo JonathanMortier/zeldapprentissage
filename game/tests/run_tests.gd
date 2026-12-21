@@ -1,4 +1,6 @@
 extends SceneTree
+
+var Quiz: GDScript   ## chargé après les autoloads (le script utilise GameState)
 ## Tests automatiques du prototype, à lancer sans fenêtre :
 ##   godot --headless --path game -s res://tests/run_tests.gd
 ## Ils vérifient la logique (conversions isométriques, code parent, maîtrise,
@@ -24,6 +26,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var gs: Node = root.get_node("GameState")
+	Quiz = load("res://scripts/puzzles/quiz.gd")
 	gs.save_path = "user://test_sauvegarde.json"
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
 	_reset(gs)
@@ -35,6 +38,8 @@ func _run() -> void:
 	test_puzzle_generation()
 	await test_full_zone(gs)
 	await test_touch_keyboard(gs)
+	test_question_banks(gs)
+	await test_gardien(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
@@ -50,6 +55,7 @@ func _reset(gs: Node) -> void:
 	gs.attempts = []
 	gs.flags = {}
 	gs.pages = []
+	Quiz.recent.clear()
 	gs.museum = []
 	gs.usage = {}
 	gs.usage_puzzle = {}
@@ -138,7 +144,7 @@ func test_full_zone(gs: Node) -> void:
 	# Le pont est fermé : impossible d'atteindre le coffre.
 	check(world.path_to(world.special["C"]).is_empty(), "coffre inaccessible avant l'énigme")
 	# Toucher le pont envoie le héros au socle et ouvre l'énigme.
-	world._on_cell_tapped(Vector2i(7, 4))
+	world._on_cell_tapped(world.special["B"] + Vector2i(1, 0))   # une planche du pont
 	for i in 600:
 		await process_frame
 		if world.overlay != null:
@@ -235,9 +241,9 @@ func test_dashboard(gs: Node) -> void:
 	var count := 0
 	for d in groups:
 		count += groups[d].size()
-	check(groups.size() == 4 and count == 12, "compétences de CM1 par matière (%d)" % count)
+	check(groups.size() == 5 and count == 18, "compétences de CM1 par matière (%d)" % count)
 	var rows := DashboardData.discipline_progress(comps, "CM1", gs.mastery, gs.attempts)
-	check(rows.size() == 4 and rows[0]["discipline"] == "Français", "matières dans l'ordre de la maquette")
+	check(rows.size() == 5 and rows[0]["discipline"] == "Français", "matières dans l'ordre de la maquette")
 	for r in rows:
 		check(r["ratio"] >= 0.0 and r["ratio"] <= 1.0 and r["acquired"] <= r["total"], "progrès borné (%s)" % r["discipline"])
 	var s := DashboardData.summary(gs, comps, "annee", today)
@@ -248,7 +254,7 @@ func test_dashboard(gs: Node) -> void:
 	check(s["attempts"] == since_sept, "résumé : les énigmes depuis la rentrée (%d)" % since_sept)
 	check(s["puzzle_minutes"] <= s["minutes"] and s["acquired"] <= s["competences"], "résumé cohérent")
 	var series := DashboardData.progress_series(comps, "CM1", gs.attempts, "mois", today)
-	check(series["labels"].size() == 4 and series["series"].size() == 4, "courbes : 4 points, 4 matières")
+	check(series["labels"].size() == 4 and series["series"].size() == 5, "courbes : 4 points, 5 matières")
 	var advice := DashboardData.strengths_and_gaps(comps, "CM1", gs.mastery, gs.attempts)
 	check(advice["strong"].size() <= 3 and advice["weak"].size() <= 3, "au plus 3 points forts et 3 à renforcer")
 	for item in advice["weak"]:
@@ -336,3 +342,107 @@ func test_touch_keyboard(gs: Node) -> void:
 	await process_frame
 	gs.child_name = "Lina"
 	gs.daily_minutes = 45
+
+
+func test_question_banks(gs: Node) -> void:
+	# Chaque banque de questions est bien formée et reliée au référentiel.
+	var db: Node = root.get_node("ContentDB")
+	var map: Dictionary = db.get_map("pied_des_montagnes")
+	var levels := ["CP", "CE1", "CE2", "CM1", "CM2", "6e"]
+	for letter in map["gardiens"]:
+		var bank_id: String = map["gardiens"][letter]
+		var bank: Dictionary = db.get_questions(bank_id)
+		check(not bank.is_empty() and bank.get("id") == bank_id, "banque de questions %s" % bank_id)
+		check(DashboardData.DISCIPLINE_COLORS.has(bank.get("discipline", "")), "matière connue (%s)" % bank_id)
+		var ids := {}
+		for q in bank.get("questions", []):
+			var where := "%s/%s" % [bank_id, q.get("id", "?")]
+			check(not ids.has(q["id"]), "identifiant unique %s" % where)
+			ids[q["id"]] = true
+			check(db.competences.has(q.get("competence", "")), "compétence connue %s" % where)
+			check(q.get("choix", []).has(q.get("reponse", "")), "la bonne réponse est parmi les choix %s" % where)
+			check(q.get("choix", []).size() >= 2, "au moins deux choix %s" % where)
+			check(String(q.get("indice", "")) != "" and String(q.get("explication", "")) != "", "indice et explication %s" % where)
+			for lv in q.get("classes", []):
+				check(lv in levels, "classe valide %s" % where)
+		# Une série de 3 questions différentes pour chaque niveau.
+		for lv in levels:
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 3
+			var series: Array = Quiz.pick(bank["questions"], lv, {}, rng)
+			var distinct := {}
+			for q in series:
+				distinct[q["id"]] = true
+			check(series.size() == 3 and distinct.size() == 3, "série de 3 questions (%s, %s)" % [bank_id, lv])
+	# Le niveau compte : en CM1, on ne tire que des questions de CM1.
+	var maths: Dictionary = db.get_questions("maths")
+	var rng2 := RandomNumberGenerator.new()
+	for i in 20:
+		for q in Quiz.pick(maths["questions"], "CM1", {}, rng2):
+			check("CM1" in q["classes"], "question adaptée au CM1 (%s)" % q["id"])
+	# Les compétences les moins maîtrisées passent en premier.
+	var strong := {}
+	for q in maths["questions"]:
+		strong[q["competence"]] = 100
+	strong["MATH-C3-CM1-DUREE-04"] = 0
+	var first: Array = Quiz.pick(maths["questions"], "CM1", strong, rng2)
+	check(first[0]["competence"] == "MATH-C3-CM1-DUREE-04", "la compétence la plus fragile d'abord")
+	Quiz.recent.clear()
+
+
+func test_gardien(gs: Node) -> void:
+	gs.flags = {"intro_vue": true}
+	gs.pages = []
+	gs.attempts = []
+	gs.mastery = {}
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	check(world.gardiens.size() == 6, "six gardiens sur la carte")
+	var maths_cell := Vector2i(-1, -1)
+	for cell in world.gardiens:
+		if world.gardiens[cell] == "maths":
+			maths_cell = cell
+		var reachable_before: bool = not world.path_to(cell).is_empty()
+		var side_before: bool = cell.x < world.special["B"].x
+		check(reachable_before == side_before, "gardien %s accessible seulement du bon côté du pont" % world.gardiens[cell])
+	# Toucher le gardien : le héros y va et la série de questions s'ouvre.
+	world._on_cell_tapped(maths_cell)
+	for i in 900:
+		await process_frame
+		if world.overlay != null:
+			break
+	check(world.overlay != null and world.overlay.get_script() == Quiz, "questions ouvertes en arrivant au gardien")
+	var quiz: Control = world.overlay
+	check(quiz.questions.size() == 3, "série de 3 questions")
+	# Une erreur, puis la bonne réponse, puis deux bonnes réponses.
+	var q0: Dictionary = quiz.current()
+	var wrong: String = q0["choix"].filter(func(c): return c != q0["reponse"])[0]
+	check(not quiz.choose(wrong), "mauvaise réponse refusée")
+	check(quiz._feedback.text.contains("Indice"), "un indice suit l'erreur")
+	check(quiz.choose(q0["reponse"]), "bonne réponse acceptée après une erreur")
+	check(gs.attempts.size() == 1 and not gs.attempts[0]["reussi"], "l'erreur est enregistrée une seule fois")
+	var before: int = gs.played_today_seconds()
+	for i in 3:
+		await process_frame
+	check(float(gs.usage_puzzle.get(gs.today_key(), 0.0)) > 0.0, "le temps des questions compte comme « énigmes »")
+	quiz._on_next()
+	for i in 2:
+		quiz.choose(quiz.current()["reponse"])
+		quiz._on_next()
+	check(gs.attempts.size() == 3 and gs.attempts[1]["reussi"] and gs.attempts[2]["reussi"], "réussites enregistrées")
+	check(world.overlay == null, "série terminée : retour au jeu")
+	check(gs.has_flag("gardien_maths") and gs.pages.has("page_maths"), "le gardien confie une page")
+	check(world.props[maths_cell].done, "le cristal du gardien change de couleur")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	# Une deuxième série ne redonne pas de page.
+	world.open_quiz(maths_cell)
+	quiz = world.overlay
+	for i in 3:
+		quiz.choose(quiz.current()["reponse"])
+		quiz._on_next()
+	check(gs.pages.size() == 1, "pas de deuxième page pour le même gardien")
+	world.queue_free()
+	await process_frame
+	_reset(gs)

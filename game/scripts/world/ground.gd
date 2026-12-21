@@ -40,6 +40,17 @@ func _draw_cell(cell: Vector2i, ch: String) -> void:
 		_draw_waves(cell)
 	if ch == "=":
 		_draw_bridge(cell)
+	if ch == "f":
+		_draw_flowers(cell)
+
+
+func _draw_flowers(cell: Vector2i) -> void:
+	var c := Iso.to_screen(cell)
+	var colors := [Color("f2c75c"), Color("ee7fac"), Color("ffffff"), Color("b18cf0")]
+	for i in 5:
+		var p := c + Vector2(-24 + i * 12, -4 + (i % 2) * 8)
+		draw_circle(p, 4.0, colors[(i + cell.x) % colors.size()])
+		draw_circle(p, 1.5, Color("e67e22"))
 
 
 func _draw_waves(cell: Vector2i) -> void:

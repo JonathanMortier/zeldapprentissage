@@ -30,6 +30,14 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    (indice → rappel → les bons blocs brillent).
 5. **Le pont réparé**, on traverse, on lit la **pierre gravée** (fiche culturelle) et on ouvre le
    **coffre** : une page du Grand Livre, rangée dans le musée.
+5b. **Les gardiens du savoir** : six colonnes surmontées d'un cristal de la couleur de leur matière
+   (mathématiques et français avant la rivière ; anglais, histoire, géographie et sciences après le
+   pont). Toucher un gardien ouvre une **série de 3 questions** choisies selon le niveau de l'enfant
+   en commençant par les compétences les moins maîtrisées. Une erreur affiche un indice et on
+   réessaie ; la première série terminée donne une page du Grand Livre et le cristal devient doré.
+   On peut revenir rejouer : les questions changent.
+
+   ![Une question du gardien des Langues](../docs/captures/prototype_question.png)
 6. **Temps de jeu** : le sablier en haut à droite décompte le temps ; quand il est écoulé,
    « Plume se repose ». Le temps passé dans une énigme est compté à part (« énigmes »),
    le temps passé dans l'espace parents ne compte pas.
@@ -64,21 +72,63 @@ game/
     puzzles/               réglages des énigmes par niveau, textes des indices
     dialogues/plume.json   répliques de Plume
     culture/fiches.json    fiches culturelles
+    questions/             questions des gardiens, un fichier par matière
     maps/                  cartes dessinées avec des lettres (voir la légende dans le fichier)
   scenes/                main.tscn (point d'entrée), world.tscn (la zone)
   scripts/
     autoload/              ContentDB (lecture du contenu), GameState (sauvegarde, code parent, temps)
     world/                 carte isométrique, héros, Plume, décor
-    puzzles/               énigmes (pont à poids)
+    puzzles/               énigmes (pont à poids, questions des gardiens)
     learning/              calcul de la maîtrise des compétences
     parent/                code parent, configuration, tableau de bord (calculs, graphiques, écran)
     ui/                    écrans et composants d'interface
   tests/                 tests automatiques et captures d'écran
 ```
 
-**Modifier la carte** : dans `content/maps/pied_des_montagnes.json`, chaque lettre est une case
-(`T` arbre, `~` rivière, `=` pont, `C` coffre…). **Changer la difficulté** : dans
+**Modifier la carte** : dans `content/maps/pied_des_montagnes.json` (30 × 20 cases), chaque
+lettre est une case (`T` arbre, `~` rivière, `=` pont, `C` coffre, `f` fleurs, `R` rocher,
+`1` à `9` gardiens…, la légende complète est dans le fichier). **Changer la difficulté** : dans
 `content/puzzles/pont_a_poids.json`, chaque niveau a son nombre de blocs et ses valeurs min/max.
+
+### Ajouter des questions
+
+Chaque matière a son fichier dans `content/questions/` (`maths.json`, `francais.json`,
+`anglais.json`, `histoire.json`, `geographie.json`, `sciences.json`). Pour ajouter une question,
+on copie un bloc dans la liste `questions` et on le modifie :
+
+```json
+{
+  "id": "ma-12",
+  "competence": "MATH-C3-CM1-MULT-02",
+  "classes": ["CE2", "CM1", "CM2"],
+  "question": "Combien font 6 × 9 ?",
+  "choix": ["54", "56", "45", "63"],
+  "reponse": "54",
+  "indice": "6 × 10 = 60, puis enlève 6.",
+  "explication": "6 × 9 = 54."
+}
+```
+
+- `id` : unique dans le fichier.
+- `competence` : un identifiant de `content/competences.json`. C'est lui qui fait avancer les
+  graphiques du tableau de bord parents. Pour une nouvelle compétence, on l'ajoute d'abord dans
+  `competences.json`.
+- `classes` : les niveaux auxquels la question est posée (`CP`, `CE1`, `CE2`, `CM1`, `CM2`, `6e`).
+  S'il n'y a pas assez de questions pour un niveau, le jeu prend dans tout le fichier.
+- `reponse` : recopiée **exactement** comme dans `choix` (2 à 4 choix, mélangés à l'affichage).
+- `indice` : affiché après une erreur ; `explication` : affichée quand c'est réussi.
+- facultatif, pour l'anglais : `"audio": {"texte": "How old are you?", "langue": "en"}` fait lire
+  la phrase par la voix anglaise de l'appareil avec le bouton « Écouter ».
+
+**Ajouter une matière (un nouveau gardien)** : créer `content/questions/musique.json` sur le même
+modèle (`discipline`, `gardien`, `sigle` = la lettre sur la colonne, `accueil`, `questions`),
+poser un chiffre libre (par exemple `7`) sur la carte, et ajouter `"7": "musique"` dans
+`"gardiens"` en bas du fichier de carte. Les tests (`tests/run_tests.gd`) vérifient
+automatiquement chaque fichier de questions : compétence existante, réponse présente parmi les
+choix, au moins 3 questions par niveau.
+
+Les questions fournies sont **des exemples** (marqués `"a_verifier": true`) : elles doivent être
+relues par un enseignant avant de servir vraiment.
 
 ## Tests
 
