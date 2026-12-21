@@ -1,6 +1,6 @@
 # Plan de création — Jeu d'aventure éducatif en vue isométrique
 
-> Document de travail — version 4 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
+> Document de travail — version 5 (21/12/2026) — cibles : **mobile (Android, iOS) et navigateur web**
 > Nom de code provisoire : **« Les Gardiens du Savoir »**
 
 ---
@@ -163,7 +163,7 @@ Au tout premier lancement, le jeu s'ouvre sur l'**espace parents**, pas sur l'av
 1. Un écran explique en une phrase : « Cette étape est réservée à un adulte. »
 2. Le parent **crée son code parent** (saisi deux fois pour confirmation).
 3. Il crée le profil de chaque enfant : prénom ou pseudo, avatar, et **niveau scolaire** (de la petite section à la 3e, regroupé par cycle).
-4. Il règle les options (combat oui/non, temps de jeu maximal, voix off, police adaptée…).
+4. Il règle les options : **mode de lancement** (seul ou avec le code parent, voir §7.8), **temps maximum par jour et par semaine** (voir §7.9), combat oui/non, voix off, police adaptée…
 5. Il « rend la main » à l'enfant : l'aventure commence.
 
 Le jeu ne démarre pas tant qu'aucun code parent n'a été créé.
@@ -181,7 +181,7 @@ Le jeu ne démarre pas tant qu'aucun code parent n'a été créé.
 |---|---|
 | Choix et changement du **niveau scolaire** | Jouer, explorer, résoudre les énigmes |
 | Création / suppression d'un profil enfant | Choisir son profil sur l'écran d'accueil (sans code) |
-| Temps de jeu maximal, mode sans combat | Personnaliser son héros, sa maison, son compagnon |
+| Mode de lancement (seul ou avec code), temps maximum par jour et par semaine, temps bonus, mode sans combat | Personnaliser son héros, sa maison, son compagnon |
 | Tableau de bord détaillé, réinitialisation de la progression | Réglages de confort : volume, taille du texte |
 | Liens vers l'extérieur, achats, compte famille (exigé par les stores, voir §9 bis) | Consulter le musée et ses badges |
 
@@ -267,9 +267,45 @@ L'objectif : en **30 secondes**, le parent sait combien de temps son enfant a jo
 - Export **PDF** d'un bilan (à montrer à l'enseignant, par exemple).
 - Ces données d'apprentissage concernent un mineur : aucune n'est partagée avec un tiers, et le parent peut les **effacer** à tout moment.
 
-### 7.8 Contrôle du temps d'écran
-- Durée maximale par session et par jour, plages horaires autorisées (ex. pas après 20 h).
-- Fin de session « douce » : le jeu prévient quelques minutes avant et trouve un point d'arrêt naturel (fin d'énigme, retour au village).
+### 7.8 Lancement du jeu : seul ou avec le code parent
+Pour chaque enfant, le parent choisit comment le jeu peut être lancé :
+
+| Mode | Ce qui se passe à l'ouverture du jeu | Pour qui |
+|---|---|---|
+| **Lancement libre** (par défaut) | L'enfant touche son profil et joue tout de suite, sans code. Les limites de temps (§7.9) s'appliquent quand même. | Enfant autonome, appareil familial |
+| **Lancement avec le code parent** | Un adulte doit saisir le code parent pour ouvrir une session de jeu. | Jeunes enfants, ou parents qui veulent décider de chaque moment de jeu |
+
+- Le réglage est **propre à chaque enfant** : l'aîné peut lancer seul pendant que le plus jeune a besoin du code.
+- Le choix est lui-même **protégé par le code parent** (§7.3) : l'enfant ne peut pas passer de « avec code » à « libre ».
+- En lancement avec code, le parent peut **ouvrir la session pour une durée précise** (« 30 min ») au moment où il saisit le code, dans la limite du temps restant de la journée et de la semaine.
+- **Option « code enfant »** (facultative, utile avec des frères et sœurs) : chaque enfant choisit un petit code en images (3 animaux à toucher dans l'ordre) pour qu'un autre enfant ne joue pas sur son profil. Ce n'est pas une sécurité forte, juste une protection entre enfants ; le code parent reste le seul à donner accès aux réglages.
+
+### 7.9 Temps maximum par jour et par semaine
+Le parent fixe, pour chaque enfant, **deux plafonds indépendants**. Le premier atteint arrête la journée de jeu.
+
+- **Par jour** : de 15 min à 2 h, par pas de 5 min, ou « pas de limite ».
+  - Option : **durées différentes selon les jours** (ex. 30 min en semaine, 1 h le mercredi et le week-end, 1 h 30 pendant les vacances scolaires, détectées selon la zone A, B ou C).
+- **Par semaine** : de 1 h à 14 h, ou « pas de limite ». La semaine va du lundi au dimanche.
+  - Si le temps hebdomadaire choisi est plus petit que la somme des temps journaliers, c'est lui qui s'arrête en premier : le jeu le signale au parent au moment du réglage (« avec ces réglages, Lina ne pourra pas jouer tous les jours au maximum »).
+- **Plages horaires autorisées** (facultatif) : par exemple pas avant 8 h ni après 20 h.
+- **Pause conseillée** (facultatif) : au bout de 30 à 45 min d'affilée, Plume propose une pause de quelques minutes.
+
+**Ce que voit l'enfant**
+- Un **sablier discret** dans le coin de l'écran indique le temps restant aujourd'hui ; il devient visible et animé dans les 5 dernières minutes.
+- **Fin douce** : 5 min avant la fin, Plume prévient ; le jeu laisse terminer l'énigme ou le combat en cours (jusqu'à 3 min de plus) puis ramène le héros au village et **sauvegarde**. Jamais de coupure en pleine énigme.
+- Quand le temps est écoulé, un écran apaisé : « Plume se repose, on se retrouve demain ! » avec l'heure à laquelle le jeu sera de nouveau disponible (demain, ou lundi si c'est la limite de la semaine). Le **musée** et la consultation des badges peuvent rester accessibles hors temps (réglable).
+
+**Ce que peut faire le parent**
+- Accorder du **temps bonus** ponctuel avec le code parent (« +15 min aujourd'hui »), qui n'est pas reporté au lendemain.
+- Voir dans le tableau de bord (§7.7) le temps utilisé par rapport aux limites, jour par jour et semaine par semaine (la limite apparaît en pointillés sur le graphique du temps de jeu).
+- Recevoir, avec le compte famille, une notification facultative quand la limite hebdomadaire est presque atteinte.
+
+**Comment le temps est compté**
+- Seul le temps où le jeu est **réellement actif** compte : jeu en arrière-plan, écran éteint ou inactivité de plus de 2 min ne sont pas décomptés.
+- Avec le **compte famille**, le temps est **partagé entre les appareils** : 20 min sur la tablette + 10 min sur l'ordinateur = 30 min sur la journée.
+- Sans compte, chaque appareil compte séparément : le parent en est averti dans les réglages.
+- **Changement de l'heure de l'appareil** pour gagner du temps : le jeu repère les retours en arrière de l'horloge et, en cas de doute, garde le décompte le plus prudent. Avec le compte famille, l'heure du serveur fait foi.
+- Ces limites s'ajoutent aux outils du téléphone (Temps d'écran d'Apple, Family Link de Google), sans les remplacer.
 
 ---
 
@@ -419,7 +455,7 @@ Le jeu s'adresse à des mineurs, c'est un point **essentiel** :
 - **Une île complète** (ex : Montagnes des Nombres) : village, zone d'exploration, 1 donjon, 1 gardien, 1 pouvoir.
 - 8-10 gabarits d'énigmes, ~30 compétences CM1 couvertes.
 - Moteur adaptatif v1, sauvegarde locale, 10-15 fiches culturelles, musée.
-- Espace parents v1 : code parent, choix du niveau protégé, profils, limite de temps.
+- Espace parents v1 : code parent, choix du niveau protégé, profils, **mode de lancement** (seul ou avec code), **temps maximum par jour et par semaine**, fin de session douce.
 - Tableau de bord v1 : résumé écrit, chiffres clés, **graphique du temps de jeu** ① et **niveau par domaine** ②.
 - Voix off, options d'accessibilité de base.
 - Chargement progressif de la version web, sauvegarde web avec code/fichier d'export.
