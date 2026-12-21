@@ -228,7 +228,7 @@ L'objectif : en **30 secondes**, le parent sait combien de temps son enfant a jo
 #### ① Temps de jeu par jour — histogramme
 - Une barre par jour (vue 7 jours) ou par semaine (vue 4 semaines / année).
 - Chaque barre est découpée en deux : **temps d'énigmes** (apprentissage) et **temps d'exploration / aventure**. Les parents voient ainsi la part réellement consacrée à apprendre.
-- Une **ligne horizontale** montre la limite de temps fixée par le parent.
+- Une **ligne horizontale** montre la limite fixée par le parent : limite par jour dans la vue « 7 jours », limite par semaine dans la vue « 4 semaines ».
 - Au toucher d'une barre : détail du jour (heures des sessions, matières travaillées).
 
 #### ② Niveau par domaine — barres horizontales
