@@ -2,6 +2,7 @@ extends Node2D
 ## Une zone de l'île : la carte isométrique, le héros, Plume et les interactions.
 ## Toucher le sol déplace le héros (chemin calculé automatiquement) ;
 ## les flèches du clavier le déplacent case par case.
+## On y ramasse des étincelles, on coupe des buissons, on rallume les cristaux des gardiens.
 
 signal time_exhausted
 
@@ -9,6 +10,8 @@ const PlayerScript := preload("res://scripts/world/player.gd")
 const PlumeScript := preload("res://scripts/world/plume.gd")
 const PropScript := preload("res://scripts/world/prop.gd")
 const GroundScript := preload("res://scripts/world/ground.gd")
+const ButterflyScript := preload("res://scripts/world/butterfly.gd")
+const Effects := preload("res://scripts/world/effects.gd")
 const DialogueBox := preload("res://scripts/ui/dialogue_box.gd")
 const Hud := preload("res://scripts/ui/hud.gd")
 const BridgePuzzle := preload("res://scripts/puzzles/pont_a_poids.gd")
@@ -29,10 +32,13 @@ var entities: Node2D
 var props: Dictionary = {}          ## case -> nœud du décor
 var special: Dictionary = {}        ## lettre -> case (P, L, B, C, M)
 var gardiens: Dictionary = {}       ## case -> identifiant de la banque de questions
+var bushes: Dictionary = {}         ## case -> true si le buisson cache une étincelle
+var sparks: Dictionary = {}         ## case -> étincelle posée par terre
+var hud: Control
 var ui: CanvasLayer
 var dialogue: Control
 var overlay: Control                ## énigme ou écran parent ouvert
-var _pending := ""                  ## action à faire en arrivant ("puzzle", "chest", "stone")
+var _pending := ""                  ## action à faire en arrivant ("puzzle", "chest", "gardien:x,y"…)
 var _input_this_frame := false
 
 
@@ -41,6 +47,8 @@ func _ready() -> void:
 	grid.assign(map.get("lignes", []))
 	_build_world()
 	_build_ui()
+	update_objective()
+	Sons.start_music()
 	GameState.play_time_exhausted.connect(func(): time_exhausted.emit())
 	if not GameState.has_flag("intro_vue"):
 		GameState.set_flag("intro_vue")
@@ -83,6 +91,15 @@ func _build_world() -> void:
 					_add_prop(cell, "stone")
 				"R":
 					_add_prop(cell, "rock")
+				"b", "g":
+					if not GameState.has_flag(_key("buisson", cell)):
+						_add_prop(cell, "bush")
+						bushes[cell] = ch == "g"
+					elif ch == "g" and not GameState.has_flag(_key("etincelle", cell)):
+						_add_spark(cell)
+				"*":
+					if not GameState.has_flag(_key("etincelle", cell)):
+						_add_spark(cell)
 			if ch in GARDIEN_LETTERS and map.get("gardiens", {}).has(ch):
 				var bank_id: String = map["gardiens"][ch]
 				var bank := ContentDB.get_questions(bank_id)
@@ -97,7 +114,9 @@ func _build_world() -> void:
 	player.set_script(PlayerScript)
 	entities.add_child(player)
 	player.place_at(special.get("P", Vector2i(1, 1)))
+	player.hat = GameState.hat()
 	player.arrived.connect(_on_arrived)
+	player.stepped.connect(_on_stepped)
 	var camera := Camera2D.new()
 	camera.position_smoothing_enabled = true
 	player.add_child(camera)
@@ -107,6 +126,37 @@ func _build_world() -> void:
 	plume.position = Iso.to_screen(special.get("L", Vector2i(2, 2)))
 	plume.target = player
 	entities.add_child(plume)
+	_add_butterflies()
+
+
+## Quelques papillons au-dessus des fleurs (au plus un par massif, six en tout).
+func _add_butterflies() -> void:
+	var colors := [Color("ee7fac"), Color("f2c75c"), Color("74b9ff"), Color("b18cf0"), Color.WHITE, Color("fd9644")]
+	var count := 0
+	for y in grid.size():
+		for x in grid[y].length():
+			if grid[y][x] != "f" or count >= 6:
+				continue
+			if x > 0 and grid[y][x - 1] == "f":
+				continue
+			var b := Node2D.new()
+			b.set_script(ButterflyScript)
+			b.home = Iso.to_screen(Vector2i(x, y))
+			b.color = colors[count % colors.size()]
+			b.avoid = player
+			entities.add_child(b)
+			count += 1
+
+
+func _add_spark(cell: Vector2i) -> Node2D:
+	var spark := _add_prop(cell, "spark")
+	props.erase(cell)
+	sparks[cell] = spark
+	return spark
+
+
+static func _key(prefix: String, cell: Vector2i) -> String:
+	return "%s_%d_%d" % [prefix, cell.x, cell.y]
 
 
 func _add_prop(cell: Vector2i, kind: String) -> Node2D:
@@ -122,7 +172,7 @@ func _add_prop(cell: Vector2i, kind: String) -> Node2D:
 func _build_ui() -> void:
 	ui = CanvasLayer.new()
 	add_child(ui)
-	var hud := Control.new()
+	hud = Control.new()
 	hud.set_script(Hud)
 	hud.parent_requested.connect(_open_parent_gate)
 	ui.add_child(hud)
@@ -143,7 +193,9 @@ func is_walkable(cell: Vector2i) -> bool:
 	var ch := cell_char(cell)
 	if ch == "=":
 		return GameState.has_flag("pont_repare")
-	return ch in [".", "s", "P", "L", "B"]
+	if ch == "b" or ch == "g":
+		return not bushes.has(cell)
+	return ch in [".", "s", "f", "*", "P", "L", "B"]
 
 
 ## Chemin vers une case ; si elle est bloquée, vers la case libre voisine la plus proche.
@@ -209,6 +261,9 @@ func _on_tap(point: Vector2) -> void:
 	if plume.hit(point):
 		talk("aide_apres_pont" if GameState.has_flag("pont_repare") else "aide_avant_pont")
 		return
+	if player.hit(point) and not player.is_moving():
+		change_hat()
+		return
 	_on_cell_tapped(Iso.to_cell(point))
 
 
@@ -228,6 +283,8 @@ func _on_cell_tapped(cell: Vector2i) -> void:
 			_pending = "stone"
 	if gardiens.has(cell):
 		_pending = "gardien:%d,%d" % [cell.x, cell.y]
+	if bushes.has(cell):
+		_pending = "buisson:%d,%d" % [cell.x, cell.y]
 	var path := path_to(cell)
 	if path.is_empty():
 		_pending = ""
@@ -247,14 +304,98 @@ func _on_arrived(cell: Vector2i) -> void:
 		"stone":
 			_show_fiche(map.get("fiche_pierre", ""))
 		_ when action.begins_with("gardien:"):
-			var xy := action.trim_prefix("gardien:").split(",")
-			open_quiz(Vector2i(int(xy[0]), int(xy[1])))
+			open_quiz(_cell_of(action))
+		_ when action.begins_with("buisson:"):
+			cut_bush(_cell_of(action))
 		_:
 			if cell == special.get("B") and not GameState.has_flag("pont_repare"):
 				open_bridge_puzzle()
 
 
+func _cell_of(action: String) -> Vector2i:
+	var xy := action.get_slice(":", 1).split(",")
+	return Vector2i(int(xy[0]), int(xy[1]))
+
+
 # ============================ Interactions ============================
+
+## Un coup de bâton : le buisson disparaît (et laisse parfois une étincelle).
+func cut_bush(cell: Vector2i) -> void:
+	if not bushes.has(cell):
+		return
+	var has_spark: bool = bushes[cell]
+	bushes.erase(cell)
+	player.swing(cell)
+	Sons.play("coupe", 0.1)
+	props[cell].queue_free()
+	props.erase(cell)
+	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -14), "leaves", 12)
+	GameState.set_flag(_key("buisson", cell))
+	astar.set_point_solid(cell, false)
+	if has_spark:
+		var spark := _add_spark(cell)
+		spark.scale = Vector2(0.2, 0.2)
+		create_tween().tween_property(spark, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _on_stepped(cell: Vector2i) -> void:
+	if sparks.has(cell):
+		collect_spark(cell)
+
+
+func collect_spark(cell: Vector2i) -> void:
+	var spark: Node2D = sparks[cell]
+	sparks.erase(cell)
+	spark.queue_free()
+	GameState.set_flag(_key("etincelle", cell))
+	Sons.play("etincelle", 0.08)
+	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -26), "sparkle", 10, "+1")
+	award_sparks(1)
+
+
+## Ajoute des étincelles ; un nouveau chapeau est annoncé par Plume.
+func award_sparks(count: int, extra_lines := PackedStringArray()) -> void:
+	var unlocked: Array = GameState.add_sparks(count)
+	hud.bump_sparks()
+	var lines := extra_lines
+	for h in unlocked:
+		GameState.set_flag("chapeau", h["id"])
+		player.hat = h["id"]
+		player.hop()
+		lines += ContentDB.get_lines("chapeau_nouveau", {"prenom": GameState.child_name, "chapeau": h["nom"]})
+	if not unlocked.is_empty():
+		Sons.play("recompense")
+		Effects.spawn(entities, player.position + Vector2(0, -70), "confetti", 30)
+	if not lines.is_empty():
+		dialogue.show_lines(lines)
+
+
+## Toucher le héros : il change de chapeau (parmi ceux débloqués).
+func change_hat() -> void:
+	if GameState.unlocked_hats().size() < 2:
+		talk("chapeau_aucun")
+		return
+	player.hat = GameState.next_hat()
+	player.hop()
+	Sons.play("clic")
+	Effects.spawn(entities, player.position + Vector2(0, -70), "sparkle", 8)
+
+
+func lit_crystals() -> int:
+	return gardiens.values().filter(func(id): return GameState.has_flag("gardien_" + id)).size()
+
+
+## Le but du moment, affiché sous le compteur de pages.
+func update_objective() -> void:
+	var text := ""
+	if not GameState.has_flag("pont_repare"):
+		text = "Objectif : réparer le pont"
+	elif lit_crystals() < gardiens.size():
+		text = "Objectif : rallumer les cristaux (%d / %d)" % [lit_crystals(), gardiens.size()]
+	else:
+		text = "Tous les cristaux brillent ! Cherche les étincelles cachées."
+	hud.set_objective(text)
+
 
 func talk(key: String) -> void:
 	var lines := ContentDB.get_lines(key, {"prenom": GameState.child_name})
@@ -286,23 +427,47 @@ func open_quiz(cell: Vector2i) -> void:
 
 
 func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
+	var earned: int = overlay.stars if overlay and overlay.get_script() == Quiz else 0
 	_close_overlay()
 	var bank := ContentDB.get_questions(bank_id)
 	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien")}
 	if GameState.has_flag("gardien_" + bank_id):
-		dialogue.show_lines(ContentDB.get_lines("gardien_revu", values))
+		_reward_series(earned, ContentDB.get_lines("gardien_revu", values))
 		return
-	# Première série réussie : le gardien confie une page du Grand Livre.
+	# Première série réussie : le gardien confie une page du Grand Livre
+	# et son cristal se rallume.
 	GameState.set_flag("gardien_" + bank_id)
 	GameState.add_page("page_" + bank_id)
 	props[cell].done = true
-	dialogue.show_lines(ContentDB.get_lines("gardien_page", values))
+	Sons.play("recompense")
+	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "sparkle", 24)
+	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "confetti", 30)
+	player.hop()
+	update_objective()
+	var lines := ContentDB.get_lines("gardien_page", values)
+	if lit_crystals() == gardiens.size():
+		lines += ContentDB.get_lines("grand_final", values)
+		Effects.spawn(ui, get_viewport_rect().size / 2.0, "confetti", 80)
+	_reward_series(earned, lines)
+
+
+func _reward_series(earned: int, lines: PackedStringArray) -> void:
+	if earned > 0:
+		award_sparks(earned, lines)
+	else:
+		dialogue.show_lines(lines)
 
 
 func _on_bridge_solved(summary: String) -> void:
 	_close_overlay()
 	GameState.set_flag("pont_repare")
 	ground.bridge_repaired = true
+	Sons.play("pont")
+	for y in grid.size():
+		for x in grid[y].length():
+			if grid[y][x] == "=":
+				Effects.spawn(entities, Iso.to_screen(Vector2i(x, y)), "sparkle", 12)
+	update_objective()
 	props[special["B"]].label_text = "OK"
 	props[special["B"]].queue_redraw()
 	for y in grid.size():
@@ -320,6 +485,9 @@ func _open_chest() -> void:
 		return
 	chest.opened = true
 	chest.queue_redraw()
+	Sons.play("ouvre")
+	Effects.spawn(entities, chest.position + Vector2(0, -40), "sparkle", 18)
+	player.hop()
 	GameState.add_page(page_id)
 	GameState.add_to_museum(page_id)
 	dialogue.show_lines(ContentDB.get_lines("coffre_ouvert", {"prenom": GameState.child_name}))

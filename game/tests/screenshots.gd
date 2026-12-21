@@ -60,6 +60,15 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	await _shot("4b_village_des_gardiens")
+	# Couper un buisson qui cache une étincelle (avec un chapeau de magicien).
+	world.player.place_at(Vector2i(14, 4))
+	world.player.hat = "magicien"
+	for i in 20:
+		await process_frame
+	world.cut_bush(Vector2i(13, 4))
+	for i in 6:
+		await process_frame
+	await _shot("4e_buisson_coupe")
 	for cell in world.gardiens:
 		if world.gardiens[cell] == "anglais":
 			world.open_quiz(cell)
@@ -69,6 +78,13 @@ func _run() -> void:
 	await _shot("4c_question_anglais")
 	quiz.choose(q["reponse"])
 	await _shot("4d_question_reussie")
+	for i in 2:
+		quiz._on_next()
+		quiz.choose(quiz.current()["reponse"])
+	quiz._on_next()
+	for i in 120:
+		await process_frame
+	await _shot("4f_etoiles_fin_de_serie")
 	world._close_overlay()
 	world.queue_free()
 

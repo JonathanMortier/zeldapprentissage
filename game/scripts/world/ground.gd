@@ -1,11 +1,18 @@
 extends Node2D
-## Dessine le sol de la carte : herbe, sable, rivière animée et pont.
+## Dessine le sol de la carte : herbe, sable, rivière et pont.
 ## Les graphismes sont dessinés par le code pour le prototype ;
 ## ils seront remplacés par de vraies illustrations (tuiles) plus tard.
+## Pour rester léger sur téléphone, le sol n'est dessiné qu'une fois (et quand le
+## pont change) ; seules les vagues sont animées, par un calque à part (water_waves.gd).
+
+const WavesScript := preload("res://scripts/world/water_waves.gd")
 
 var grid: Array[String] = []
-var bridge_repaired := false
-var _time := 0.0
+var bridge_repaired := false:
+	set(value):
+		bridge_repaired = value
+		queue_redraw()
+var redraw_count := 0   ## nombre de fois où le sol a été redessiné (vérifié par les tests)
 
 const GRASS_A := Color("7cb66a")
 const GRASS_B := Color("74ad62")
@@ -15,12 +22,18 @@ const WOOD := Color("a0703f")
 const WOOD_DARK := Color("6f4a26")
 
 
-func _process(delta: float) -> void:
-	_time += delta
-	queue_redraw()
+func _ready() -> void:
+	var waves := Node2D.new()
+	waves.set_script(WavesScript)
+	for y in grid.size():
+		for x in grid[y].length():
+			if grid[y][x] == "~":
+				waves.cells.append(Vector2i(x, y))
+	add_child(waves)
 
 
 func _draw() -> void:
+	redraw_count += 1
 	for y in grid.size():
 		for x in grid[y].length():
 			_draw_cell(Vector2i(x, y), grid[y][x])
@@ -36,8 +49,6 @@ func _draw_cell(cell: Vector2i, ch: String) -> void:
 			color = WATER
 	draw_colored_polygon(poly, color)
 	draw_polyline(_closed(poly), color.darkened(0.12), 1.0)
-	if ch == "~" or ch == "=":
-		_draw_waves(cell)
 	if ch == "=":
 		_draw_bridge(cell)
 	if ch == "f":
@@ -51,14 +62,6 @@ func _draw_flowers(cell: Vector2i) -> void:
 		var p := c + Vector2(-24 + i * 12, -4 + (i % 2) * 8)
 		draw_circle(p, 4.0, colors[(i + cell.x) % colors.size()])
 		draw_circle(p, 1.5, Color("e67e22"))
-
-
-func _draw_waves(cell: Vector2i) -> void:
-	var c := Iso.to_screen(cell)
-	var shift := sin(_time * 2.0 + cell.x + cell.y) * 6.0
-	for i in 2:
-		var y := c.y - 6 + i * 12
-		draw_line(Vector2(c.x - 18 + shift, y), Vector2(c.x + 6 + shift, y), Color(1, 1, 1, 0.45), 2.0)
 
 
 func _draw_bridge(cell: Vector2i) -> void:

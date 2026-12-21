@@ -2,13 +2,13 @@
   "accueil": [
     "Bonjour {prenom} ! Je suis Plume, ta chouette-lanterne.",
     "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
-    "Des gardiens du savoir protègent les pages : réponds à leurs questions pour les retrouver.",
-    "De l'autre côté de la rivière, il y a d'autres gardiens et un coffre. Mais le pont est cassé…",
-    "Touche le sol pour te déplacer. Touche-moi si tu as besoin d'aide !"
+    "Six gardiens du savoir protègent les pages. Réponds à leurs questions pour rallumer leurs cristaux !",
+    "Ramasse aussi les étincelles dorées : il y en a partout, et même cachées dans les buissons. Touche un buisson pour le couper.",
+    "Avec assez d'étincelles, tu gagneras des chapeaux. Touche le sol pour te déplacer, et touche-moi si tu as besoin d'aide !"
   ],
   "aide_avant_pont": [
     "Le pont s'ouvre avec le pont à poids, sur le socle juste devant la rivière.",
-    "Les gardiens des Nombres et des Mots t'attendent aussi de ce côté-ci. Tu as le droit de te tromper, je suis là pour t'aider."
+    "Les gardiens des Nombres et des Mots t'attendent aussi de ce côté-ci. Chaque bonne réponse du premier coup te donne une étincelle !"
   ],
   "aide_apres_pont": [
     "Le pont est réparé ! De l'autre côté, quatre gardiens t'attendent : Langues, Temps, Cartes et Nature.",
@@ -32,5 +32,16 @@
   "gardien_revu": [
     "Bien joué, {prenom} ! {gardien} est content de t'avoir revu.",
     "Tu peux revenir t'entraîner quand tu veux."
+  ],
+  "chapeau_nouveau": [
+    "Waouh, {prenom} ! Avec toutes ces étincelles, tu as gagné {chapeau} !",
+    "Touche ton héros pour changer de chapeau quand tu veux."
+  ],
+  "chapeau_aucun": [
+    "Ramasse des étincelles : à 5, tu gagneras un nouveau chapeau !"
+  ],
+  "grand_final": [
+    "Les six cristaux brillent ! Le pied des Montagnes est sauvé, {prenom} !",
+    "Tu peux revenir voir les gardiens pour t'entraîner et gagner encore des étincelles."
   ]
 }

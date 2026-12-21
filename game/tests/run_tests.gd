@@ -40,6 +40,7 @@ func _run() -> void:
 	await test_touch_keyboard(gs)
 	test_question_banks(gs)
 	await test_gardien(gs)
+	await test_world_fun(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
@@ -431,7 +432,12 @@ func test_gardien(gs: Node) -> void:
 		quiz.choose(quiz.current()["reponse"])
 		quiz._on_next()
 	check(gs.attempts.size() == 3 and gs.attempts[1]["reussi"] and gs.attempts[2]["reussi"], "réussites enregistrées")
+	check(quiz.is_showing_results() and quiz.stars == 2, "fin de série : 2 étoiles (une erreur à la première question)")
+	var sparks_before: int = gs.sparks()
+	quiz._finish()
 	check(world.overlay == null, "série terminée : retour au jeu")
+	check(gs.sparks() == sparks_before + 2, "chaque étoile donne une étincelle")
+	check(world.hud._objective.text.contains("1 / 6") or not gs.has_flag("pont_repare"), "l'objectif compte les cristaux")
 	check(gs.has_flag("gardien_maths") and gs.pages.has("page_maths"), "le gardien confie une page")
 	check(world.props[maths_cell].done, "le cristal du gardien change de couleur")
 	while world.dialogue.is_open():
@@ -442,7 +448,74 @@ func test_gardien(gs: Node) -> void:
 	for i in 3:
 		quiz.choose(quiz.current()["reponse"])
 		quiz._on_next()
+	check(quiz.stars == 3, "trois étoiles quand tout est juste du premier coup")
+	quiz._finish()
 	check(gs.pages.size() == 1, "pas de deuxième page pour le même gardien")
+	world.queue_free()
+	await process_frame
+	_reset(gs)
+
+
+## Étincelles, buissons, chapeaux, et un sol qui n'est pas redessiné à chaque image.
+func test_world_fun(gs: Node) -> void:
+	gs.flags = {"intro_vue": true}
+	gs.pages = []
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	for i in 3:
+		await process_frame
+	var draws: int = world.ground.redraw_count
+	for i in 20:
+		await process_frame
+	check(world.ground.redraw_count == draws, "le sol n'est pas redessiné à chaque image (léger sur téléphone)")
+	check(world.sparks.size() >= 15 and world.bushes.size() >= 15, "des étincelles et des buissons sur la carte")
+	check(world.hud._objective.text.contains("pont"), "premier objectif : réparer le pont")
+	# Ramasser une étincelle en marchant dessus.
+	var spark_cell := Vector2i(2, 3)
+	check(world.sparks.has(spark_cell), "étincelle posée en (2, 3)")
+	world._on_cell_tapped(spark_cell)
+	for i in 600:
+		await process_frame
+		if not world.player.is_moving():
+			break
+	check(not world.sparks.has(spark_cell) and gs.sparks() == 1, "étincelle ramassée en passant dessus")
+	check(gs.has_flag("etincelle_2_3"), "étincelle ramassée retenue dans la sauvegarde")
+	# Couper un buisson qui cache une étincelle.
+	var bush := Vector2i(9, 2)
+	check(world.bushes.get(bush, false), "buisson à étincelle en (9, 2)")
+	check(not world.is_walkable(bush), "un buisson bloque le passage")
+	world._on_cell_tapped(bush)
+	for i in 600:
+		await process_frame
+		if not world.player.is_moving():
+			break
+	check(not world.bushes.has(bush) and world.is_walkable(bush), "le buisson est coupé en arrivant à côté")
+	check(world.sparks.has(bush), "le buisson laisse une étincelle")
+	world._on_cell_tapped(bush)
+	for i in 600:
+		await process_frame
+		if not world.player.is_moving():
+			break
+	check(not world.sparks.has(bush) and gs.has_flag("etincelle_9_2"), "l'étincelle du buisson se ramasse")
+	# Chapeaux : la 5e étincelle débloque la casquette, toucher le héros en change.
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	gs.flags["etincelles"] = 4
+	world.award_sparks(1)
+	check(gs.sparks() == 5 and gs.hat() == "casquette" and world.player.hat == "casquette", "5 étincelles : nouveau chapeau porté")
+	check(world.dialogue.is_open(), "Plume annonce le nouveau chapeau")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	world.change_hat()
+	check(gs.hat() == "pointu", "toucher le héros change de chapeau")
+	world.queue_free()
+	await process_frame
+	# Au retour dans le jeu, le buisson coupé et les étincelles ramassées ne reviennent pas.
+	world = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	check(not world.bushes.has(bush) and not world.sparks.has(bush) and not world.sparks.has(spark_cell), "buisson coupé et étincelles ramassées retenus")
+	check(world.player.hat == "pointu", "le chapeau choisi est retenu")
 	world.queue_free()
 	await process_frame
 	_reset(gs)

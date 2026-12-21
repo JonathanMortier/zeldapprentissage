@@ -1,7 +1,9 @@
 extends Node2D
-## Élément du décor posé sur une case : arbre, rocher, coffre, socle d'énigme,
-## pierre gravée, gardien du savoir.
+## Élément du décor posé sur une case : arbre, rocher, buisson, étincelle, coffre,
+## socle d'énigme, pierre gravée, gardien du savoir.
 ## Rangé dans un nœud trié par profondeur (y_sort) pour passer devant ou derrière le héros.
+
+const Effects := preload("res://scripts/world/effects.gd")
 
 var kind := "tree"
 var opened := false
@@ -9,12 +11,24 @@ var label_text := ""
 var color := Color.WHITE   ## couleur de la matière (gardiens)
 var done := false          ## gardien : série de questions déjà réussie
 var _time := 0.0
+var _base_y := 0.0
+
+
+func _ready() -> void:
+	# Seuls les gardiens et les étincelles sont animés : les arbres, rochers et
+	# buissons ne coûtent rien à chaque image.
+	set_process(kind == "gardien" or kind == "spark")
+	_base_y = position.y
+	_time = randf() * TAU
 
 
 func _process(delta: float) -> void:
-	if kind == "gardien":
-		_time += delta
-		queue_redraw()
+	_time += delta
+	if kind == "spark":
+		# L'étincelle flotte : on déplace le nœud, sans le redessiner.
+		position.y = _base_y + sin(_time * 3.0) * 4.0
+		return
+	queue_redraw()
 
 
 func _draw() -> void:
@@ -57,8 +71,28 @@ func _draw() -> void:
 			draw_polyline(crystal + PackedVector2Array([crystal[0]]), Color(0, 0, 0, 0.35), 2.0)
 			if label_text != "":
 				draw_string(ThemeDB.fallback_font, Vector2(-14, -20), label_text, HORIZONTAL_ALIGNMENT_CENTER, 28, 20, Color("22335b"))
+		"bush":
+			draw_colored_polygon(_blob(Vector2(0, -12), 24, 15), Color("2f6b36"))
+			draw_colored_polygon(_blob(Vector2(-8, -18), 14, 10), Color("3f8a46"))
+			draw_colored_polygon(_blob(Vector2(9, -16), 12, 9), Color("4b9a52"))
+			draw_circle(Vector2(-12, -10), 2.5, Color("e74c3c"))
+			draw_circle(Vector2(6, -22), 2.5, Color("e74c3c"))
+			draw_circle(Vector2(14, -8), 2.5, Color("e74c3c"))
+		"spark":
+			draw_colored_polygon(_blob(Vector2(0, 2), 10, 4), Color(0, 0, 0, 0.15))
+			draw_circle(Vector2(0, -26), 15, Color(1.0, 0.9, 0.4, 0.3))
+			draw_colored_polygon(Effects.star(Vector2(0, -26), 14, 5, 4), Color("f2c75c"))
+			draw_colored_polygon(Effects.star(Vector2(0, -26), 7, 2.5, 4), Color("fff8d6"))
 		"stone":
 			draw_colored_polygon(PackedVector2Array([Vector2(-16, 0), Vector2(-14, -40), Vector2(0, -50), Vector2(14, -40), Vector2(16, 0)]), Color("a7a9ac"))
 			draw_line(Vector2(-8, -34), Vector2(8, -34), Color("5f6368"), 2.0)
 			draw_line(Vector2(-8, -24), Vector2(8, -24), Color("5f6368"), 2.0)
 			draw_line(Vector2(-8, -14), Vector2(6, -14), Color("5f6368"), 2.0)
+
+
+static func _blob(center: Vector2, rx: float, ry: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in 12:
+		var a := TAU * i / 12.0
+		points.append(center + Vector2(cos(a) * rx, sin(a) * ry))
+	return points

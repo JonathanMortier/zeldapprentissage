@@ -4,12 +4,14 @@ extends Control
 ## en ajouter sans programmer. Le jeu choisit celles du niveau de l'enfant, en
 ## commençant par les compétences les moins maîtrisées.
 ## Une erreur ne fait jamais perdre : la réponse est barrée, un indice s'affiche,
-## et l'enfant réessaie.
+## et l'enfant réessaie. Chaque bonne réponse du premier coup vaut une étoile,
+## et chaque étoile une étincelle.
 
 signal finished(bank_id: String)   ## série terminée (toutes les réponses trouvées)
 signal closed                      ## l'enfant a quitté avant la fin
 
 const SERIES := 3
+const Effects := preload("res://scripts/world/effects.gd")
 const GOOD := Color("2e9e5b")
 const BAD := Color("c0392b")
 
@@ -19,6 +21,7 @@ var bank: Dictionary = {}
 var questions: Array = []
 var index := 0
 var hints_used := 0
+var stars := 0                  ## bonnes réponses du premier coup dans cette série
 var _failed := false            ## une erreur a déjà été enregistrée pour cette question
 var _solved := false
 var _started_ms := 0
@@ -29,6 +32,7 @@ var _choices: GridContainer
 var _feedback: Label
 var _next: Button
 var _hint: Button
+var _results: Control
 
 
 ## Choisit les questions d'une série : celles de la classe de l'enfant (sinon toutes),
@@ -144,7 +148,11 @@ func choose(answer: String, button: Button = null) -> bool:
 	if answer == q.get("reponse", ""):
 		_solved = true
 		if not _failed:
+			stars += 1
 			GameState.record_attempt(q["competence"], true, hints_used, duration)
+		Sons.play("bonne")
+		if button:
+			Effects.spawn(self, button.global_position + button.size / 2.0 - global_position, "sparkle", 16)
 		_feedback.add_theme_color_override("font_color", GOOD.darkened(0.2))
 		_feedback.text = "Bravo ! " + String(q.get("explication", ""))
 		_mark(answer, GOOD)
@@ -159,6 +167,9 @@ func choose(answer: String, button: Button = null) -> bool:
 		_failed = true
 		GameState.record_attempt(q["competence"], false, hints_used, duration)
 	_mark(answer, BAD)
+	Sons.play("erreur")
+	if button:
+		_shake(button)
 	_feedback.add_theme_color_override("font_color", BAD.darkened(0.2))
 	_feedback.text = "Pas encore ! Indice : " + String(q.get("indice", "relis bien la question."))
 	return false
@@ -180,11 +191,62 @@ func _on_hint() -> void:
 
 
 func _on_next() -> void:
+	if index >= questions.size():
+		return
 	index += 1
 	if index >= questions.size():
-		finished.emit(bank.get("id", ""))
+		_show_results()
 		return
+	Sons.play("clic")
 	_show_question()
+
+
+## Fin de série : les étoiles gagnées apparaissent une à une.
+func _show_results() -> void:
+	for child in _column.get_children():
+		if child != _column.get_child(0):
+			child.visible = false
+	_results = Control.new()
+	_results.set_script(load("res://scripts/puzzles/quiz_stars.gd"))
+	_results.custom_minimum_size = Vector2(0, 150)
+	_results.earned = stars
+	_results.total = questions.size()
+	_column.add_child(_results)
+	var text := "Série terminée ! "
+	if stars == questions.size():
+		text += "Tout juste du premier coup, bravo !"
+	elif stars > 0:
+		text += "Chaque bonne réponse du premier coup donne une étoile."
+	else:
+		text += "Tu as trouvé toutes les réponses. La prochaine fois, vise une étoile !"
+	var line := UiKit.label(text, 22, UiKit.INK)
+	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_column.add_child(line)
+	if stars > 0:
+		var reward := UiKit.label("+%d étincelle%s" % [stars, "s" if stars > 1 else ""], 26, Color("b8860b"))
+		reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_column.add_child(reward)
+	var go := UiKit.button("Continuer", 240)
+	go.add_theme_stylebox_override("normal", UiKit._box(GOOD, 14))
+	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	go.pressed.connect(_finish)
+	_column.add_child(go)
+	Sons.play("recompense" if stars == questions.size() else "bonne")
+
+
+func _finish() -> void:
+	finished.emit(bank.get("id", ""))
+
+
+func is_showing_results() -> bool:
+	return _results != null
+
+
+func _shake(control: Control) -> void:
+	var x := control.position.x
+	var tween := create_tween()
+	for dx in [-10.0, 10.0, -6.0, 6.0, 0.0]:
+		tween.tween_property(control, "position:x", x + dx, 0.05)
 
 
 ## Lit la question à voix haute (ou le mot anglais, avec une voix anglaise si l'appareil en a une).

@@ -167,6 +167,47 @@ func add_to_museum(fiche_id: String) -> void:
 		save_game()
 
 
+# ============================ Étincelles et chapeaux ============================
+# Les étincelles se ramassent sur l'île, dans les buissons, et se gagnent en répondant
+# du premier coup aux gardiens. Elles débloquent des chapeaux pour le héros.
+
+const HATS := [
+	{"id": "pointu", "nom": "le chapeau pointu", "seuil": 0},
+	{"id": "casquette", "nom": "la casquette rouge", "seuil": 5},
+	{"id": "fleurs", "nom": "la couronne de fleurs", "seuil": 12},
+	{"id": "magicien", "nom": "le chapeau de magicien", "seuil": 20},
+	{"id": "couronne", "nom": "la couronne d'or", "seuil": 30},
+]
+
+
+func sparks() -> int:
+	return int(flags.get("etincelles", 0))
+
+
+## Ajoute des étincelles ; renvoie les chapeaux débloqués par cet ajout.
+func add_sparks(count: int) -> Array:
+	var before := sparks()
+	flags["etincelles"] = before + count
+	save_game()
+	return HATS.filter(func(h): return h["seuil"] > before and h["seuil"] <= before + count)
+
+
+func unlocked_hats() -> Array:
+	return HATS.filter(func(h): return h["seuil"] <= sparks())
+
+
+func hat() -> String:
+	return String(flags.get("chapeau", "pointu"))
+
+
+## Passe au chapeau débloqué suivant ; renvoie son identifiant.
+func next_hat() -> String:
+	var ids: Array = unlocked_hats().map(func(h): return h["id"])
+	var i := ids.find(hat())
+	set_flag("chapeau", ids[(i + 1) % ids.size()])
+	return hat()
+
+
 # ============================ Temps de jeu ============================
 
 ## À appeler chaque image pendant que l'enfant joue (le jeu en pause ne compte pas).

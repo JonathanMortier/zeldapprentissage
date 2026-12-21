@@ -34,8 +34,16 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    (mathématiques et français avant la rivière ; anglais, histoire, géographie et sciences après le
    pont). Toucher un gardien ouvre une **série de 3 questions** choisies selon le niveau de l'enfant
    en commençant par les compétences les moins maîtrisées. Une erreur affiche un indice et on
-   réessaie ; la première série terminée donne une page du Grand Livre et le cristal devient doré.
-   On peut revenir rejouer : les questions changent.
+   réessaie ; chaque bonne réponse du premier coup vaut **une étoile** (et une étincelle). La
+   première série terminée donne une page du Grand Livre et le cristal se rallume en doré.
+   On peut revenir rejouer : les questions changent, et on gagne encore des étincelles.
+5c. **Pour jouer** : des **étincelles** à ramasser en marchant dessus, des **buissons** à couper en
+   les touchant (certains cachent une étincelle), des **chapeaux** à débloquer (5, 12, 20 et
+   30 étincelles ; toucher le héros change de chapeau), des papillons, des confettis, et
+   l'**objectif du moment** affiché en haut à gauche (réparer le pont, puis rallumer les
+   6 cristaux). Bruitages et petite musique ; le bouton haut-parleur coupe le son.
+
+   ![Couper un buisson](../docs/captures/prototype_buisson.png)
 
    ![Une question du gardien des Langues](../docs/captures/prototype_question.png)
 6. **Temps de jeu** : le sablier en haut à droite décompte le temps ; quand il est écoulé,
@@ -74,9 +82,11 @@ game/
     culture/fiches.json    fiches culturelles
     questions/             questions des gardiens, un fichier par matière
     maps/                  cartes dessinées avec des lettres (voir la légende dans le fichier)
+  assets/sons/           bruitages et musique (fabriqués par tools/generer_sons.py)
   scenes/                main.tscn (point d'entrée), world.tscn (la zone)
   scripts/
-    autoload/              ContentDB (lecture du contenu), GameState (sauvegarde, code parent, temps)
+    autoload/              ContentDB (lecture du contenu), GameState (sauvegarde, code parent, temps,
+                           étincelles), Sons (bruitages, musique), WebKeyboard (clavier du téléphone)
     world/                 carte isométrique, héros, Plume, décor
     puzzles/               énigmes (pont à poids, questions des gardiens)
     learning/              calcul de la maîtrise des compétences
@@ -143,9 +153,20 @@ Ils vérifient les conversions isométriques, le code parent (codes simples refu
 des énigmes pour chaque niveau, puis jouent la zone de bout en bout (énigme, pont, coffre).
 Ils contrôlent aussi les calculs du tableau de bord (regroupement par jour, semaine et mois,
 rythme attendu, maîtrise rejouée dans le temps), affichent l'écran pour chaque période et
-modifient un réglage depuis le tableau de bord.
+modifient un réglage depuis le tableau de bord. Ils ramassent des étincelles, coupent un buisson,
+débloquent un chapeau, et vérifient que le sol n'est pas redessiné à chaque image.
 
 Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screenshots.gd -- <dossier>`.
+
+Légèreté sur téléphone : `godot --headless --path game -s res://tests/bench_monde.gd` affiche le
+temps de calcul moyen d'une image sur la carte (environ 0,4 ms sur un ordinateur ; un téléphone
+dans un navigateur est 5 à 10 fois plus lent). Pour que ça reste fluide : le sol n'est dessiné
+qu'une fois (seules les vagues sont animées, 12 fois par seconde), seuls les éléments animés
+sont redessinés, et la version web limite la finesse de l'image à 2 pixels par point
+(les téléphones récents en ont souvent 3, ce qui fait plus du double de pixels à calculer).
+
+**Sons** : bruitages et musique sont fabriqués par `python3 game/tools/generer_sons.py`
+(sons originaux, synthétisés ; il faut `numpy` et `ffmpeg`), dans `game/assets/sons/`.
 
 ## Exporter pour le web, Android et iPhone
 
