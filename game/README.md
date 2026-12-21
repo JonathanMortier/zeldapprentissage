@@ -101,6 +101,10 @@ Captures d'écran (avec un affichage) : `godot --path game -s res://tests/screen
   puis *Projet › Exporter › Web*. Le résultat (dans `build/web/`) se met sur n'importe quel
   hébergement de fichiers statiques. Le préréglage utilise la version **sans multithreading**,
   qui n'a pas besoin de réglages spéciaux du serveur et marche mieux sur iPhone.
+- **Aperçu sur claude.ai** : le préréglage « Web (aperçu) » exporte une version sans
+  installation (pas de service worker) dans `build/apercu/`. L'hébergeur ne sert pas les
+  fichiers `.pck` : `python3 game/tools/preparer_apercu_web.py build/apercu` convertit les
+  données du jeu en script avant la mise en ligne.
 - **Android** : ajouter un préréglage Android dans la même fenêtre (Godot guide l'installation
   du SDK Android).
 - **iPhone / iPad** : ajouter un préréglage iOS ; la compilation finale se fait sur un **Mac** avec Xcode.
