@@ -207,7 +207,7 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   qui n'a pas besoin de réglages spéciaux du serveur et marche mieux sur iPhone.
 - **GitHub Pages (automatique)** : `.github/workflows/pages.yml` lance les tests, exporte le
   préréglage « Web » et met le jeu en ligne à chaque envoi sur `main`, à l'adresse
-  `https://<compte>.github.io/zeldaprentissage/`. À faire une seule fois : sur GitHub,
+  `https://<compte>.github.io/zeldapprentissage/ (le nom du dépôt)`. À faire une seule fois : sur GitHub,
   *Settings › Pages › Build and deployment › Source* : choisir **GitHub Actions**, puis relancer
   le flux dans l'onglet *Actions* (« Run workflow »). Pour un dépôt privé, Pages demande un
   compte payant (GitHub Pro) ; sinon il faut rendre le dépôt public. Le site, lui, est public.
