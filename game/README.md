@@ -249,8 +249,8 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   vraies illustrations sans changer la logique.
 - Le **calcul de maîtrise** est une première version (`scripts/learning/mastery.gd`), à remplacer
   par le moteur adaptatif du plan.
-- La voix de Plume utilise la **synthèse vocale de l'appareil** quand elle existe ; le jeu final
-  utilisera des voix enregistrées.
+- Les répliques de Plume s'affichent **sans être lues à voix haute** ; seul le bouton
+  « Écouter » des questions d'anglais utilise la voix de l'appareil.
 - Les fiches culturelles portent `"a_verifier": true` : elles doivent être relues par un enseignant.
 - Le **tableau de bord parents** est pensé pour l'écran paysage de la tablette ; la mise en page
   téléphone en portrait de la maquette n'est pas encore faite. Le référentiel de compétences
