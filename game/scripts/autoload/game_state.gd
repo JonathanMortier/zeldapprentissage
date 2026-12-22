@@ -201,6 +201,15 @@ func complete_world(world_id: String) -> String:
 	return "" if already else game
 
 
+## Le monde où l'enfant joue (le premier tant qu'il n'a pas ouvert de coffre).
+func current_world() -> String:
+	return String(flags.get("monde_actuel", "pied_des_montagnes"))
+
+
+func set_current_world(world_id: String) -> void:
+	set_flag("monde_actuel", world_id)
+
+
 func minigame_unlocked(game_id: String) -> bool:
 	return has_flag("minijeu_" + game_id)
 

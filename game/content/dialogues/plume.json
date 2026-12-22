@@ -2,7 +2,7 @@
   "accueil": [
     "Bonjour {prenom} ! Je suis Plume, ta chouette-lanterne.",
     "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
-    "Six gardiens du savoir protègent les pages. Réussis toutes leurs questions pour remplir leurs cristaux et terminer le monde !",
+    "Six gardiens du savoir protègent les pages. Réussis toutes leurs questions pour remplir leurs cristaux : alors le coffre s'ouvrira et te mènera au monde suivant !",
     "Ramasse aussi les étincelles dorées : il y en a partout, et même cachées dans les buissons. Touche un buisson pour le couper.",
     "Avec assez d'étincelles, tu gagneras des chapeaux. Touche le sol pour te déplacer, et touche-moi si tu as besoin d'aide !"
   ],
@@ -12,7 +12,7 @@
   ],
   "aide_apres_pont": [
     "Le pont est réparé ! De l'autre côté, quatre gardiens t'attendent : Langues, Temps, Cartes et Nature.",
-    "Le coffre est tout au nord-est, au bout du chemin de sable."
+    "Le coffre est tout au nord-est, au bout du chemin de sable. Il est fermé à clé : il s'ouvrira quand les six cristaux brilleront en or."
   ],
   "pont_ferme": [
     "Le pont est cassé. Il faut d'abord résoudre l'énigme du socle."
@@ -41,8 +41,8 @@
     "Ramasse des étincelles : à 5, tu gagneras un nouveau chapeau !"
   ],
   "grand_final": [
-    "Tu as réussi toutes les questions des six gardiens : le monde est terminé, {prenom} !",
-    "Tu peux revenir voir les gardiens pour t'entraîner et gagner encore des étincelles."
+    "Tu as réussi toutes les questions des six gardiens, {prenom} : le cadenas du coffre s'est ouvert !",
+    "Va ouvrir le coffre : il te mènera au monde suivant. Tu pourras toujours revenir voir les gardiens pour t'entraîner."
   ],
   "minijeu_debloque": [
     "Et ce n'est pas tout : tu as débloqué un mini-jeu, « {jeu} » !",
@@ -54,5 +54,21 @@
   ],
   "gardien_progres_un": [
     "Presque, {prenom} ! Il ne reste plus qu'une question à découvrir chez {gardien}."
+  ],
+  "coffre_ferme": [
+    "Le coffre est fermé par un cadenas magique.",
+    "Il s'ouvrira quand tous les cristaux brilleront en or. Il en reste encore {reste} à remplir, {prenom} !"
+  ],
+  "coffre_ferme_un": [
+    "Le coffre est fermé par un cadenas magique.",
+    "Plus qu'un seul cristal à remplir, {prenom}, et il s'ouvrira !"
+  ],
+  "monde_suivant": [
+    "Regarde, {prenom} : au fond du coffre, une carte brille… Elle mène vers {monde} !",
+    "Accroche-toi à mes plumes, on y va !"
+  ],
+  "monde_suivant_bientot": [
+    "Au fond du coffre, il y a une carte… mais le chemin vers le monde suivant n'est pas encore tracé.",
+    "Il arrive bientôt ! En attendant, tu peux t'entraîner avec les gardiens et jouer aux mini-jeux."
   ]
 }

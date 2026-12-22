@@ -87,6 +87,13 @@ func _run() -> void:
 		await process_frame
 	await _shot("4f_etoiles_fin_de_serie")
 	world._close_overlay()
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	# Le coffre fermé par un cadenas tant que les cristaux ne brillent pas tous.
+	world.player.place_at(_walkable_near(world, world.special["C"] + Vector2i(2, 3)))
+	for i in 30:
+		await process_frame
+	await _shot("4g_coffre_ferme")
 	# L'arcade : le serpent débloqué (monde terminé), les deux autres encore fermés.
 	gs.complete_world("pied_des_montagnes")
 	gs.flags["record_serpent"] = 14
@@ -129,6 +136,22 @@ func _run() -> void:
 	await _shot("9e_pluie_de_blocs")
 	world._close_overlay()
 	world.queue_free()
+	await process_frame
+
+	# Le deuxième monde : le Bois d'Automne.
+	var world2: Node2D = load("res://scenes/world.tscn").instantiate()
+	world2.map_id = "bois_d_automne"
+	root.add_child(world2)
+	for i in 30:
+		await process_frame
+	await _shot("4h_bois_d_automne")
+	while world2.dialogue.is_open():
+		world2.dialogue._advance()
+	world2.player.place_at(_walkable_near(world2, world2.special["B"] + Vector2i(2, 1)))
+	for i in 30:
+		await process_frame
+	await _shot("4i_bois_pont")
+	world2.queue_free()
 
 	# Tableau de bord parents avec un historique de démonstration.
 	gs.level = "CM1"

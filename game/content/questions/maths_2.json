@@ -1,0 +1,163 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "maths_2",
+  "a_verifier": true,
+  "discipline": "Mathématiques",
+  "gardien": "La gardienne des Formes",
+  "sigle": "M",
+  "accueil": "Dans mon bois, chaque feuille a une forme et chaque gland se compte. Prêt à mesurer avec moi ?",
+  "questions": [
+    {
+      "id": "m2-01",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le plus grand nombre ?",
+      "choix": [
+        "4 097",
+        "4 970",
+        "4 790",
+        "4 907"
+      ],
+      "reponse": "4 970",
+      "indice": "Compare d'abord les milliers, puis les centaines.",
+      "explication": "4 970 a 9 centaines : c'est le plus grand des quatre."
+    },
+    {
+      "id": "m2-02",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans 3 582, quel est le chiffre des centaines ?",
+      "choix": [
+        "5",
+        "3",
+        "8",
+        "2"
+      ],
+      "reponse": "5",
+      "indice": "Lis de droite à gauche : unités, dizaines, centaines…",
+      "explication": "3 582 = 3 milliers, 5 centaines, 8 dizaines et 2 unités."
+    },
+    {
+      "id": "m2-03",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien font 6 dizaines et 4 unités ?",
+      "choix": [
+        "64",
+        "46",
+        "604",
+        "10"
+      ],
+      "reponse": "64",
+      "indice": "Une dizaine, c'est 10.",
+      "explication": "6 dizaines = 60, et 60 + 4 = 64."
+    },
+    {
+      "id": "m2-04",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de côtés a un triangle ?",
+      "choix": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "reponse": "3",
+      "indice": "« Tri » veut dire trois.",
+      "explication": "Un triangle a 3 côtés et 3 sommets."
+    },
+    {
+      "id": "m2-05",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle figure a 4 côtés de la même longueur et 4 angles droits ?",
+      "choix": [
+        "le carré",
+        "le rectangle",
+        "le triangle",
+        "le cercle"
+      ],
+      "reponse": "le carré",
+      "indice": "Le rectangle a des angles droits, mais ses côtés ne sont pas tous égaux.",
+      "explication": "Le carré a 4 côtés égaux et 4 angles droits."
+    },
+    {
+      "id": "m2-06",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien y a-t-il de centimètres dans 1 mètre ?",
+      "choix": [
+        "100",
+        "10",
+        "1 000",
+        "50"
+      ],
+      "reponse": "100",
+      "indice": "« Centi » veut dire « centième ».",
+      "explication": "1 m = 100 cm."
+    },
+    {
+      "id": "m2-07",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de grammes pèse 1 kilogramme ?",
+      "choix": [
+        "1 000 g",
+        "100 g",
+        "10 g",
+        "500 g"
+      ],
+      "reponse": "1 000 g",
+      "indice": "« Kilo » veut dire mille.",
+      "explication": "1 kg = 1 000 g."
+    },
+    {
+      "id": "m2-08",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Un écureuil saute 3 m, puis encore 2 m 50 cm. Quelle distance a-t-il parcourue ?",
+      "choix": [
+        "5 m 50 cm",
+        "5 m",
+        "3 m 52 cm",
+        "6 m"
+      ],
+      "reponse": "5 m 50 cm",
+      "indice": "Ajoute d'abord les mètres, puis les centimètres.",
+      "explication": "3 m + 2 m 50 cm = 5 m 50 cm."
+    }
+  ]
+}

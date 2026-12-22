@@ -1,9 +1,21 @@
 {
   "_note": "Chaque monde terminé débloque un mini-jeu. Pour changer l'ordre, modifier « minijeu » dans la liste des mondes. Un monde est terminé quand tous ses cristaux brillent.",
   "mondes": [
-    {"id": "pied_des_montagnes", "nom": "le pied des Montagnes des Nombres", "minijeu": "serpent"},
-    {"id": "monde_2", "nom": "le deuxième monde (bientôt)", "minijeu": "briques"},
-    {"id": "monde_3", "nom": "le troisième monde (bientôt)", "minijeu": "blocs"}
+    {
+      "id": "pied_des_montagnes",
+      "nom": "le pied des Montagnes des Nombres",
+      "minijeu": "serpent"
+    },
+    {
+      "id": "bois_d_automne",
+      "nom": "le Bois d'Automne",
+      "minijeu": "briques"
+    },
+    {
+      "id": "monde_3",
+      "nom": "le troisième monde (bientôt)",
+      "minijeu": "blocs"
+    }
   ],
   "minijeux": {
     "serpent": {

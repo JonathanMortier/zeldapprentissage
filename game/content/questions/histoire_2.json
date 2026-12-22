@@ -1,0 +1,163 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "histoire_2",
+  "a_verifier": true,
+  "discipline": "Histoire-géographie",
+  "gardien": "Le gardien des Châteaux",
+  "sigle": "H",
+  "accueil": "Dans ce bois se cachent les ruines d'un vieux château. Je connais toutes les histoires du Moyen Âge !",
+  "questions": [
+    {
+      "id": "h2-01",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Au Moyen Âge, qui habitait le château fort ?",
+      "choix": [
+        "le seigneur",
+        "les paysans",
+        "les moines",
+        "les marchands"
+      ],
+      "reponse": "le seigneur",
+      "indice": "C'est lui qui protégeait les terres autour.",
+      "explication": "Le seigneur vivait dans le château fort avec sa famille et ses chevaliers."
+    },
+    {
+      "id": "h2-02",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le fossé rempli d'eau autour de certains châteaux forts ?",
+      "choix": [
+        "les douves",
+        "le donjon",
+        "le pont-levis",
+        "les créneaux"
+      ],
+      "reponse": "les douves",
+      "indice": "On le traverse grâce au pont-levis.",
+      "explication": "Les douves entourent le château pour gêner les attaquants."
+    },
+    {
+      "id": "h2-03",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle la plus haute tour d'un château fort ?",
+      "choix": [
+        "le donjon",
+        "la douve",
+        "la muraille",
+        "la herse"
+      ],
+      "reponse": "le donjon",
+      "indice": "C'est le dernier refuge du seigneur en cas d'attaque.",
+      "explication": "Le donjon est la tour principale, la plus haute et la plus solide."
+    },
+    {
+      "id": "h2-04",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Au Moyen Âge, que faisaient la plupart des paysans ?",
+      "choix": [
+        "ils cultivaient la terre",
+        "ils combattaient à cheval",
+        "ils écrivaient des livres",
+        "ils construisaient des avions"
+      ],
+      "reponse": "ils cultivaient la terre",
+      "indice": "Il fallait nourrir tout le monde.",
+      "explication": "La plupart des gens étaient des paysans qui travaillaient aux champs."
+    },
+    {
+      "id": "h2-05",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Qui recopiait les livres à la main au Moyen Âge, avant l'imprimerie ?",
+      "choix": [
+        "les moines",
+        "les chevaliers",
+        "les rois",
+        "les paysans"
+      ],
+      "reponse": "les moines",
+      "indice": "Ils vivaient dans des monastères.",
+      "explication": "Les moines copistes recopiaient et décoraient les livres à la main."
+    },
+    {
+      "id": "h2-06",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle jeune fille a combattu les Anglais pendant la guerre de Cent Ans ?",
+      "choix": [
+        "Jeanne d'Arc",
+        "Marie Curie",
+        "Cléopâtre",
+        "Louise Michel"
+      ],
+      "reponse": "Jeanne d'Arc",
+      "indice": "Elle a aidé à libérer Orléans en 1429.",
+      "explication": "Jeanne d'Arc a combattu pendant la guerre de Cent Ans, au XVe siècle."
+    },
+    {
+      "id": "h2-07",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle invention, vers 1450, permet de fabriquer beaucoup de livres plus vite ?",
+      "choix": [
+        "l'imprimerie",
+        "la machine à vapeur",
+        "le téléphone",
+        "l'électricité"
+      ],
+      "reponse": "l'imprimerie",
+      "indice": "Gutenberg l'a mise au point.",
+      "explication": "Vers 1450, Gutenberg met au point l'imprimerie : les livres se multiplient."
+    },
+    {
+      "id": "h2-08",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur une frise, que vient-il entre l'Antiquité et les Temps modernes ?",
+      "choix": [
+        "le Moyen Âge",
+        "la Préhistoire",
+        "l'époque contemporaine",
+        "rien du tout"
+      ],
+      "reponse": "le Moyen Âge",
+      "indice": "C'est l'époque des châteaux forts.",
+      "explication": "Ordre : Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine."
+    }
+  ]
+}

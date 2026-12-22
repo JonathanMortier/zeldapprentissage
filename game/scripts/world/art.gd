@@ -5,7 +5,7 @@ class_name Art
 
 const SCALE := 0.5
 const FEET := {
-	"arbre_rond": Vector2(90, 216), "arbre_clair": Vector2(90, 216), "sapin": Vector2(75, 238),
+	"arbre_rond": Vector2(90, 216), "arbre_clair": Vector2(90, 216), "arbre_automne": Vector2(90, 216), "arbre_roux": Vector2(90, 216), "sapin": Vector2(75, 238),
 	"buisson": Vector2(62, 76), "buisson_baies": Vector2(62, 76), "rocher": Vector2(62, 82),
 	"coffre": Vector2(56, 92), "coffre_ouvert": Vector2(56, 108), "stele": Vector2(48, 124),
 	"colonne": Vector2(48, 128), "socle": Vector2(62, 40), "heros": Vector2(50, 118),

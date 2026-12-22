@@ -1,0 +1,163 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "sciences_2",
+  "a_verifier": true,
+  "discipline": "Sciences",
+  "gardien": "Le gardien des Graines",
+  "sigle": "S",
+  "accueil": "Une graine devient un grand chêne, et ton cœur bat sans s'arrêter. La nature est pleine de secrets !",
+  "questions": [
+    {
+      "id": "s2-01",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "De quoi une graine a-t-elle besoin pour germer ?",
+      "choix": [
+        "d'eau",
+        "de sel",
+        "de lait",
+        "de sucre"
+      ],
+      "reponse": "d'eau",
+      "indice": "Pense aux lentilles sur du coton mouillé.",
+      "explication": "Une graine germe quand elle a de l'eau, de l'air et une température douce."
+    },
+    {
+      "id": "s2-02",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Par quelle partie une plante puise-t-elle l'eau dans le sol ?",
+      "choix": [
+        "les racines",
+        "les feuilles",
+        "les fleurs",
+        "les fruits"
+      ],
+      "reponse": "les racines",
+      "indice": "Cette partie est cachée sous la terre.",
+      "explication": "Les racines puisent l'eau et les sels minéraux dans le sol."
+    },
+    {
+      "id": "s2-03",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "De quel arbre vient le gland ?",
+      "choix": [
+        "du chêne",
+        "du sapin",
+        "du pommier",
+        "du palmier"
+      ],
+      "reponse": "du chêne",
+      "indice": "C'est un grand arbre de nos forêts, aux feuilles découpées.",
+      "explication": "Le gland est le fruit du chêne : il contient une graine qui peut donner un nouveau chêne."
+    },
+    {
+      "id": "s2-04",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Pourquoi beaucoup d'arbres perdent-ils leurs feuilles en automne ?",
+      "choix": [
+        "pour passer l'hiver en économisant l'eau",
+        "parce qu'ils sont morts",
+        "parce que les écureuils les mangent",
+        "parce qu'il fait trop chaud"
+      ],
+      "reponse": "pour passer l'hiver en économisant l'eau",
+      "indice": "Au printemps, les feuilles repoussent : l'arbre n'est pas mort.",
+      "explication": "En perdant ses feuilles, l'arbre se met au repos et perd moins d'eau pendant l'hiver."
+    },
+    {
+      "id": "s2-05",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel organe fait circuler le sang dans tout le corps ?",
+      "choix": [
+        "le cœur",
+        "les poumons",
+        "l'estomac",
+        "le cerveau"
+      ],
+      "reponse": "le cœur",
+      "indice": "Tu peux le sentir battre en posant la main sur ta poitrine.",
+      "explication": "Le cœur est un muscle qui pompe le sang dans tout le corps."
+    },
+    {
+      "id": "s2-06",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "À quoi servent les poumons ?",
+      "choix": [
+        "à respirer",
+        "à digérer",
+        "à voir",
+        "à marcher"
+      ],
+      "reponse": "à respirer",
+      "indice": "Ils se gonflent quand tu inspires.",
+      "explication": "Les poumons font entrer l'air : le sang y prend l'oxygène."
+    },
+    {
+      "id": "s2-07",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien d'os environ y a-t-il dans le corps d'un adulte ?",
+      "choix": [
+        "environ 200",
+        "environ 20",
+        "environ 2 000",
+        "environ 50"
+      ],
+      "reponse": "environ 200",
+      "indice": "C'est beaucoup, mais pas des milliers.",
+      "explication": "Le squelette d'un adulte compte environ 206 os."
+    },
+    {
+      "id": "s2-08",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que faut-il faire pour garder des dents en bonne santé ?",
+      "choix": [
+        "se brosser les dents après les repas",
+        "manger beaucoup de bonbons",
+        "ne jamais boire d'eau",
+        "dormir moins"
+      ],
+      "reponse": "se brosser les dents après les repas",
+      "indice": "Le sucre abîme les dents.",
+      "explication": "Se brosser les dents et limiter le sucre évite les caries."
+    }
+  ]
+}

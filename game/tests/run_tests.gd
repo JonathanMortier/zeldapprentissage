@@ -187,9 +187,50 @@ func test_full_zone(gs: Node) -> void:
 		await process_frame
 		if world.dialogue.is_open():
 			break
+	# Le coffre est fermé à clé tant que les six cristaux ne brillent pas.
+	check(gs.pages.is_empty() and world.props[world.special["C"]].locked, "coffre fermé tant que les cristaux ne brillent pas")
+	check(world.dialogue.is_open(), "Plume explique que le coffre est fermé")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	# Toutes les questions réussies : le cadenas s'ouvre.
+	for cell in world.gardiens:
+		var id: String = world.gardiens[cell]
+		for q in Quiz.pool_for(root.get_node("ContentDB").get_questions(id)["questions"], gs.level):
+			gs.mark_question_solved(Quiz.key(id, q))
+	world.update_objective()
+	check(not world.props[world.special["C"]].locked, "cadenas ouvert quand tous les cristaux brillent")
+	check(world.hud._objective.text.contains("coffre"), "l'objectif devient : ouvrir le coffre")
+	var moved_to := [""]
+	world.next_world.connect(func(id): moved_to[0] = id)
+	world._on_cell_tapped(world.special["C"])
+	for i in 600:
+		await process_frame
+		if world.dialogue.is_open():
+			while world.dialogue.is_open():
+				world.dialogue._advance()
+				await process_frame
+		if moved_to[0] != "":
+			break
 	check(gs.pages.size() == 1, "page du Grand Livre trouvée")
 	check(gs.museum.has("page_nombres"), "fiche ajoutée au musée")
+	check(moved_to[0] == "bois_d_automne" and gs.current_world() == "bois_d_automne", "le coffre mène au monde suivant")
 	world.queue_free()
+	await process_frame
+	# Le monde suivant se charge, avec ses propres gardiens et un pont encore cassé.
+	var world2: Node2D = load("res://scenes/world.tscn").instantiate()
+	world2.map_id = gs.current_world()
+	root.add_child(world2)
+	await process_frame
+	check(world2.gardiens.size() == 6, "six gardiens dans le deuxième monde")
+	check(world2.world_progress().x == 0, "les questions du deuxième monde sont nouvelles")
+	var bridge2: Vector2i = world2.special["B"] + Vector2i(1, 0)
+	if world2.cell_char(bridge2) != "=":
+		bridge2 = world2.special["B"] - Vector2i(1, 0)
+	check(world2.cell_char(bridge2) == "=" and not world2.is_walkable(bridge2), "le pont du deuxième monde est encore cassé")
+	check(world2.dialogue.is_open(), "Plume accueille l'enfant dans le deuxième monde")
+	check(world2.props[world2.special["C"]].locked, "le coffre du deuxième monde est fermé")
+	world2.queue_free()
+	gs.set_current_world("pied_des_montagnes")
 	await process_frame
 	zone_done = true
 	_finished.append("test_full_zone")
@@ -253,7 +294,7 @@ func test_dashboard(gs: Node) -> void:
 	var count := 0
 	for d in groups:
 		count += groups[d].size()
-	check(groups.size() == 5 and count == 18, "compétences de CM1 par matière (%d)" % count)
+	check(groups.size() == 5 and count == 29, "compétences de CM1 par matière (%d)" % count)
 	var rows := DashboardData.discipline_progress(comps, "CM1", gs.mastery, gs.attempts)
 	check(rows.size() == 5 and rows[0]["discipline"] == "Français", "matières dans l'ordre de la maquette")
 	for r in rows:
@@ -361,10 +402,15 @@ func test_touch_keyboard(gs: Node) -> void:
 func test_question_banks(gs: Node) -> void:
 	# Chaque banque de questions est bien formée et reliée au référentiel.
 	var db: Node = root.get_node("ContentDB")
-	var map: Dictionary = db.get_map("pied_des_montagnes")
 	var levels := ["CP", "CE1", "CE2", "CM1", "CM2", "6e"]
-	for letter in map["gardiens"]:
-		var bank_id: String = map["gardiens"][letter]
+	var bank_ids: Array[String] = []
+	for world_id in ["pied_des_montagnes", "bois_d_automne"]:
+		var map: Dictionary = db.get_map(world_id)
+		check(map.get("gardiens", {}).size() == 6, "six gardiens dans %s" % world_id)
+		for letter in map["gardiens"]:
+			check(not map["gardiens"][letter] in bank_ids, "chaque monde a ses propres questions (%s)" % map["gardiens"][letter])
+			bank_ids.append(map["gardiens"][letter])
+	for bank_id in bank_ids:
 		var bank: Dictionary = db.get_questions(bank_id)
 		check(not bank.is_empty() and bank.get("id") == bank_id, "banque de questions %s" % bank_id)
 		check(DashboardData.DISCIPLINE_COLORS.has(bank.get("discipline", "")), "matière connue (%s)" % bank_id)

@@ -53,6 +53,15 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    parents, **Essayer les mini-jeux** ouvre les trois jeux, même ceux pas encore débloqués.
    L'ordre de déblocage se règle dans `content/minijeux.json`.
 
+5e. **Le coffre et le monde suivant** : le coffre de chaque monde est fermé par un cadenas
+   tant que les six cristaux ne brillent pas en or. Une fois ouvert, il donne une page du Grand
+   Livre et emmène l'enfant dans le monde suivant : après l'île, **le Bois d'Automne**, avec
+   six nouveaux gardiens et leurs questions.
+
+   ![Le coffre fermé par un cadenas](../docs/captures/prototype_coffre_ferme.png)
+
+   ![Le Bois d'Automne](../docs/captures/prototype_bois_d_automne.png)
+
    ![L'arcade des mini-jeux](../docs/captures/prototype_minijeux.png)
 
    ![Une question du gardien des Langues](../docs/captures/prototype_question.png)
@@ -109,9 +118,10 @@ game/
   tests/                 tests automatiques et captures d'écran
 ```
 
-**Modifier la carte** : le premier monde est une île de 56 × 42 cases, fabriquée par
-`python3 game/tools/generer_ile.py` (forme de la côte, rivière, lac, chemins, forêts ; changer
-`SEED` donne une autre île, le script vérifie que tout reste atteignable). Le résultat est
+**Modifier la carte** : chaque monde est une île de 56 × 42 cases, fabriquée par
+`python3 game/tools/generer_ile.py <monde>` (forme de la côte, rivière, lac, chemins, forêts ;
+les réglages de chaque monde sont en haut du script, changer `seed` donne une autre île, et le
+script vérifie que tout reste atteignable). Le résultat est
 `content/maps/pied_des_montagnes.json`, où chaque lettre est une case (`o` mer, `p` plage,
 `T` arbre, `~` rivière, `=` pont, `C` coffre, `f` fleurs, `R` rocher, `1` à `9` gardiens…, la
 légende complète est dans le fichier) : on peut aussi le retoucher à la main.
@@ -119,8 +129,19 @@ légende complète est dans le fichier) : on peut aussi le retoucher à la main.
 **Terminer un monde** : il faut réussir **toutes** les questions de chaque gardien (celles du
 niveau de l'enfant). Chaque série en pose 3, en commençant par celles pas encore réussies ; la
 jauge autour du cristal montre l'avancée. Quand un gardien est complet, son cristal devient
-doré et l'enfant gagne une page du Grand Livre ; quand tous le sont, le monde est terminé et
-le mini-jeu suivant se débloque.
+doré et l'enfant gagne une page du Grand Livre ; quand tous le sont, le monde est terminé, le
+mini-jeu suivant se débloque et **le cadenas du coffre s'ouvre**. Ouvrir le coffre donne une
+dernière page, puis emmène l'enfant dans **le monde suivant** (la sauvegarde retient le monde
+en cours).
+
+**Les mondes** : 1. *Le pied des Montagnes des Nombres* (`pied_des_montagnes`), 2. *Le Bois
+d'Automne* (`bois_d_automne`, décor d'automne, six nouveaux gardiens avec leurs propres
+questions : `maths_2.json`, `francais_2.json`…). L'ordre des mondes et le mini-jeu de chacun
+sont dans `content/minijeux.json`. **Ajouter un monde** : ajouter ses réglages dans
+`tools/generer_ile.py` et le lancer, compléter le fichier de carte produit (`nom`, `theme`,
+`gardiens`, `fiche_pierre`, `fiche_coffre`, et `textes` pour les répliques de Plume propres à
+ce monde), créer ses fichiers de questions, puis l'ajouter dans la liste des mondes. Tant
+qu'un monde n'a pas de carte, le coffre du monde précédent annonce qu'il arrive bientôt.
 
 **Dessins** : les décors et personnages sont des fichiers SVG dans `assets/images/` (dessinés
 deux fois plus grands, affichés à moitié pour rester nets). `scripts/world/art.gd` indique pour
@@ -181,7 +202,8 @@ des énigmes pour chaque niveau, puis jouent la zone de bout en bout (énigme, p
 Ils contrôlent aussi les calculs du tableau de bord (regroupement par jour, semaine et mois,
 rythme attendu, maîtrise rejouée dans le temps), affichent l'écran pour chaque période et
 modifient un réglage depuis le tableau de bord. Ils vérifient qu'un gardien n'est terminé
-qu'après toutes ses questions, et qu'une série de révision ne redonne pas de page. Ils ramassent des étincelles, coupent un buisson,
+qu'après toutes ses questions, qu'une série de révision ne redonne pas de page, que le coffre
+reste fermé tant que les cristaux ne brillent pas tous et qu'il mène au monde suivant. Ils ramassent des étincelles, coupent un buisson,
 débloquent un chapeau, vérifient que le sol n'est pas redessiné à chaque image, puis
 débloquent et jouent les trois mini-jeux. Si une erreur de script interrompt un test, le
 bilan le signale (« le test … est allé jusqu'au bout »).

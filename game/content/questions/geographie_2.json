@@ -1,0 +1,163 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "geographie_2",
+  "a_verifier": true,
+  "discipline": "Histoire-géographie",
+  "gardien": "La gardienne du Globe",
+  "sigle": "G",
+  "accueil": "Je fais tourner le globe dans mes mains. Sauras-tu trouver les continents et les océans ?",
+  "questions": [
+    {
+      "id": "g2-01",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur quel continent se trouve la France ?",
+      "choix": [
+        "l'Europe",
+        "l'Afrique",
+        "l'Asie",
+        "l'Amérique"
+      ],
+      "reponse": "l'Europe",
+      "indice": "C'est aussi le continent de l'Espagne et de l'Italie.",
+      "explication": "La France métropolitaine se trouve en Europe."
+    },
+    {
+      "id": "g2-02",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le plus grand océan du monde ?",
+      "choix": [
+        "l'océan Pacifique",
+        "l'océan Atlantique",
+        "l'océan Indien",
+        "l'océan Arctique"
+      ],
+      "reponse": "l'océan Pacifique",
+      "indice": "Il est entre l'Asie et l'Amérique.",
+      "explication": "Le Pacifique est le plus grand océan : il couvre presque un tiers de la Terre."
+    },
+    {
+      "id": "g2-03",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur quel continent vivent les lions et les girafes en liberté ?",
+      "choix": [
+        "l'Afrique",
+        "l'Europe",
+        "l'Océanie",
+        "l'Antarctique"
+      ],
+      "reponse": "l'Afrique",
+      "indice": "Pense à la savane.",
+      "explication": "Les lions et les girafes vivent dans la savane, en Afrique."
+    },
+    {
+      "id": "g2-04",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel continent est couvert de glace, autour du pôle Sud ?",
+      "choix": [
+        "l'Antarctique",
+        "l'Asie",
+        "l'Amérique",
+        "l'Afrique"
+      ],
+      "reponse": "l'Antarctique",
+      "indice": "Les manchots y vivent.",
+      "explication": "L'Antarctique est le continent glacé du pôle Sud."
+    },
+    {
+      "id": "g2-05",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur quel continent se trouve la Chine ?",
+      "choix": [
+        "l'Asie",
+        "l'Europe",
+        "l'Afrique",
+        "l'Océanie"
+      ],
+      "reponse": "l'Asie",
+      "indice": "C'est le plus grand continent.",
+      "explication": "La Chine est en Asie, le plus grand et le plus peuplé des continents."
+    },
+    {
+      "id": "g2-06",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel océan faut-il traverser pour aller de la France aux États-Unis ?",
+      "choix": [
+        "l'océan Atlantique",
+        "l'océan Pacifique",
+        "l'océan Indien",
+        "la mer Méditerranée"
+      ],
+      "reponse": "l'océan Atlantique",
+      "indice": "C'est l'océan qui borde l'ouest de la France.",
+      "explication": "L'Atlantique sépare l'Europe de l'Amérique."
+    },
+    {
+      "id": "g2-07",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur une carte, de quelle couleur sont en général les mers et les océans ?",
+      "choix": [
+        "en bleu",
+        "en vert",
+        "en marron",
+        "en rouge"
+      ],
+      "reponse": "en bleu",
+      "indice": "Comme l'eau sur ton île.",
+      "explication": "Sur les cartes, l'eau est presque toujours coloriée en bleu."
+    },
+    {
+      "id": "g2-08",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle une carte qui montre le monde entier à plat ?",
+      "choix": [
+        "un planisphère",
+        "un globe",
+        "une boussole",
+        "une frise"
+      ],
+      "reponse": "un planisphère",
+      "indice": "Le globe est rond ; celle-ci est plate.",
+      "explication": "Un planisphère montre toute la Terre sur une carte plate."
+    }
+  ]
+}

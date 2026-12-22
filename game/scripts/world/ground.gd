@@ -8,8 +8,12 @@ extends Node2D
 const CHUNK := 8
 const SeaShader := preload("res://assets/shaders/mer.gdshader")
 
-const GRASS := Color("8fcf6a")
-const GRASS_DARK := Color("7cbf5a")
+## Couleurs de l'herbe selon le décor du monde (« theme » dans la carte).
+const THEMES := {
+	"": {"herbe": Color("8fcf6a"), "herbe_sombre": Color("7cbf5a"), "touffe": Color("5f9e45")},
+	"automne": {"herbe": Color("b9c763"), "herbe_sombre": Color("a8b955"), "touffe": Color("7f8a3a")},
+}
+var theme := ""
 const PATH := Color("e4cd96")
 const BEACH := Color("f1e1b0")
 const CLIFF_TOP := Color("9a6a3d")
@@ -144,7 +148,8 @@ func _draw_tiles(c: Node2D, cell: Vector2i) -> void:
 	if is_water(ch):
 		return
 	var poly := Iso.diamond(cell)
-	var base := GRASS if (cell.x + cell.y) % 2 == 0 else GRASS_DARK
+	var colors: Dictionary = THEMES.get(theme, THEMES[""])
+	var base: Color = colors["herbe"] if (cell.x + cell.y) % 2 == 0 else colors["herbe_sombre"]
 	match ch:
 		"s", "M", "C":
 			base = PATH if ch == "s" else base
@@ -168,11 +173,13 @@ func _draw_tiles(c: Node2D, cell: Vector2i) -> void:
 			_draw_flowers(c, cell)
 		".", "P", "L", "*", "b", "g":
 			_draw_tufts(c, cell)
+			if theme == "automne":
+				_draw_leaves(c, cell)
 
 
 func _draw_tufts(c: Node2D, cell: Vector2i) -> void:
 	var center := Iso.to_screen(cell)
-	var dark := Color("5f9e45")
+	var dark: Color = THEMES.get(theme, THEMES[""])["touffe"]
 	for i in 2:
 		if cell_hash(cell, 10 + i) < 0.45:
 			continue
@@ -180,6 +187,18 @@ func _draw_tufts(c: Node2D, cell: Vector2i) -> void:
 		c.draw_line(p, p + Vector2(-3, -6), dark, 2.0)
 		c.draw_line(p, p + Vector2(0, -8), dark, 2.0)
 		c.draw_line(p, p + Vector2(3, -6), dark, 2.0)
+
+
+## Feuilles mortes tombées dans l'herbe (monde d'automne).
+func _draw_leaves(c: Node2D, cell: Vector2i) -> void:
+	var center := Iso.to_screen(cell)
+	var colors := [Color("e67e22"), Color("d35400"), Color("f2c75c"), Color("c0392b")]
+	for i in 3:
+		if cell_hash(cell, 60 + i) < 0.5:
+			continue
+		var p := center + Vector2((cell_hash(cell, 70 + i) - 0.5) * 54, (cell_hash(cell, 80 + i) - 0.5) * 22)
+		var col: Color = colors[int(cell_hash(cell, 90 + i) * colors.size()) % colors.size()]
+		c.draw_colored_polygon(PackedVector2Array([p + Vector2(-4, 0), p + Vector2(0, -2.5), p + Vector2(4, 0), p + Vector2(0, 2.5)]), col)
 
 
 func _draw_flowers(c: Node2D, cell: Vector2i) -> void:

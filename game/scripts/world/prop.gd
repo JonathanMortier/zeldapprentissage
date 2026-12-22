@@ -5,11 +5,19 @@ extends Node2D
 ## Les illustrations viennent d'assets/images (voir art.gd).
 
 const Effects := preload("res://scripts/world/effects.gd")
-const TREES := ["arbre_rond", "arbre_rond", "arbre_clair", "sapin"]
+const TREES := {
+	"": ["arbre_rond", "arbre_rond", "arbre_clair", "sapin"],
+	"automne": ["arbre_automne", "arbre_roux", "arbre_automne", "sapin"],
+}
 
 var kind := "tree"
 var variant := 0           ## arbres : quelle illustration (choisie selon la case)
 var opened := false
+var locked := false:       ## coffre : fermé à clé tant que les cristaux ne brillent pas tous
+	set(value):
+		locked = value
+		_update_process()
+var theme := ""            ## arbres : décor du monde (voir TREES)
 var label_text := ""
 var color := Color.WHITE   ## couleur de la matière (gardiens)
 var done := false          ## gardien : toutes ses questions sont réussies
@@ -24,13 +32,31 @@ var _base_y := 0.0
 func _ready() -> void:
 	# Seuls les gardiens et les étincelles sont animés : les arbres, rochers et
 	# buissons sont dessinés une fois pour toutes.
-	set_process(kind == "gardien" or kind == "spark")
+	_update_process()
 	_base_y = position.y
 	_time = randf() * TAU
 
 
+func _update_process() -> void:
+	# Le coffre s'anime quand il peut être ouvert (halo) ou quand on le secoue.
+	set_process(kind == "gardien" or kind == "spark" or (kind == "chest" and (not locked and not opened or _shake > 0.0)))
+
+
+var _shake := 0.0
+
+
+## Le coffre fermé à clé tremble quand on essaie de l'ouvrir.
+func shake() -> void:
+	_shake = 0.4
+	_update_process()
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	if _shake > 0.0:
+		_shake = maxf(0.0, _shake - delta)
+		if _shake == 0.0:
+			_update_process()
 	if kind == "spark":
 		# L'étincelle flotte : on déplace le nœud, sans le redessiner.
 		position.y = _base_y + sin(_time * 3.0) * 4.0
@@ -41,13 +67,14 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	match kind:
 		"tree":
-			Art.draw(self, TREES[variant % TREES.size()], Vector2.ZERO, variant % 2 == 1)
+			var trees: Array = TREES.get(theme, TREES[""])
+			Art.draw(self, trees[variant % trees.size()], Vector2.ZERO, variant % 2 == 1)
 		"bush":
 			Art.draw(self, "buisson_baies" if variant % 2 == 0 else "buisson")
 		"rock":
 			Art.draw(self, "rocher", Vector2.ZERO, variant % 2 == 1)
 		"chest":
-			Art.draw(self, "coffre_ouvert" if opened else "coffre")
+			_draw_chest()
 		"stone":
 			Art.draw(self, "stele")
 		"socle":
@@ -62,6 +89,26 @@ func _draw() -> void:
 			draw_colored_polygon(Effects.star(Vector2(0, -26), 6, 2.2, 4), Color("fff8d6"))
 		"gardien":
 			_draw_gardien()
+
+
+func _draw_chest() -> void:
+	var dx := sin(_time * 60.0) * 3.0 * (_shake / 0.4) if _shake > 0.0 else 0.0
+	if not opened and not locked:
+		# Prêt à être ouvert : un halo doré qui respire.
+		var a := 0.25 + 0.15 * sin(_time * 3.0)
+		draw_colored_polygon(_blob(Vector2(0, -12), 46, 26), Color(1.0, 0.85, 0.3, a))
+	Art.draw(self, "coffre_ouvert" if opened else "coffre", Vector2(dx, 0))
+	if locked and not opened:
+		# Un gros cadenas sur la face avant.
+		var c := Vector2(dx, -12)
+		draw_arc(c + Vector2(0, -8), 7.0, PI, TAU, 12, Color("3f3a30"), 5.0)
+		draw_arc(c + Vector2(0, -8), 7.0, PI, TAU, 12, Color("9aa3ad"), 2.5)
+		var body := Rect2(c + Vector2(-10, -8), Vector2(20, 17))
+		draw_rect(body.grow(2), Color("3f3a30"))
+		draw_rect(body, Color("e0b23a"))
+		draw_rect(Rect2(body.position, Vector2(20, 4)), Color("f5d36b"))
+		draw_circle(c + Vector2(0, -1), 3.0, Color("3f3a30"))
+		draw_rect(Rect2(c + Vector2(-1.2, 0), Vector2(2.4, 6)), Color("3f3a30"))
 
 
 ## Une colonne de pierre surmontée d'un cristal à la couleur de la matière.

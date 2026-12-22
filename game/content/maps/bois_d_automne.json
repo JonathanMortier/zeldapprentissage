@@ -1,0 +1,100 @@
+{
+  "id": "bois_d_automne",
+  "nom": "Le Bois d'Automne",
+  "theme": "automne",
+  "legende": {
+    "o": "mer (bloque le passage)",
+    "p": "plage",
+    "T": "arbre (bloque le passage)",
+    ".": "herbe",
+    "s": "chemin de sable",
+    "~": "rivière (bloque le passage)",
+    "=": "pont cassé (bloque jusqu'à l'énigme réussie)",
+    "P": "départ du héros",
+    "L": "Plume, la chouette-lanterne",
+    "B": "socle de l'énigme du pont à poids",
+    "C": "coffre contenant une page du Grand Livre",
+    "M": "pierre gravée (fiche culturelle)",
+    "f": "fleurs (on peut marcher dessus)",
+    "R": "rocher (bloque le passage)",
+    "*": "étincelle à ramasser",
+    "b": "buisson (on le coupe en le touchant)",
+    "g": "buisson qui cache une étincelle",
+    "1-6": "gardiens du savoir : voir « gardiens » plus bas"
+  },
+  "lignes": [
+    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+    "oooooooooooooopppppooppppppooooooooooooooooooooooooooooo",
+    "oooooooooooopppTb.ppppTTTTpppooooop~oooooooooooooooooooo",
+    "oooooooooopppTTT.T.TTTTTTTTTpppppp~~pooooooooooooooooooo",
+    "oooooooooppTTTTTf..b.TTTTTTTTTTTT~~Tppoooooooooooooooooo",
+    "ooooooooppTTTTTTf*.TTTTg..*.T.TTTT~~Tppppopppooooooooooo",
+    "oooooooppTTTTTTTTf..b.T....g..TT..~~TTT.ppp.ppoooooooooo",
+    "ooooooopffTTTTTTf........3.....f*~~TT.....*..ppooooooooo",
+    "ooooooopT..fTTb........*.s....ff~~fT..........pooooooooo",
+    "ooooooopbf.*........T....s..*.~~ffg....*.....1pooooooooo",
+    "ooooooop........*....b...s...~~f.ff..........spooooooooo",
+    "oooooooppp..4...b........s....~~..*.........ssoooooooooo",
+    "ooooooooopp.s..T..R......s*....~~...........sooooooooooo",
+    "ooooooooooppsb.f......b..s..M...~~..........spoooooooooo",
+    "ooooooooooops.Tfffff.T*..s..s....~~........*spppppoooooo",
+    "ooooooooooops*TTgff..b...s..s...T~~.........s..T.ppppooo",
+    "oooooooooopps............s..s..g.~~.....*...s....T..ppoo",
+    "ooooooopssssssssssssssss.sssssss.==Bs.......s.....b..poo",
+    "oooooopps...g.......*..s..sg*...b.~~sssssssssP.......poo",
+    "ooooopp*s..T...T.TTT.b.s..s.T..T....~~.....s..L.*.TR.poo",
+    "ooooop..s.g..TTTTTTTT..s..s.T.b...R.R~~...*s.....b...poo",
+    "ooooop..s.....gTTTTTT..5..s.........*~~....s.......Tfpoo",
+    "ooooopp.s....*T~~~TTT.....s*........~~T....s..*Tg..ffpoo",
+    "oooooop.s....~~~~~~~T.....s..b..*.~~T..T...s.f...TT..poo",
+    "oooooop.s.T..~~~~~~~TT.TT.s.T...~~TT..*....s..f.T....poo",
+    "oooooop.sb.TT~~~~~~~T.....s.g...~~TTTTTT...s.ff....pppoo",
+    "oooooop.s.TTTTT~~~TTT...*.s..*..~~TTTTT...*s..ffTpppoooo",
+    "oooooop.s.TTTTTTTTTTT.....s.....~~TTTTTTTg.s..ppppoooooo",
+    "oooooop.s.*TTTTTTTTT......s....g~~TTTTTTT..2pppooooooooo",
+    "oooooop.s..TTTTTTTTTTb.f..s..fT~~TTTTTTT...ppooooooooooo",
+    "ooooopp.C..TTTTTTTTTTf*...s...~~.*TTTpppppppoooooooooooo",
+    "ooooop.....TTTTTT*........6..*~~...Tppoooooooooooooooooo",
+    "oooopp.......T....TTg..T......~~...ppooooooooooooooooooo",
+    "oooop...fffT...T...TTT.T*......b~~ppoooooooooooooooooooo",
+    "oooop..f...ppppppppp..TTTTT...T...~ooooooooooooooooooooo",
+    "ooooppppppppooooooopppp.TTT*b....ppooooooooooooooooooooo",
+    "oooooopoooooooooooooooppTT.Tppppppoooooooooooooooooooooo",
+    "oooooooooooooooooooooooppppppooooooooooooooooooooooooooo",
+    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+    "oooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+  ],
+  "enigme_pont": "pont_a_poids",
+  "fiche_pierre": "chene_millenaire",
+  "fiche_coffre": "page_imprimerie",
+  "gardiens": {
+    "1": "maths_2",
+    "2": "francais_2",
+    "3": "anglais_2",
+    "4": "histoire_2",
+    "5": "geographie_2",
+    "6": "sciences_2"
+  },
+  "textes": {
+    "accueil": [
+      "Nous voici dans le Bois d'Automne, {prenom} ! Les feuilles sont toutes dorées.",
+      "Six nouveaux gardiens gardent les pages de ce bois : les Formes, les Phrases, les Saisons, les Châteaux, le Globe et les Graines.",
+      "Comme sur l'île, réussis toutes leurs questions pour remplir leurs cristaux. Le coffre, tout au sud-ouest, s'ouvrira à la fin.",
+      "Et n'oublie pas les étincelles cachées sous les feuilles !"
+    ],
+    "aide_avant_pont": [
+      "Le pont de la rivière est cassé. Son socle est juste à l'est du pont, au bout du chemin.",
+      "La gardienne des Formes et le gardien des Phrases t'attendent de ce côté-ci, au nord et au sud."
+    ],
+    "aide_apres_pont": [
+      "Le pont est réparé ! À l'ouest, quatre gardiens t'attendent : les Saisons, les Châteaux, le Globe et les Graines.",
+      "Le coffre est tout au sud-ouest. Il s'ouvrira quand les six cristaux brilleront en or."
+    ],
+    "coffre_ouvert": [
+      "Le coffre s'ouvre ! Encore une page du Grand Livre, {prenom} !",
+      "Elle est rangée dans ton musée. Les feuilles dansent pour te féliciter !"
+    ]
+  }
+}

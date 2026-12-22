@@ -1,17 +1,38 @@
 #!/usr/bin/env python3
 """Dessine une île (forme naturelle) et écrit la carte en lettres pour le jeu.
 
-    python3 game/tools/generer_ile.py            # écrit content/maps/pied_des_montagnes.json
+    python3 game/tools/generer_ile.py                     # premier monde
+    python3 game/tools/generer_ile.py bois_d_automne      # deuxième monde
 
-Le résultat reste un fichier de lettres, modifiable à la main ensuite. Le script vérifie
-que tout est accessible : les gardiens de l'ouest avant le pont, ceux de l'est après.
+Le résultat reste un fichier de lettres, modifiable à la main ensuite (seules les lignes
+« lignes » et la légende sont réécrites). Le script vérifie que tout est accessible : les
+gardiens 1 et 2 avant le pont, les autres, le coffre (C) et la pierre (M) après.
 """
-import json, math, os, random
+import json, math, os, sys, random
 from collections import deque
 
-SEED = 11
+# Chaque monde : graine du hasard, rivière (abscisse moyenne), lac, rangée du pont,
+# côté du départ, direction de la presqu'île du coffre (en radians, 0 = est, -π/2 = nord),
+# et emplacements approximatifs des lieux (ramenés sur l'herbe la plus proche).
+WORLDS = {
+    "pied_des_montagnes": {
+        "seed": 11, "river": 22, "lake": (39, 27), "bridge_row": 21, "start": "ouest",
+        "peninsula": -0.75, "hub": (30, 21),
+        "places": {"P": (10, 20), "1": (11, 11), "2": (12, 30), "3": (32, 9), "4": (45, 15),
+                   "5": (34, 25), "6": (31, 33), "C": (47, 8), "M": (29, 18)},
+    },
+    "bois_d_automne": {
+        "seed": 23, "river": 33, "lake": (16, 26), "bridge_row": 19, "start": "est",
+        "peninsula": 2.35, "hub": (24, 19),
+        "places": {"P": (45, 20), "1": (45, 11), "2": (43, 30), "3": (25, 9), "4": (12, 13),
+                   "5": (23, 23), "6": (26, 33), "C": (8, 32), "M": (28, 15)},
+    },
+}
+WORLD = sys.argv[1] if len(sys.argv) > 1 else "pied_des_montagnes"
+CFG = WORLDS[WORLD]
+SEED = CFG["seed"]
 W, H = 56, 42
-OUT = os.path.join(os.path.dirname(__file__), "..", "content", "maps", "pied_des_montagnes.json")
+OUT = os.path.join(os.path.dirname(__file__), "..", "content", "maps", WORLD + ".json")
 rnd = random.Random(SEED)
 
 
@@ -39,7 +60,8 @@ for y in range(H):
         dx, dy = (x - cx) / rx, (y - cy) / ry
         a = math.atan2(dy, dx)
         r = 1 + 0.10 * math.sin(3 * a + 1.3) + 0.07 * math.sin(5 * a + 0.4) + 0.05 * math.sin(8 * a + 2.0)
-        r += 0.22 * math.exp(-((a + 0.75) ** 2) / 0.02)     # presqu'île au nord-est (le coffre)
+        da = (a - CFG["peninsula"] + math.pi) % (2 * math.pi) - math.pi
+        r += 0.22 * math.exp(-(da ** 2) / 0.02)     # presqu'île (le coffre)
         r += (wobble(x, y) - 0.5) * 0.22
         if math.hypot(dx, dy) < r and 2 <= x < W - 2 and 2 <= y < H - 2:
             g[y][x] = "."
@@ -49,7 +71,7 @@ def land(x, y):
 
 # --- 2. La rivière (du nord au sud) et un lac à l'est ----------------------------
 def river_x(y):
-    return int(round(22 + 2.6 * math.sin(y * 0.33 + 0.6) + 1.2 * math.sin(y * 0.9)))
+    return int(round(CFG["river"] + 2.6 * math.sin(y * 0.33 + 0.6) + 1.2 * math.sin(y * 0.9)))
 for y in range(H):
     x0 = river_x(y)
     for x in (x0, x0 + 1):
@@ -57,7 +79,7 @@ for y in range(H):
             g[y][x] = "~"
     if g[y][x0] == "o" and g[y][x0 + 1] == "o":
         continue
-lake = (39, 27)
+lake = CFG["lake"]
 for y in range(H):
     for x in range(W):
         if ((x - lake[0]) / 3.6) ** 2 + ((y - lake[1]) / 2.4) ** 2 < 1:
@@ -81,18 +103,17 @@ def nearest_grass(x, y):
                     best = (d, xx, yy)
     return best[1], best[2]
 
-yb = 21
+yb = CFG["bridge_row"]
 bx = river_x(yb)
 assert g[yb][bx] == "~" and g[yb][bx + 1] == "~"
 g[yb][bx] = g[yb][bx + 1] = "="
-B = (bx - 1, yb)
-g[yb][bx - 1] = "B"
-places = {
-    "P": (10, 20), "L": None,
-    "1": (11, 11), "2": (12, 30),
-    "3": (32, 9), "4": (45, 15), "5": (34, 25), "6": (31, 33),
-    "C": (47, 8), "M": (29, 18),
-}
+# Le socle de l'énigme est du côté du départ ; on arrive de l'autre côté du pont.
+B = (bx - 1, yb) if CFG["start"] == "ouest" else (bx + 2, yb)
+far = (bx + 2, yb) if CFG["start"] == "ouest" else (bx - 1, yb)
+assert g[B[1]][B[0]] in ".p" and g[far[1]][far[0]] in ".p", "le pont doit toucher la terre des deux côtés"
+g[B[1]][B[0]] = "B"
+places = dict(CFG["places"])
+places["L"] = None
 for k, v in places.items():
     if v is None:
         continue
@@ -102,6 +123,7 @@ for k, v in places.items():
 px, py = places["P"]
 g[py + 1][px + 1] = "L"
 places["L"] = (px + 1, py + 1)
+assert g[py + 1][px + 1] == "L"
 
 # --- 5. Chemins de sable ----------------------------------------------------------
 def bfs_path(a, b, through_bridge=True):
@@ -133,10 +155,9 @@ def carve(a, b):
         if g[y][x] in ".p":
             g[y][x] = "s"
 
-east = (bx + 2, yb)
-hub = nearest_grass(30, 21)
+hub = nearest_grass(*CFG["hub"])
 carve(places["P"], B)
-carve(east, hub)
+carve(far, hub)
 for k in ("1", "2"):
     carve(places["P"], places[k])
 for k in ("3", "4", "5", "6", "C", "M"):
@@ -211,7 +232,8 @@ for (x, y) in sparks:
     if (x, y) not in after:
         g[y][x] = "."
 
-data = json.load(open(OUT, encoding="utf-8"))
+data = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else \
+    json.load(open(OUT.replace(WORLD, "pied_des_montagnes"), encoding="utf-8"))
 data["lignes"] = ["".join(r) for r in g]
 legend = data["legende"]
 legend["o"] = "mer (bloque le passage)"

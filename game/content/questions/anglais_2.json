@@ -1,0 +1,195 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "anglais_2",
+  "a_verifier": true,
+  "discipline": "Anglais",
+  "gardien": "La gardienne des Saisons",
+  "sigle": "A",
+  "accueil": "Hello ! In autumn, the leaves are orange. Réponds à mes questions en anglais !",
+  "questions": [
+    {
+      "id": "a2-01",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « lundi » en anglais ?",
+      "choix": [
+        "Monday",
+        "Sunday",
+        "Tuesday",
+        "Friday"
+      ],
+      "reponse": "Monday",
+      "indice": "Il commence comme « Moon », la lune… comme lundi, le jour de la Lune !",
+      "explication": "Lundi = Monday. Sunday = dimanche, Tuesday = mardi, Friday = vendredi.",
+      "audio": {
+        "texte": "Monday",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-02",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « It's raining » ?",
+      "choix": [
+        "Il pleut",
+        "Il fait beau",
+        "Il neige",
+        "Il y a du vent"
+      ],
+      "reponse": "Il pleut",
+      "indice": "Rain, c'est la pluie.",
+      "explication": "« It's raining » = il pleut. Il neige = « It's snowing ».",
+      "audio": {
+        "texte": "It's raining",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-03",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « il fait soleil » en anglais ?",
+      "choix": [
+        "It's sunny",
+        "It's cold",
+        "It's windy",
+        "It's cloudy"
+      ],
+      "reponse": "It's sunny",
+      "indice": "Le soleil se dit « sun ».",
+      "explication": "« It's sunny » = il y a du soleil. Windy = venteux, cloudy = nuageux.",
+      "audio": {
+        "texte": "It's sunny",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-04",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « autumn » ?",
+      "choix": [
+        "l'automne",
+        "l'été",
+        "l'hiver",
+        "le printemps"
+      ],
+      "reponse": "l'automne",
+      "indice": "C'est la saison de ce monde, quand les feuilles tombent.",
+      "explication": "Autumn = l'automne. Summer = été, winter = hiver, spring = printemps.",
+      "audio": {
+        "texte": "autumn",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-05",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « décembre » en anglais ?",
+      "choix": [
+        "December",
+        "November",
+        "October",
+        "January"
+      ],
+      "reponse": "December",
+      "indice": "Il ressemble beaucoup au mot français.",
+      "explication": "Décembre = December.",
+      "audio": {
+        "texte": "December",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-06",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « a hat » ?",
+      "choix": [
+        "un chapeau",
+        "une chaussure",
+        "un manteau",
+        "une écharpe"
+      ],
+      "reponse": "un chapeau",
+      "indice": "Ton héros en porte un sur la tête !",
+      "explication": "A hat = un chapeau. A shoe = une chaussure, a coat = un manteau, a scarf = une écharpe.",
+      "audio": {
+        "texte": "a hat",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-07",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelqu'un te demande « What's the weather like? ». De quoi parle-t-il ?",
+      "choix": [
+        "du temps qu'il fait",
+        "de l'heure",
+        "de ton âge",
+        "de ton nom"
+      ],
+      "reponse": "du temps qu'il fait",
+      "indice": "« Weather », c'est la météo.",
+      "explication": "« What's the weather like? » = Quel temps fait-il ?",
+      "audio": {
+        "texte": "What's the weather like?",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-08",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « orange » (la couleur) en anglais ?",
+      "choix": [
+        "orange",
+        "brown",
+        "purple",
+        "pink"
+      ],
+      "reponse": "orange",
+      "indice": "C'est presque pareil qu'en français !",
+      "explication": "La couleur orange se dit aussi « orange ». Brown = marron, purple = violet, pink = rose.",
+      "audio": {
+        "texte": "orange",
+        "langue": "en"
+      }
+    }
+  ]
+}

@@ -183,5 +183,93 @@
     "domaine": "La planète Terre",
     "intitule": "Situer la Terre dans le système solaire (jour, nuit, année)",
     "idee_hors_ecran": "Avec une lampe et une orange, montrer pourquoi il fait jour d'un côté et nuit de l'autre."
+  },
+  "MATH-C3-CM1-NUM-06": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Mathématiques",
+    "domaine": "Nombres et calcul",
+    "intitule": "Comparer, ranger et décomposer des nombres entiers",
+    "idee_hors_ecran": "Lire les prix au supermarché et demander lequel est le plus cher."
+  },
+  "MATH-C3-CM1-GEOM-07": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Mathématiques",
+    "domaine": "Espace et géométrie",
+    "intitule": "Reconnaître et décrire des figures planes (carré, rectangle, triangle, cercle)",
+    "idee_hors_ecran": "Chercher dans la maison des objets en forme de rectangle, de cercle ou de triangle."
+  },
+  "MATH-C3-CM1-MES-08": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Mathématiques",
+    "domaine": "Grandeurs et mesures",
+    "intitule": "Utiliser et convertir des unités de longueur et de masse",
+    "idee_hors_ecran": "Peser des fruits ensemble à la cuisine ou mesurer un meuble avec un mètre ruban."
+  },
+  "FR-C3-CM1-CONJ-05": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Français",
+    "domaine": "Grammaire et orthographe",
+    "intitule": "Conjuguer les verbes au présent, au futur et à l'imparfait",
+    "idee_hors_ecran": "Raconter ensemble ce qu'on fera demain (futur) et ce qu'on faisait petit (imparfait)."
+  },
+  "FR-C3-CM1-NAT-06": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Français",
+    "domaine": "Grammaire et orthographe",
+    "intitule": "Reconnaître la nature des mots (nom, verbe, adjectif)",
+    "idee_hors_ecran": "Dans une phrase d'un livre, chercher ensemble le verbe, puis un nom et un adjectif."
+  },
+  "FR-C3-CM1-PLUR-07": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Français",
+    "domaine": "Grammaire et orthographe",
+    "intitule": "Former le pluriel des noms et des adjectifs",
+    "idee_hors_ecran": "Jouer à mettre au pluriel les mots d'une liste de courses."
+  },
+  "ANG-C3-CM1-TEMPS-03": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Anglais",
+    "domaine": "Lire et comprendre",
+    "intitule": "Comprendre les jours, les mois, la météo et les vêtements",
+    "idee_hors_ecran": "Dire chaque matin le jour et la météo en anglais : « Today is Monday, it's sunny »."
+  },
+  "HG-C3-CM1-MOYEN-05": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Histoire-géographie",
+    "domaine": "Histoire",
+    "intitule": "Connaître la vie au Moyen Âge (château fort, seigneurs, paysans)",
+    "idee_hors_ecran": "Visiter un château fort ou une vieille église et chercher les traces du Moyen Âge."
+  },
+  "HG-C3-CM1-MONDE-06": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Histoire-géographie",
+    "domaine": "Géographie",
+    "intitule": "Situer les continents et les océans sur le globe",
+    "idee_hors_ecran": "Regarder un globe ou un planisphère et chercher où vivent les animaux préférés de l'enfant."
+  },
+  "SC-C3-CM1-PLANTE-04": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Sciences",
+    "domaine": "Le vivant",
+    "intitule": "Connaître les besoins et le développement des plantes",
+    "idee_hors_ecran": "Faire germer des lentilles sur du coton humide et observer chaque jour."
+  },
+  "SC-C3-CM1-CORPS-05": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Sciences",
+    "domaine": "Le vivant",
+    "intitule": "Connaître le fonctionnement du corps humain et les règles de santé",
+    "idee_hors_ecran": "Écouter son cœur après avoir couru, compter les battements avant et après."
   }
 }

@@ -21,6 +21,11 @@ const ParentGate := preload("res://scripts/parent/parent_gate.gd")
 const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 const Arcade := preload("res://scripts/minigames/arcade.gd")
 
+const FIRST_WORLD := "pied_des_montagnes"
+
+## Émis quand l'enfant passe au monde suivant (le coffre ouvert) : main.gd charge la carte.
+signal next_world(world_id: String)
+
 @export var map_id := "pied_des_montagnes"
 
 var map: Dictionary = {}
@@ -62,8 +67,8 @@ func _ready() -> void:
 	if lit_crystals() == gardiens.size():
 		GameState.complete_world(map_id)   # monde déjà terminé (sauvegarde existante)
 	GameState.play_time_exhausted.connect(_on_time_exhausted)
-	if not GameState.has_flag("intro_vue"):
-		GameState.set_flag("intro_vue")
+	if not GameState.has_flag(wflag("intro_vue")):
+		GameState.set_flag(wflag("intro_vue"))
 		talk("accueil")
 
 
@@ -73,7 +78,8 @@ func _build_world() -> void:
 	ground = Node2D.new()
 	ground.set_script(GroundScript)
 	ground.grid = grid
-	ground.bridge_repaired = GameState.has_flag("pont_repare")
+	ground.theme = map.get("theme", "")
+	ground.bridge_repaired = GameState.has_flag(wflag("pont_repare"))
 	add_child(ground)
 
 	entities = Node2D.new()
@@ -167,14 +173,32 @@ func _add_spark(cell: Vector2i) -> Node2D:
 	return spark
 
 
-static func _key(prefix: String, cell: Vector2i) -> String:
-	return "%s_%d_%d" % [prefix, cell.x, cell.y]
+func _key(prefix: String, cell: Vector2i) -> String:
+	return wflag("%s_%d_%d" % [prefix, cell.x, cell.y])
+
+
+## Nom d'un drapeau propre à ce monde (le premier monde garde les anciens noms,
+## pour ne pas perdre les sauvegardes existantes).
+func wflag(name: String) -> String:
+	return name if map_id == FIRST_WORLD else "%s/%s" % [map_id, name]
+
+
+## Répliques de Plume : celles de la carte (« textes ») remplacent celles de plume.json.
+func _lines(key: String, values: Dictionary = {}) -> PackedStringArray:
+	var own: Array = map.get("textes", {}).get(key, [])
+	if own.is_empty():
+		return ContentDB.get_lines(key, values)
+	var lines := PackedStringArray()
+	for line in own:
+		lines.append(String(line).format(values))
+	return lines
 
 
 func _add_prop(cell: Vector2i, kind: String) -> Node2D:
 	var prop := Node2D.new()
 	prop.set_script(PropScript)
 	prop.kind = kind
+	prop.theme = map.get("theme", "")
 	prop.position = Iso.to_screen(cell)
 	entities.add_child(prop)
 	props[cell] = prop
@@ -205,7 +229,7 @@ func cell_char(cell: Vector2i) -> String:
 func is_walkable(cell: Vector2i) -> bool:
 	var ch := cell_char(cell)
 	if ch == "=":
-		return GameState.has_flag("pont_repare")
+		return GameState.has_flag(wflag("pont_repare"))
 	if ch == "b" or ch == "g":
 		return not bushes.has(cell)
 	return ch in [".", "s", "f", "p", "*", "P", "L", "B"]
@@ -271,7 +295,7 @@ func _ui_busy() -> bool:
 
 func _on_tap(point: Vector2) -> void:
 	if plume.hit(point):
-		talk("aide_apres_pont" if GameState.has_flag("pont_repare") else "aide_avant_pont")
+		talk("aide_apres_pont" if GameState.has_flag(wflag("pont_repare")) else "aide_avant_pont")
 		return
 	if player.hit(point) and not player.is_moving():
 		change_hat()
@@ -284,7 +308,7 @@ func _on_cell_tapped(cell: Vector2i) -> void:
 	_pending = ""
 	match ch:
 		"=":
-			if not GameState.has_flag("pont_repare"):
+			if not GameState.has_flag(wflag("pont_repare")):
 				cell = special["B"]
 				_pending = "puzzle"
 		"B":
@@ -309,10 +333,10 @@ func _on_arrived(cell: Vector2i) -> void:
 	_pending = ""
 	match action:
 		"puzzle":
-			if not GameState.has_flag("pont_repare"):
+			if not GameState.has_flag(wflag("pont_repare")):
 				open_bridge_puzzle()
 		"chest":
-			_open_chest()
+			_on_chest()
 		"stone":
 			_show_fiche(map.get("fiche_pierre", ""))
 		_ when action.begins_with("gardien:"):
@@ -320,7 +344,7 @@ func _on_arrived(cell: Vector2i) -> void:
 		_ when action.begins_with("buisson:"):
 			cut_bush(_cell_of(action))
 		_:
-			if cell == special.get("B") and not GameState.has_flag("pont_repare"):
+			if cell == special.get("B") and not GameState.has_flag(wflag("pont_repare")):
 				open_bridge_puzzle()
 
 
@@ -374,7 +398,7 @@ func award_sparks(count: int, extra_lines := PackedStringArray()) -> void:
 		GameState.set_flag("chapeau", h["id"])
 		player.hat = h["id"]
 		player.hop()
-		lines += ContentDB.get_lines("chapeau_nouveau", {"prenom": GameState.child_name, "chapeau": h["nom"]})
+		lines += _lines("chapeau_nouveau", {"prenom": GameState.child_name, "chapeau": h["nom"]})
 	if not unlocked.is_empty():
 		Sons.play("recompense")
 		Effects.spawn(entities, player.position + Vector2(0, -70), "confetti", 30)
@@ -427,18 +451,34 @@ func _refresh_gardien(cell: Vector2i) -> void:
 func update_objective() -> void:
 	var text := ""
 	var p := world_progress()
-	if not GameState.has_flag("pont_repare"):
+	if not GameState.has_flag(wflag("pont_repare")):
 		text = "Objectif : réparer le pont · questions %d / %d" % [p.x, p.y]
 	elif p.x < p.y:
 		text = "Objectif : réussir toutes les questions des gardiens (%d / %d)" % [p.x, p.y]
+	elif not GameState.pages.has(map.get("fiche_coffre", "")):
+		text = "Tous les cristaux brillent : ouvre le coffre !"
 	else:
-		text = "Monde terminé ! Cherche les étincelles cachées."
+		text = "Monde terminé ! Le coffre mène au monde suivant."
 	hud.set_objective(text)
+	_refresh_chest()
+
+
+## Le coffre reste fermé à clé tant que tous les cristaux ne sont pas dorés.
+func _refresh_chest() -> void:
+	if not special.has("C") or not props.has(special["C"]):
+		return
+	var chest: Node2D = props[special["C"]]
+	chest.locked = lit_crystals() < gardiens.size()
+	chest.queue_redraw()
 
 
 func talk(key: String) -> void:
-	var lines := ContentDB.get_lines(key, {"prenom": GameState.child_name})
-	dialogue.show_lines(lines)
+	talk_with(key, {})
+
+
+func talk_with(key: String, values: Dictionary) -> void:
+	values["prenom"] = GameState.child_name
+	dialogue.show_lines(_lines(key, values))
 
 
 func open_bridge_puzzle() -> void:
@@ -475,10 +515,10 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien"),
 		"reste": p.y - p.x, "faites": p.x, "total": p.y}
 	if p.x < p.y:
-		_reward_series(earned, ContentDB.get_lines("gardien_progres" if p.y - p.x > 1 else "gardien_progres_un", values))
+		_reward_series(earned, _lines("gardien_progres" if p.y - p.x > 1 else "gardien_progres_un", values))
 		return
 	if GameState.has_flag("gardien_fini_" + bank_id):
-		_reward_series(earned, ContentDB.get_lines("gardien_revu", values))
+		_reward_series(earned, _lines("gardien_revu", values))
 		return
 	# Toutes les questions de ce gardien sont réussies : il confie une page du
 	# Grand Livre et son cristal s'illumine en doré.
@@ -489,14 +529,14 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "confetti", 30)
 	player.hop()
 	update_objective()
-	var lines := ContentDB.get_lines("gardien_page", values)
+	var lines := _lines("gardien_page", values)
 	if lit_crystals() == gardiens.size():
-		lines += ContentDB.get_lines("grand_final", values)
+		lines += _lines("grand_final", values)
 		Effects.spawn(ui, get_viewport_rect().size / 2.0, "confetti", 80)
 		var game := GameState.complete_world(map_id)
 		if game != "":
 			var info: Dictionary = ContentDB.load_json("minijeux.json").get("minijeux", {}).get(game, {})
-			lines += ContentDB.get_lines("minijeu_debloque", {"prenom": GameState.child_name, "jeu": info.get("nom", game)})
+			lines += _lines("minijeu_debloque", {"prenom": GameState.child_name, "jeu": info.get("nom", game)})
 	_reward_series(earned, lines)
 
 
@@ -509,7 +549,7 @@ func _reward_series(earned: int, lines: PackedStringArray) -> void:
 
 func _on_bridge_solved(summary: String) -> void:
 	_close_overlay()
-	GameState.set_flag("pont_repare")
+	GameState.set_flag(wflag("pont_repare"))
 	ground.bridge_repaired = true
 	Sons.play("pont")
 	for y in grid.size():
@@ -523,15 +563,50 @@ func _on_bridge_solved(summary: String) -> void:
 		for x in grid[y].length():
 			if grid[y][x] == "=":
 				astar.set_point_solid(Vector2i(x, y), false)
-	dialogue.show_lines(PackedStringArray([summary]) + ContentDB.get_lines("aide_apres_pont"))
+	dialogue.show_lines(PackedStringArray([summary]) + _lines("aide_apres_pont"))
+
+
+func _on_chest() -> void:
+	var missing := gardiens.size() - lit_crystals()
+	if missing > 0:
+		Sons.play("erreur")
+		props[special["C"]].shake()
+		talk_with("coffre_ferme" if missing > 1 else "coffre_ferme_un", {"reste": missing})
+		return
+	var page_id: String = map.get("fiche_coffre", "")
+	if not GameState.pages.has(page_id):
+		await _open_chest()
+	await go_to_next_world()
+
+
+## Après le coffre : Plume annonce le monde suivant, puis la carte change.
+func go_to_next_world() -> void:
+	var next := next_world_id()
+	if next == "":
+		talk("monde_suivant_bientot")
+		return
+	var name := ""
+	for w in ContentDB.load_json("minijeux.json").get("mondes", []):
+		if w.get("id", "") == next:
+			name = w.get("nom", next)
+	talk_with("monde_suivant", {"monde": name})
+	await dialogue.finished
+	GameState.set_current_world(next)
+	next_world.emit(next)
+
+
+## Le monde qui suit celui-ci dans content/minijeux.json, s'il a déjà une carte.
+func next_world_id() -> String:
+	var ids: Array = ContentDB.load_json("minijeux.json").get("mondes", []).map(func(w): return w.get("id", ""))
+	var i := ids.find(map_id)
+	if i < 0 or i + 1 >= ids.size() or not ContentDB.has_map(ids[i + 1]):
+		return ""
+	return ids[i + 1]
 
 
 func _open_chest() -> void:
 	var page_id: String = map.get("fiche_coffre", "")
 	var chest: Node2D = props[special["C"]]
-	if GameState.pages.has(page_id):
-		_show_fiche(page_id)
-		return
 	chest.opened = true
 	chest.queue_redraw()
 	Sons.play("ouvre")
@@ -539,9 +614,12 @@ func _open_chest() -> void:
 	player.hop()
 	GameState.add_page(page_id)
 	GameState.add_to_museum(page_id)
-	dialogue.show_lines(ContentDB.get_lines("coffre_ouvert", {"prenom": GameState.child_name}))
+	dialogue.show_lines(_lines("coffre_ouvert", {"prenom": GameState.child_name}))
 	await dialogue.finished
 	_show_fiche(page_id)
+	if dialogue.is_open():
+		await dialogue.finished
+	update_objective()
 
 
 func _show_fiche(fiche_id: String) -> void:

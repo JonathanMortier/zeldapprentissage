@@ -1,0 +1,163 @@
+{
+  "_note": "Questions de démonstration, à faire relire par un enseignant (a_verifier). Format : chaque question a une compétence (voir competences.json), les classes concernées, des choix, la bonne réponse (recopiée exactement), un indice et une explication. Les choix sont mélangés par le jeu.",
+  "id": "francais_2",
+  "a_verifier": true,
+  "discipline": "Français",
+  "gardien": "Le gardien des Phrases",
+  "sigle": "F",
+  "accueil": "Les feuilles d'automne murmurent des phrases. Aide-moi à les remettre en ordre !",
+  "questions": [
+    {
+      "id": "f2-01",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète au futur : « Demain, nous ___ en forêt. »",
+      "choix": [
+        "irons",
+        "allons",
+        "allions",
+        "irez"
+      ],
+      "reponse": "irons",
+      "indice": "« Demain » : l'action n'a pas encore eu lieu. Le sujet est « nous ».",
+      "explication": "Au futur, aller devient « nous irons »."
+    },
+    {
+      "id": "f2-02",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète au présent : « Tu ___ très bien. »",
+      "choix": [
+        "chantes",
+        "chante",
+        "chantent",
+        "chantez"
+      ],
+      "reponse": "chantes",
+      "indice": "Avec « tu », le verbe se termine souvent par -s.",
+      "explication": "Au présent : tu chantes."
+    },
+    {
+      "id": "f2-03",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète à l'imparfait : « Autrefois, les enfants ___ à la marelle. »",
+      "choix": [
+        "jouaient",
+        "jouent",
+        "joueront",
+        "jouait"
+      ],
+      "reponse": "jouaient",
+      "indice": "« Autrefois » : c'est dans le passé. Le sujet est au pluriel.",
+      "explication": "À l'imparfait, avec « ils » : jouaient."
+    },
+    {
+      "id": "f2-04",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans « Le renard roux court vite », quel mot est un verbe ?",
+      "choix": [
+        "court",
+        "renard",
+        "roux",
+        "le"
+      ],
+      "reponse": "court",
+      "indice": "Le verbe dit ce que fait le sujet.",
+      "explication": "« Court » est le verbe courir conjugué au présent."
+    },
+    {
+      "id": "f2-05",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans « une grande forêt sombre », quels mots sont des adjectifs ?",
+      "choix": [
+        "grande et sombre",
+        "une et forêt",
+        "forêt et sombre",
+        "une et grande"
+      ],
+      "reponse": "grande et sombre",
+      "indice": "L'adjectif dit comment est le nom.",
+      "explication": "« Grande » et « sombre » décrivent la forêt : ce sont des adjectifs."
+    },
+    {
+      "id": "f2-06",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Lequel de ces mots est un nom ?",
+      "choix": [
+        "châtaigne",
+        "manger",
+        "joli",
+        "doucement"
+      ],
+      "reponse": "châtaigne",
+      "indice": "On peut mettre « une » ou « la » devant un nom.",
+      "explication": "On dit « une châtaigne » : c'est un nom."
+    },
+    {
+      "id": "f2-07",
+      "competence": "FR-C3-CM1-PLUR-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le pluriel de « un cheval » ?",
+      "choix": [
+        "des chevaux",
+        "des chevals",
+        "des chevauxs",
+        "des chevales"
+      ],
+      "reponse": "des chevaux",
+      "indice": "Beaucoup de mots en -al font leur pluriel en -aux.",
+      "explication": "Un cheval, des chevaux."
+    },
+    {
+      "id": "f2-08",
+      "competence": "FR-C3-CM1-PLUR-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le pluriel de « un hibou » ?",
+      "choix": [
+        "des hiboux",
+        "des hibous",
+        "des hibouxs",
+        "des hiboues"
+      ],
+      "reponse": "des hiboux",
+      "indice": "Hibou fait partie des 7 mots en -ou qui prennent un x : bijou, caillou, chou, genou, hibou, joujou, pou.",
+      "explication": "Un hibou, des hiboux."
+    }
+  ]
+}

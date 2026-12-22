@@ -58,7 +58,11 @@ func _start_adventure() -> void:
 		_show_rest()
 		return
 	var world := WorldScene.instantiate()
+	world.map_id = GameState.current_world()
+	if not ContentDB.has_map(world.map_id):
+		world.map_id = world.FIRST_WORLD
 	world.time_exhausted.connect(_on_time_exhausted)
+	world.next_world.connect(func(_id): _start_adventure())
 	_swap(world, false)
 
 

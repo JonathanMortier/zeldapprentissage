@@ -8,5 +8,15 @@
     "titre": "Page retrouvée : les chiffres que nous utilisons",
     "texte": "Les chiffres 0, 1, 2… 9 sont appelés « chiffres arabes ». Ils ont été inventés en Inde, puis transmis par des savants du monde arabe, avant d'arriver en Europe il y a environ 800 ans. Le zéro a tout changé : grâce à lui, on écrit n'importe quel nombre avec seulement dix chiffres.",
     "a_verifier": true
+  },
+  "chene_millenaire": {
+    "titre": "Les arbres qui vivent très longtemps",
+    "texte": "Un chêne peut vivre plusieurs centaines d'années, parfois plus de mille ans ! En comptant les cercles de son tronc coupé (un cercle par année), on peut connaître l'âge d'un arbre.",
+    "a_verifier": true
+  },
+  "page_imprimerie": {
+    "titre": "Page retrouvée : des livres pour tous",
+    "texte": "Au Moyen Âge, les moines recopiaient les livres à la main : il fallait des mois pour un seul livre ! Vers 1450, Gutenberg invente une imprimerie avec des lettres mobiles en métal. Les livres deviennent bien plus nombreux, et le savoir circule partout.",
+    "a_verifier": true
   }
 }

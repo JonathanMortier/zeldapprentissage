@@ -34,6 +34,10 @@ func load_json(relative_path: String) -> Dictionary:
 	return data
 
 
+func has_map(map_id: String) -> bool:
+	return FileAccess.file_exists(CONTENT_DIR + "maps/%s.json" % map_id)
+
+
 func get_map(map_id: String) -> Dictionary:
 	return load_json("maps/%s.json" % map_id)
 
