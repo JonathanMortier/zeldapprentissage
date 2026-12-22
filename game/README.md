@@ -4,6 +4,8 @@ Squelette jouable du jeu décrit dans [`docs/PLAN_DE_CREATION.md`](../docs/PLAN_
 une petite zone isométrique, le héros, Plume la chouette-lanterne et une première
 énigme, le **pont à poids**.
 
+**▶ Jouer en ligne : https://jonathanmortier.github.io/zeldapprentissage/**
+
 ![Plume accueille l'enfant](../docs/captures/prototype_accueil.png)
 ![L'énigme du pont à poids](../docs/captures/prototype_enigme_pont.png)
 ![Le tableau de bord parents](../docs/captures/prototype_tableau_de_bord.png)
