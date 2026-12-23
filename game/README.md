@@ -41,6 +41,13 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    réessaie ; chaque bonne réponse du premier coup vaut **une étoile** (et une étincelle). La
    première série terminée donne une page du Grand Livre et le cristal se rallume en doré.
    On peut revenir rejouer : les questions changent, et on gagne encore des étincelles.
+   **L'écran des questions** : le gardien (ou l'ami) se tient dans le décor, à gauche, et « parle »
+   dans une grande carte. Le bandeau de la carte est à la couleur de la matière, avec un cristal
+   par question (doré quand elle est réussie) et la croix « Plus tard ». Les réponses sont
+   lettrées A, B, C, D ; une erreur est barrée en rouge, la bonne réponse devient verte. En bas,
+   Plume donne l'aide, les indices et le « Bravo ». La carte prend la hauteur de son contenu
+   (`scripts/puzzles/quiz.gd`). Les images SVG sont aussi exportées telles quelles pour dessiner
+   le gardien en grand sans flou (filtre d'export `assets/images/*.svg`).
 5c. **Pour jouer** : des **étincelles** à ramasser en marchant dessus, des **buissons** à couper en
    les touchant (certains cachent une étincelle), des **chapeaux** à débloquer (5, 12, 20 et
    30 étincelles ; toucher le héros change de chapeau), des papillons, des confettis, et
