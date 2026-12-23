@@ -295,6 +295,8 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   affiche une page d'attente. La bêta a **sa propre sauvegarde** (`sauvegarde_beta.json`) :
   elle ne touche jamais à la partie de la version normale, même dans le même navigateur.
   Elle se reconnaît au message orange de l'écran titre et à « (bêta) » dans l'onglet.
+  À faire une seule fois : GitHub n'autorise d'abord que `main` à publier le site. Dans
+  *Settings › Environments › github-pages › Deployment branches and tags*, ajouter `develop`.
 - **Aperçu sur claude.ai** : le préréglage « Web (aperçu) » exporte une version sans
   installation (pas de service worker) dans `build/apercu/`. L'hébergeur ne sert pas les
   fichiers `.pck` : `python3 game/tools/preparer_apercu_web.py build/apercu` convertit les

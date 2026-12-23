@@ -3,6 +3,8 @@
 # - develop → https://<compte>.github.io/<dépôt>/beta/  (la version bêta, pour essayer)
 # Pages ne publie qu'un seul site à la fois : chaque mise en ligne reconstruit donc les
 # deux versions (chacune vérifiée par ses tests automatiques) et les publie ensemble.
+# Pour que develop puisse publier : Settings › Environments › github-pages ›
+# Deployment branches and tags › ajouter « develop » (sinon seule main est autorisée).
 # La bêta a sa propre sauvegarde : elle ne touche jamais à la partie de la version normale.
 name: Mise en ligne (GitHub Pages)
 
@@ -16,9 +18,11 @@ permissions:
   pages: write
   id-token: write
 
+# Les mises en ligne passent l'une après l'autre (un envoi sur develop n'annule pas
+# celle de main en cours).
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   GODOT_VERSION: "4.8"
