@@ -44,6 +44,7 @@ var _order_row: HFlowContainer   ## mode « ordre » : les éléments déjà ran
 var _placed: Array = []          ## mode « ordre » : éléments rangés jusqu'ici
 var _selected: Dictionary = {}   ## mode « plusieurs » : réponses cochées
 var _validate: Button            ## mode « plusieurs »
+var _listen: Button              ## « Écouter » : seulement pour les mots en anglais
 var _finished_sent := false      ## « Continuer » n'agit qu'une fois
 
 
@@ -162,10 +163,10 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 	_hint = UiKit.button("Un indice ?", 200)
 	_hint.pressed.connect(_on_hint)
 	row.add_child(_hint)
-	if _voice_for("fr") != "":
-		var listen := UiKit.button("Écouter", 160)
-		listen.pressed.connect(_on_listen)
-		row.add_child(listen)
+	_listen = UiKit.button("Écouter", 160)
+	_listen.pressed.connect(_on_listen)
+	_listen.visible = false
+	row.add_child(_listen)
 	var later := UiKit.button("Plus tard", 170)
 	later.pressed.connect(func(): closed.emit())
 	row.add_child(later)
@@ -217,6 +218,7 @@ func _show_question() -> void:
 	var tex: Texture2D = load("res://assets/images/%s.svg" % q["image"]) if q.has("image") else null
 	_picture.texture = tex
 	_picture.visible = tex != null
+	_listen.visible = can_listen(q)
 	var kind := type_of(q)
 	_order_row.visible = kind == "ordre"
 	_validate.visible = kind == "plusieurs"
@@ -501,17 +503,21 @@ func _shake(control: Control) -> void:
 		tween.tween_property(control, "position:x", x + dx, 0.05)
 
 
-## Lit la question à voix haute (ou le mot anglais, avec une voix anglaise si l'appareil en a une).
+## « Écouter » n'apparaît que pour les questions qui ont un mot ou une phrase en anglais
+## (champ « audio »), et seulement si l'appareil a une voix anglaise. Les questions en
+## français ne sont jamais lues : les voix de synthèse des navigateurs sont peu agréables.
+func can_listen(q: Dictionary) -> bool:
+	var audio: Dictionary = q.get("audio", {})
+	return String(audio.get("texte", "")) != "" and String(audio.get("langue", "")) == "en" and _voice_for("en") != ""
+
+
+## Lit le mot ou la phrase en anglais avec la voix anglaise de l'appareil.
 func _on_listen() -> void:
 	var q := current()
-	var audio: Dictionary = q.get("audio", {})
-	var text: String = audio.get("texte", q.get("question", ""))
-	var voice := _voice_for(audio.get("langue", "fr"))
-	if voice == "":
-		voice = _voice_for("fr")
-		text = q.get("question", "")
+	if not can_listen(q):
+		return
 	DisplayServer.tts_stop()
-	DisplayServer.tts_speak(text, voice)
+	DisplayServer.tts_speak(String(q["audio"]["texte"]), _voice_for("en"))
 
 
 func _voice_for(language: String) -> String:

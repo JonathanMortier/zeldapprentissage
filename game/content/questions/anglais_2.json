@@ -369,7 +369,11 @@
         "twelve"
       ],
       "indice": "One, two, three… ten, eleven, twelve.",
-      "explication": "Three = 3, seven = 7, ten = 10, twelve = 12."
+      "explication": "Three = 3, seven = 7, ten = 10, twelve = 12.",
+      "audio": {
+        "texte": "ten. three. twelve. seven.",
+        "langue": "en"
+      }
     },
     {
       "id": "a2-21",
@@ -395,7 +399,11 @@
         "a scarf"
       ],
       "indice": "On les met sur soi quand il fait froid.",
-      "explication": "A coat = un manteau, a hat = un chapeau, a scarf = une écharpe."
+      "explication": "A coat = un manteau, a hat = un chapeau, a scarf = une écharpe.",
+      "audio": {
+        "texte": "a coat. a hat. a scarf. a cat. rain. a tree.",
+        "langue": "en"
+      }
     },
     {
       "id": "a2-22",
@@ -415,7 +423,11 @@
       ],
       "reponse": "a strawberry",
       "indice": "C'est un fruit rouge avec de petits grains.",
-      "explication": "C'est une fraise : a strawberry."
+      "explication": "C'est une fraise : a strawberry.",
+      "audio": {
+        "texte": "What is it?",
+        "langue": "en"
+      }
     },
     {
       "id": "a2-23",
@@ -435,7 +447,11 @@
       ],
       "reponse": "It's cold.",
       "indice": "Le thermomètre indique 0 °C.",
-      "explication": "À 0 °C, il fait froid : « It's cold »."
+      "explication": "À 0 °C, il fait froid : « It's cold ».",
+      "audio": {
+        "texte": "Look at the thermometer. What's the weather like?",
+        "langue": "en"
+      }
     }
   ]
 }

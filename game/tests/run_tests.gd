@@ -48,11 +48,12 @@ func _run() -> void:
 	await test_question_modes(gs)
 	await test_children(gs)
 	await test_enter_key(gs)
+	await test_listen(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children", "test_enter_key"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children", "test_enter_key", "test_listen"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -1156,3 +1157,24 @@ func test_enter_key(gs: Node) -> void:
 	await process_frame
 	_reset(gs)
 	_finished.append("test_enter_key")
+
+
+## « Écouter » : seulement pour les mots en anglais, jamais pour le français.
+func test_listen(gs: Node) -> void:
+	var quiz: Control = Control.new()
+	quiz.set_script(Quiz)
+	root.add_child(quiz)
+	quiz.setup({"id": "essai", "gardien": "Essai", "discipline": "Anglais", "questions": []}, "CM1")
+	var english := {"question": "Que veut dire « cat » ?", "audio": {"texte": "cat", "langue": "en"}}
+	var french := {"question": "Combien font 7 × 8 ?"}
+	var has_en_voice: bool = quiz._voice_for("en") != ""
+	check(not quiz.can_listen(french), "pas de « Écouter » pour une question en français")
+	check(quiz.can_listen(english) == has_en_voice, "« Écouter » pour un mot anglais (si l'appareil a une voix anglaise)")
+	check(not quiz.can_listen({"audio": {"texte": "chat", "langue": "fr"}}), "jamais de lecture en français")
+	for bank_id in ["anglais", "anglais_2"]:
+		for q in root.get_node("ContentDB").get_questions(bank_id)["questions"]:
+			if q.has("audio"):
+				check(q["audio"].get("langue", "") == "en" and String(q["audio"].get("texte", "")) != "", "audio anglais valide %s" % q["id"])
+	quiz.queue_free()
+	await process_frame
+	_finished.append("test_listen")

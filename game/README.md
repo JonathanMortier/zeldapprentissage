@@ -212,7 +212,9 @@ on copie un bloc dans la liste `questions` et on le modifie :
 - `reponse` : recopiée **exactement** comme dans `choix` (2 à 4 choix, mélangés à l'affichage).
 - `indice` : affiché après une erreur ; `explication` : affichée quand c'est réussi.
 - facultatif, pour l'anglais : `"audio": {"texte": "How old are you?", "langue": "en"}` fait lire
-  la phrase par la voix anglaise de l'appareil avec le bouton « Écouter ».
+  la phrase par la voix anglaise de l'appareil avec le bouton « Écouter ». Ce bouton n'apparaît
+  que pour ces questions (et si l'appareil a une voix anglaise) : les questions en français ne
+  sont jamais lues. Ne pas mettre en « audio » un mot qui donne la réponse.
 
 **Les autres modes de question** (champ `type`, en plus des champs ci-dessus) :
 

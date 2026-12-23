@@ -362,7 +362,11 @@
         "Friday"
       ],
       "indice": "Monday, c'est lundi.",
-      "explication": "Monday (lundi), Tuesday (mardi), Wednesday (mercredi), Thursday (jeudi), Friday (vendredi)."
+      "explication": "Monday (lundi), Tuesday (mardi), Wednesday (mercredi), Thursday (jeudi), Friday (vendredi).",
+      "audio": {
+        "texte": "Thursday. Monday. Friday. Tuesday. Wednesday.",
+        "langue": "en"
+      }
     },
     {
       "id": "an-21",
@@ -389,7 +393,11 @@
         "yellow"
       ],
       "indice": "Dog et chair ne sont pas des couleurs.",
-      "explication": "Red = rouge, blue = bleu, green = vert, yellow = jaune. Dog = chien, chair = chaise."
+      "explication": "Red = rouge, blue = bleu, green = vert, yellow = jaune. Dog = chien, chair = chaise.",
+      "audio": {
+        "texte": "red. blue. dog. green. chair. yellow.",
+        "langue": "en"
+      }
     },
     {
       "id": "an-22",
@@ -409,7 +417,11 @@
       ],
       "reponse": "an apple",
       "indice": "C'est un fruit rouge… « apple ».",
-      "explication": "C'est une pomme : an apple."
+      "explication": "C'est une pomme : an apple.",
+      "audio": {
+        "texte": "What is it?",
+        "langue": "en"
+      }
     },
     {
       "id": "an-23",
@@ -429,7 +441,11 @@
       ],
       "reponse": "yellow",
       "indice": "Regarde l'image : quelle est la couleur de la banane ?",
-      "explication": "The banana is yellow : la banane est jaune."
+      "explication": "The banana is yellow : la banane est jaune.",
+      "audio": {
+        "texte": "What colour is the banana?",
+        "langue": "en"
+      }
     }
   ]
 }
