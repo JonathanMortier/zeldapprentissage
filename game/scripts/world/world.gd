@@ -28,6 +28,8 @@ const FriendScript := preload("res://scripts/world/friend.gd")
 
 ## Émis quand l'enfant passe au monde suivant (le coffre ouvert) : main.gd charge la carte.
 signal next_world(world_id: String)
+## Émis quand le parent veut changer d'enfant (depuis l'espace parents) : main.gd s'en occupe.
+signal child_change_requested
 
 @export var map_id := "pied_des_montagnes"
 
@@ -775,6 +777,7 @@ func _open_parent_gate() -> void:
 		panel.set_script(ParentDashboard)
 		ui.add_child(panel)
 		panel.closed.connect(_close_overlay)
+		panel.switch_child.connect(func(): child_change_requested.emit())
 		overlay = panel)
 	overlay = gate
 

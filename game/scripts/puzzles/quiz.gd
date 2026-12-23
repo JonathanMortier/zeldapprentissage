@@ -53,7 +53,7 @@ static func type_of(q: Dictionary) -> String:
 
 ## Ce qui ne va pas dans une question ("" si elle est bien formée) : utilisé par les tests.
 static func problem(q: Dictionary) -> String:
-	if q.has("image") and load("res://assets/images/%s.svg" % q["image"]) == null:
+	if q.has("image") and not ResourceLoader.exists("res://assets/images/%s.svg" % q["image"]):
 		return "image introuvable : %s" % q["image"]
 	match type_of(q):
 		"choix":

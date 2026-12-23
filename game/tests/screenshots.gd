@@ -34,6 +34,32 @@ func _run() -> void:
 	await _shot("1_configuration_parent")
 	setup.queue_free()
 
+	# Plusieurs enfants : l'écran « Qui joue aujourd'hui ? ».
+	gs.parent_hash = "x"
+	gs.child_name = "Lina"
+	gs.save_game()
+	var lina: String = gs.current_child
+	gs.flags = {"etincelles": 23}
+	gs.pages = ["page_maths", "page_francais"]
+	gs.add_child_profile("Tom")
+	gs.level = "CE2"
+	gs.add_sparks(7)
+	gs.add_child_profile("Inès")
+	gs.level = "CM2"
+	gs.select_child(lina)
+	var select: Control = Control.new()
+	select.set_script(load("res://scripts/ui/child_select.gd"))
+	root.add_child(select)
+	await _shot("1b_qui_joue")
+	select.queue_free()
+	gs.profiles = {}
+	gs.profile_order = []
+	gs.current_child = ""
+	gs.parent_hash = ""
+	gs.flags = {}
+	gs.pages = []
+	gs.level = "CM1"
+
 
 	var world: Node2D = load("res://scenes/world.tscn").instantiate()
 	root.add_child(world)

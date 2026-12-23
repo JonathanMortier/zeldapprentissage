@@ -67,6 +67,18 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
 
    ![Pomme la tortue propose une énigme](../docs/captures/prototype_ami.png)
 
+5h. **Plusieurs enfants** : à chaque lancement, l'écran « Qui joue aujourd'hui ? » propose un
+   bouton par enfant (prénom, niveau, pages, étincelles). Chaque enfant a **sa propre partie**
+   (îles, cristaux, amis, étincelles, chapeaux), son niveau, son mode de lancement, ses limites
+   de temps et ses statistiques dans l'espace parents ; le code parent est commun.
+   « + Ajouter un enfant » demande le code parent, puis ses réglages. Dans l'espace parents :
+   « Changer d'enfant » ramène à l'écran de choix, et les réglages de l'enfant permettent de
+   supprimer son profil (deux appuis, il en reste toujours un). Quand le temps d'un enfant est
+   écoulé, l'écran de repos propose aussi « Changer d'enfant ». Une ancienne sauvegarde (un seul
+   enfant) devient automatiquement le profil du premier enfant.
+
+   ![Qui joue aujourd'hui ?](../docs/captures/prototype_qui_joue.png)
+
 5g. **Les îles** : dès qu'une île est terminée, un bouton « Îles » apparaît dans le bandeau. Il
    ouvre la liste des îles ouvertes (la première, et chaque île dont la précédente est
    terminée) : on peut y retourner, par exemple pour finir les énigmes des amis, puis revenir.

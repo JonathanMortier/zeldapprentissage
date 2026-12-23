@@ -46,11 +46,12 @@ func _run() -> void:
 	await test_friends(gs)
 	await test_travel(gs)
 	await test_question_modes(gs)
+	await test_children(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -71,6 +72,9 @@ func _reset(gs: Node) -> void:
 	gs.daily_minutes = 45
 	gs.weekly_minutes = 240
 	gs.bonus_today = {"date": "", "minutes": 0}
+	gs.profiles = {}
+	gs.profile_order = []
+	gs.current_child = ""
 
 
 func test_iso() -> void:
@@ -125,6 +129,9 @@ func test_play_time(gs: Node) -> void:
 	gs.weekly_minutes = 240
 	gs.usage = {}
 	gs.bonus_today = {"date": "", "minutes": 0}
+	gs.profiles = {}
+	gs.profile_order = []
+	gs.current_child = ""
 	_finished.append("test_play_time")
 
 
@@ -971,3 +978,112 @@ func test_question_modes(gs: Node) -> void:
 	quiz.queue_free()
 	await process_frame
 	_finished.append("test_question_modes")
+
+
+## Plusieurs enfants : chacun sa partie, son niveau, son temps ; écran « Qui joue ? ».
+func test_children(gs: Node) -> void:
+	_reset(gs)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
+	# Une ancienne sauvegarde (un seul enfant) devient le profil du premier enfant.
+	var old := {"version": 1, "parent": {"salt": "s", "hash": "h", "failed_attempts": 0, "locked_until": 0,
+		"launch_mode": "code", "daily_minutes": 30, "weekly_minutes": 200, "bonus_today": {"date": "", "minutes": 0}},
+		"child": {"name": "Inès", "level": "CE2"}, "mastery": {"X": 40}, "attempts": [], "flags": {"etincelles": 12},
+		"pages": ["page_maths"], "museum": [], "usage": {"2026-12-20": 600.0}, "usage_puzzle": {}, "last_seen_unix": 0}
+	var f := FileAccess.open(gs.save_path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(old))
+	f.close()
+	gs.load_game()
+	check(gs.children().size() == 1 and gs.child_name == "Inès" and gs.level == "CE2", "ancienne sauvegarde : un profil, prénom et niveau gardés")
+	check(gs.sparks() == 12 and gs.pages == ["page_maths"] and gs.launch_mode == "code" and gs.daily_minutes == 30, "ancienne sauvegarde : progression et réglages gardés")
+	check(gs.parent_hash == "h", "ancienne sauvegarde : code parent gardé")
+	var ines: String = gs.current_child
+	# Un deuxième enfant : partie neuve, réglages par défaut.
+	var tom: String = gs.add_child_profile("Tom")
+	check(gs.current_child == tom and gs.child_name == "Tom" and gs.sparks() == 0 and gs.pages.is_empty(), "nouvel enfant : partie neuve")
+	check(gs.launch_mode == "libre" and gs.daily_minutes == 45 and gs.level == "CM1", "nouvel enfant : réglages par défaut")
+	gs.level = "CM2"
+	gs.add_sparks(5)
+	gs.set_flag("pont_repare")
+	gs.usage[gs.today_key()] = 1200.0
+	check(gs.children().size() == 2 and gs.children()[1]["etincelles"] == 5, "la liste des enfants suit la partie en cours")
+	# Revenir à Inès : sa partie n'a pas bougé.
+	check(gs.select_child(ines), "on revient au premier enfant")
+	check(gs.sparks() == 12 and not gs.has_flag("pont_repare") and gs.level == "CE2", "chaque enfant garde sa partie")
+	check(gs.played_today_seconds() == 0 and gs.daily_minutes == 30, "chaque enfant a son temps de jeu et ses limites")
+	# Tout est enregistré : on recharge la sauvegarde.
+	gs.save_game()
+	gs.profiles = {}
+	gs.profile_order = []
+	gs.current_child = ""
+	gs.child_name = "?"
+	gs.load_game()
+	check(gs.current_child == ines and gs.child_name == "Inès", "rechargement : le dernier enfant choisi")
+	check(gs.select_child(tom) and gs.level == "CM2" and gs.sparks() == 5 and gs.played_today_seconds() == 1200, "rechargement : la partie du deuxième enfant")
+	# Le parcours : titre → « Qui joue ? » → l'enfant choisi joue.
+	var main: Node = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	await process_frame
+	main._after_title()
+	await process_frame
+	var select: Control = main._current
+	check(select.get_script() == load("res://scripts/ui/child_select.gd"), "écran « Qui joue aujourd'hui ? »")
+	var b_ines: Button = select.find_child("enfant_" + ines, true, false)
+	check(b_ines != null and b_ines.text.contains("Inès") and b_ines.text.contains("CE2"), "un bouton par enfant (prénom, niveau)")
+	check(select.find_child("enfant_" + tom, true, false) != null, "le deuxième enfant est proposé")
+	b_ines.pressed.emit()
+	await process_frame
+	check(gs.current_child == ines, "toucher un enfant le choisit")
+	check(main._current.get_script() == load("res://scripts/parent/parent_gate.gd"), "Inès ne lance pas seule : code parent demandé")
+	main.show_child_select()
+	await process_frame
+	main._current.find_child("enfant_" + tom, true, false).pressed.emit()
+	for i in 3:
+		await process_frame
+	check(main._current is Node2D and main._current.get("map_id") != null, "Tom lance seul : l'aventure commence")
+	check(gs.child_name == "Tom" and gs.has_flag("pont_repare"), "l'aventure est celle de Tom")
+	# Depuis l'espace parents : changer d'enfant.
+	main._current.child_change_requested.emit()
+	await process_frame
+	check(main._current.get_script() == load("res://scripts/ui/child_select.gd"), "changer d'enfant ramène à « Qui joue ? »")
+	# Ajouter un enfant : code parent, puis ses réglages.
+	main._current.find_child("ajouter", true, false).pressed.emit()
+	await process_frame
+	check(main._current.get_script() == load("res://scripts/parent/parent_gate.gd"), "ajouter un enfant demande le code parent")
+	main._current.accepted.emit()
+	await process_frame
+	var setup: Control = main._current
+	check(setup.new_child and not setup._code.visible, "réglages du nouvel enfant, sans code")
+	setup._submit()
+	check(setup._error.text != "" and gs.children().size() == 2, "il faut un prénom")
+	setup._name.text = "Léo"
+	setup._submit()
+	for i in 3:
+		await process_frame
+	check(gs.children().size() == 3 and gs.child_name == "Léo" and gs.sparks() == 0, "Léo est ajouté et joue tout de suite")
+	# Supprimer un profil : deux appuis, puis retour au choix de l'enfant.
+	var edit: Control = load("res://scripts/parent/parent_setup.gd").new()
+	edit.edit_mode = true
+	root.add_child(edit)
+	await process_frame
+	var removed := [false]
+	edit.removed.connect(func(): removed[0] = true)
+	var remove: Button = edit.find_child("supprimer", true, false)
+	check(remove != null, "on peut supprimer un profil quand il y a plusieurs enfants")
+	remove.pressed.emit()
+	check(gs.children().size() == 3 and not removed[0], "premier appui : confirmation demandée")
+	remove.pressed.emit()
+	check(removed[0] and gs.children().size() == 2 and gs.child_name != "Léo", "deuxième appui : profil supprimé")
+	edit.queue_free()
+	# Écran de repos : un autre enfant peut jouer.
+	var rest: Control = load("res://scripts/ui/rest_screen.gd").new()
+	rest.setup(PackedStringArray(["Fini pour aujourd'hui."]))
+	root.add_child(rest)
+	check(rest.find_child("changer", true, false) != null, "écran de repos : « Changer d'enfant »")
+	rest.queue_free()
+	check(gs.remove_child_profile(gs.current_child) and gs.children().size() == 1, "on peut supprimer jusqu'à un seul enfant")
+	check(not gs.remove_child_profile(gs.current_child) and gs.children().size() == 1, "le dernier enfant ne peut pas être supprimé")
+	main.queue_free()
+	await process_frame
+	_reset(gs)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
+	_finished.append("test_children")

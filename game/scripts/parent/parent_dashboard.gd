@@ -4,6 +4,7 @@ extends Control
 ## et compétences à renforcer, puis les réglages. Ouvert seulement après le code parent.
 
 signal closed
+signal switch_child   ## revenir à l'écran « Qui joue aujourd'hui ? »
 
 const ParentSetup := preload("res://scripts/parent/parent_setup.gd")
 const BG := Color("f4f1ea")
@@ -309,6 +310,10 @@ func _settings_card() -> PanelContainer:
 	var settings := UiKit.button("Réglages de %s" % GameState.child_name, 280)
 	settings.pressed.connect(open_settings)
 	row.add_child(settings)
+	var other := UiKit.button("Changer d'enfant", 280)
+	other.name = "changer_enfant"
+	other.pressed.connect(func(): switch_child.emit())
+	row.add_child(other)
 	var games := UiKit.button("Essayer les mini-jeux", 280)
 	games.pressed.connect(open_minigames)
 	row.add_child(games)
@@ -343,3 +348,5 @@ func open_settings() -> void:
 		refresh()
 	setup.done.connect(close)
 	setup.cancelled.connect(close)
+	# Profil supprimé : on revient au choix de l'enfant.
+	setup.removed.connect(func(): switch_child.emit())

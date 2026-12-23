@@ -1,10 +1,22 @@
 extends Node
 ## État du jeu et réglages des parents, sauvegardés sur l'appareil.
 ## Sur le web, la sauvegarde est stockée par le navigateur (voir le plan, §9 bis).
+##
+## Plusieurs enfants : le code parent est commun, et chaque enfant a son profil
+## (prénom, niveau, mode de lancement, limites de temps, progression, temps joué).
+## Les variables ci-dessous sont celles de l'enfant choisi ; les autres profils
+## attendent dans `profiles` (voir select_child).
 
 signal play_time_exhausted
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+## Les champs propres à chaque enfant (nom dans la sauvegarde -> variable).
+const CHILD_FIELDS := {
+	"prenom": "child_name", "niveau": "level", "lancement": "launch_mode",
+	"minutes_jour": "daily_minutes", "minutes_semaine": "weekly_minutes", "bonus": "bonus_today",
+	"maitrise": "mastery", "essais": "attempts", "etats": "flags", "pages": "pages",
+	"musee": "museum", "temps": "usage", "temps_enigmes": "usage_puzzle",
+}
 const MAX_FAILED_ATTEMPTS := 5
 const IDLE_LIMIT_SEC := 120.0
 
@@ -38,6 +50,11 @@ var usage_puzzle: Dictionary = {}  ## "AAAA-MM-JJ" -> dont secondes passées sur
 var last_seen_unix := 0
 var _idle_time := 0.0
 
+# --- Profils des enfants ----------------------------------------------------------
+var profiles: Dictionary = {}      ## identifiant -> profil enregistré (voir CHILD_FIELDS)
+var profile_order: Array = []      ## ordre d'affichage des enfants
+var current_child := ""            ## identifiant de l'enfant qui joue ("" : aucun encore)
+
 
 func _ready() -> void:
 	if OS.has_feature("web") and JavaScriptBridge.eval("location.pathname", true) is String:
@@ -63,42 +80,136 @@ func load_game() -> void:
 	parent_hash = p.get("hash", "")
 	failed_attempts = int(p.get("failed_attempts", 0))
 	locked_until = int(p.get("locked_until", 0))
-	launch_mode = p.get("launch_mode", "libre")
-	daily_minutes = int(p.get("daily_minutes", 45))
-	weekly_minutes = int(p.get("weekly_minutes", 240))
-	bonus_today = p.get("bonus_today", bonus_today)
+	last_seen_unix = int(data.get("last_seen_unix", p.get("last_seen_unix", 0)))
+	if int(data.get("version", 1)) < 2:
+		data = _from_version_1(data)
+	profiles = data.get("enfants", {})
+	profile_order = data.get("ordre", profiles.keys())
+	profile_order = profile_order.filter(func(id): return profiles.has(id))
+	current_child = ""
+	var chosen: String = data.get("enfant_actuel", "")
+	if profiles.has(chosen):
+		select_child(chosen)
+	elif not profile_order.is_empty():
+		select_child(profile_order[0])
+
+
+## Ancienne sauvegarde (un seul enfant) : elle devient le profil du premier enfant.
+func _from_version_1(data: Dictionary) -> Dictionary:
+	var p: Dictionary = data.get("parent", {})
 	var c: Dictionary = data.get("child", {})
-	child_name = c.get("name", child_name)
-	level = c.get("level", level)
-	mastery = data.get("mastery", {})
-	attempts = data.get("attempts", [])
-	flags = data.get("flags", {})
-	pages = data.get("pages", [])
-	museum = data.get("museum", [])
-	usage = data.get("usage", {})
-	usage_puzzle = data.get("usage_puzzle", {})
-	last_seen_unix = int(data.get("last_seen_unix", 0))
+	var child := {
+		"prenom": c.get("name", child_name), "niveau": c.get("level", level),
+		"lancement": p.get("launch_mode", "libre"),
+		"minutes_jour": int(p.get("daily_minutes", 45)), "minutes_semaine": int(p.get("weekly_minutes", 240)),
+		"bonus": p.get("bonus_today", {"date": "", "minutes": 0}),
+		"maitrise": data.get("mastery", {}), "essais": data.get("attempts", []),
+		"etats": data.get("flags", {}), "pages": data.get("pages", []), "musee": data.get("museum", []),
+		"temps": data.get("usage", {}), "temps_enigmes": data.get("usage_puzzle", {}),
+	}
+	return {"enfants": {"enfant_1": child}, "ordre": ["enfant_1"], "enfant_actuel": "enfant_1"}
 
 
 func save_game() -> void:
+	if current_child == "" and has_parent_code():
+		current_child = _new_child_id()
+		profile_order.append(current_child)
+	if current_child != "":
+		profiles[current_child] = _child_data()
 	var data := {
 		"version": SAVE_VERSION,
 		"parent": {
 			"salt": parent_salt, "hash": parent_hash,
 			"failed_attempts": failed_attempts, "locked_until": locked_until,
-			"launch_mode": launch_mode, "daily_minutes": daily_minutes,
-			"weekly_minutes": weekly_minutes, "bonus_today": bonus_today,
 		},
-		"child": {"name": child_name, "level": level},
-		"mastery": mastery, "attempts": attempts, "flags": flags,
-		"pages": pages, "museum": museum,
-		"usage": usage, "usage_puzzle": usage_puzzle, "last_seen_unix": last_seen_unix,
+		"last_seen_unix": last_seen_unix,
+		"enfants": profiles, "ordre": profile_order, "enfant_actuel": current_child,
 	}
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
 	if file == null:
 		push_error("Impossible d'enregistrer la sauvegarde.")
 		return
 	file.store_string(JSON.stringify(data, "\t"))
+
+
+# ============================ Profils des enfants ============================
+
+## Le profil de l'enfant qui joue, tel qu'il est enregistré.
+func _child_data() -> Dictionary:
+	var d := {}
+	for field in CHILD_FIELDS:
+		var v: Variant = get(CHILD_FIELDS[field])
+		d[field] = v.duplicate(true) if v is Dictionary or v is Array else v
+	return d
+
+
+func _new_child_id() -> String:
+	var n := profiles.size() + 1
+	while profiles.has("enfant_%d" % n) or profile_order.has("enfant_%d" % n):
+		n += 1
+	return "enfant_%d" % n
+
+
+## Les enfants, dans l'ordre : [{id, prenom, niveau, pages, etincelles}, …].
+func children() -> Array:
+	if current_child != "":
+		profiles[current_child] = _child_data()
+	var out := []
+	for id in profile_order:
+		var d: Dictionary = profiles[id]
+		var sparks := int(Dictionary(d.get("etats", {})).get("etincelles", 0))
+		out.append({"id": id, "prenom": d.get("prenom", "?"), "niveau": d.get("niveau", "CM1"),
+			"pages": Array(d.get("pages", [])).size(), "etincelles": sparks})
+	return out
+
+
+## Passe à un autre enfant : ses réglages et sa progression deviennent ceux du jeu.
+func select_child(id: String) -> bool:
+	if not profiles.has(id):
+		return false
+	if current_child != "" and current_child != id:
+		profiles[current_child] = _child_data()
+	var d: Dictionary = profiles[id]
+	var fresh := _blank_child("")
+	for field in CHILD_FIELDS:
+		var v: Variant = d.get(field, fresh[field])
+		set(CHILD_FIELDS[field], v.duplicate(true) if v is Dictionary or v is Array else v)
+	current_child = id
+	_idle_time = 0.0
+	return true
+
+
+## Un profil vide, avec les réglages par défaut.
+func _blank_child(name: String) -> Dictionary:
+	return {"prenom": name, "niveau": "CM1", "lancement": "libre", "minutes_jour": 45,
+		"minutes_semaine": 240, "bonus": {"date": "", "minutes": 0}, "maitrise": {}, "essais": [],
+		"etats": {}, "pages": [], "musee": [], "temps": {}, "temps_enigmes": {}}
+
+
+## Ajoute un enfant (réglages par défaut, partie neuve) et le choisit ; renvoie son identifiant.
+func add_child_profile(name: String) -> String:
+	if current_child != "":
+		profiles[current_child] = _child_data()
+	var id := _new_child_id()
+	profiles[id] = _blank_child(name)
+	profile_order.append(id)
+	current_child = ""
+	select_child(id)
+	save_game()
+	return id
+
+
+## Supprime un enfant et toute sa progression (il en reste toujours au moins un).
+func remove_child_profile(id: String) -> bool:
+	if not profiles.has(id) or profile_order.size() <= 1:
+		return false
+	profiles.erase(id)
+	profile_order.erase(id)
+	if current_child == id:
+		current_child = ""
+		select_child(profile_order[0])
+	save_game()
+	return true
 
 
 # ============================ Code parent ============================

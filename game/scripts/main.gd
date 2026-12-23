@@ -1,12 +1,14 @@
 extends Node
 ## Point d'entrée : écran titre → configuration parent (premier lancement)
-## → code parent si l'enfant ne peut pas lancer seul → aventure.
+## → « Qui joue aujourd'hui ? » (choix de l'enfant) → code parent si cet enfant
+## ne peut pas lancer seul → aventure.
 
 const TitleScreen := preload("res://scripts/ui/title_screen.gd")
 const RestScreen := preload("res://scripts/ui/rest_screen.gd")
 const ParentSetup := preload("res://scripts/parent/parent_setup.gd")
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
 const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
+const ChildSelect := preload("res://scripts/ui/child_select.gd")
 const WorldScene := preload("res://scenes/world.tscn")
 
 var _layer: CanvasLayer
@@ -43,7 +45,44 @@ func _after_title() -> void:
 		setup.set_script(ParentSetup)
 		setup.done.connect(_start_adventure)
 		_swap(setup)
-	elif GameState.launch_mode == "code":
+	else:
+		show_child_select()
+
+
+## « Qui joue aujourd'hui ? » : à chaque lancement, et quand on change d'enfant.
+func show_child_select() -> void:
+	GameState.save_game()
+	var select := Control.new()
+	select.set_script(ChildSelect)
+	select.chosen.connect(_on_child_chosen)
+	select.add_requested.connect(_add_child)
+	_swap(select)
+
+
+func _on_child_chosen(child_id: String) -> void:
+	GameState.select_child(child_id)
+	GameState.save_game()
+	_launch_for_child()
+
+
+## Ajouter un enfant : code parent, puis ses réglages ; il joue ensuite tout de suite.
+func _add_child() -> void:
+	var gate := Control.new()
+	gate.set_script(ParentGate)
+	gate.setup("Saisissez le code parent pour ajouter un enfant.")
+	gate.cancelled.connect(show_child_select)
+	gate.accepted.connect(func():
+		var setup := Control.new()
+		setup.set_script(ParentSetup)
+		setup.new_child = true
+		setup.done.connect(_start_adventure)
+		setup.cancelled.connect(show_child_select)
+		_swap(setup))
+	_swap(gate)
+
+
+func _launch_for_child() -> void:
+	if GameState.launch_mode == "code":
 		var gate := Control.new()
 		gate.set_script(ParentGate)
 		gate.setup("Un adulte doit saisir le code parent pour lancer le jeu.", false)
@@ -63,6 +102,7 @@ func _start_adventure() -> void:
 		world.map_id = world.FIRST_WORLD
 	world.time_exhausted.connect(_on_time_exhausted)
 	world.next_world.connect(func(_id): _start_adventure())
+	world.child_change_requested.connect(show_child_select)
 	_swap(world, false)
 
 
@@ -81,6 +121,7 @@ func _show_rest() -> void:
 	rest.set_script(RestScreen)
 	rest.setup(ContentDB.get_lines("fin_du_temps", {"retour": "demain"}))
 	rest.parent_requested.connect(_open_parent_from_rest)
+	rest.child_requested.connect(show_child_select)
 	_swap(rest)
 
 
@@ -93,5 +134,6 @@ func _open_parent_from_rest() -> void:
 		var panel := Control.new()
 		panel.set_script(ParentDashboard)
 		panel.closed.connect(_start_adventure)
+		panel.switch_child.connect(show_child_select)
 		_swap(panel))
 	_swap(gate)

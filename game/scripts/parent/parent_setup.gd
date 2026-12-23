@@ -2,12 +2,16 @@ extends Control
 ## Premier lancement : le parent crée son code, choisit le niveau de l'enfant,
 ## le mode de lancement et les limites de temps (voir le plan, §7).
 ## En mode réglages (edit_mode, depuis l'espace parents), le code peut rester vide
-## pour garder l'actuel.
+## pour garder l'actuel, et on peut supprimer le profil de l'enfant s'il y en a d'autres.
+## En mode nouvel enfant (new_child), pas de code : on crée le profil d'un autre enfant.
 
 signal done
 signal cancelled
+signal removed   ## le profil de l'enfant a été supprimé
 
 var edit_mode := false   ## à fixer avant d'ajouter le nœud à l'arbre
+var new_child := false   ## idem
+var _confirm_remove := false
 
 const LEVELS := [
 	["Cycle 2", ["CP", "CE1", "CE2"]],
@@ -26,16 +30,22 @@ var _error: Label
 
 func _ready() -> void:
 	var column := UiKit.centered_card(self, UiKit.NIGHT, 820, true)
-	var title := "Réglages de %s" % GameState.child_name if edit_mode else "Cette étape est réservée à un adulte."
+	var title := "Cette étape est réservée à un adulte."
+	if edit_mode:
+		title = "Réglages de %s" % GameState.child_name
+	elif new_child:
+		title = "Ajouter un enfant"
 	column.add_child(UiKit.label(title, 30, UiKit.NIGHT))
 
 	_code = _line("Nouveau code parent (vide = garder l'actuel)" if edit_mode else "Créer le code parent (6 chiffres)", true)
 	_code2 = _line("Confirmer le nouveau code" if edit_mode else "Confirmer le code parent", true)
 	column.add_child(_code)
 	column.add_child(_code2)
+	_code.visible = not new_child
+	_code2.visible = not new_child
 
 	_name = _line("Prénom ou pseudo de l'enfant", false)
-	_name.text = GameState.child_name
+	_name.text = "" if new_child else GameState.child_name
 	column.add_child(_name)
 	# Clavier du téléphone (version web) ; le code passe tout seul au champ suivant
 	# (le pavé numérique de l'iPhone n'a pas de touche Entrée).
@@ -63,18 +73,18 @@ func _ready() -> void:
 		for lv in group[1]:
 			_level.add_item(lv)
 			_level.set_item_metadata(_level.item_count - 1, lv)
-			if lv == GameState.level:
+			if lv == ("CM1" if new_child else GameState.level):
 				_level.select(_level.item_count - 1)
 	level_row.add_child(_level)
 	column.add_child(level_row)
 
 	_alone = CheckButton.new()
 	_alone.text = "L'enfant peut lancer le jeu seul (sans code)"
-	_alone.button_pressed = GameState.launch_mode == "libre"
+	_alone.button_pressed = new_child or GameState.launch_mode == "libre"
 	column.add_child(_alone)
 
-	_daily = _spin(column, "Temps maximum par jour (min, 0 = sans limite)", GameState.daily_minutes, 120)
-	_weekly = _spin(column, "Temps maximum par semaine (min, 0 = sans limite)", GameState.weekly_minutes, 840)
+	_daily = _spin(column, "Temps maximum par jour (min, 0 = sans limite)", 45 if new_child else GameState.daily_minutes, 120)
+	_weekly = _spin(column, "Temps maximum par semaine (min, 0 = sans limite)", 240 if new_child else GameState.weekly_minutes, 840)
 
 	_error = UiKit.label("", 20, Color("a52a1f"))
 	column.add_child(_error)
@@ -83,11 +93,28 @@ func _ready() -> void:
 	var go := UiKit.button("Enregistrer" if edit_mode else "Commencer l'aventure", 360)
 	go.pressed.connect(_submit)
 	row.add_child(go)
-	if edit_mode:
+	if edit_mode or new_child:
 		var cancel := UiKit.button("Annuler", 200)
 		cancel.pressed.connect(func(): cancelled.emit())
 		row.add_child(cancel)
 	column.add_child(row)
+	if edit_mode and GameState.children().size() > 1:
+		var remove := UiKit.button("Supprimer le profil de %s" % GameState.child_name, 360)
+		remove.name = "supprimer"
+		remove.add_theme_stylebox_override("normal", UiKit._box(Color("a52a1f"), 14))
+		remove.pressed.connect(_on_remove.bind(remove))
+		column.add_child(remove)
+
+
+## Deux appuis : le premier demande confirmation (toute la progression est effacée).
+func _on_remove(button: Button) -> void:
+	if not _confirm_remove:
+		_confirm_remove = true
+		button.text = "Confirmer : effacer toute la partie de %s" % GameState.child_name
+		_error.text = "Attention : la progression de %s sera effacée pour toujours." % GameState.child_name
+		return
+	if GameState.remove_child_profile(GameState.current_child):
+		removed.emit()
 
 
 func _line(placeholder: String, secret: bool) -> LineEdit:
@@ -133,10 +160,15 @@ func _spin(column: VBoxContainer, text: String, value: int, max_value: int) -> S
 
 
 func _submit() -> void:
-	if _code.text != _code2.text:
+	if new_child:
+		if _name.text.strip_edges() == "":
+			_error.text = "Indiquez le prénom ou le pseudo de l'enfant."
+			return
+		GameState.add_child_profile(_name.text.strip_edges())
+	elif _code.text != _code2.text:
 		_error.text = "Les deux codes ne sont pas identiques."
 		return
-	if not (edit_mode and _code.text == ""):
+	elif not (edit_mode and _code.text == ""):
 		var problem := GameState.set_parent_code(_code.text)
 		if problem != "":
 			_error.text = problem
