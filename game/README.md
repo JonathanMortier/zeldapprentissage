@@ -200,12 +200,39 @@ on copie un bloc dans la liste `questions` et on le modifie :
 - facultatif, pour l'anglais : `"audio": {"texte": "How old are you?", "langue": "en"}` fait lire
   la phrase par la voix anglaise de l'appareil avec le bouton « Écouter ».
 
+**Les autres modes de question** (champ `type`, en plus des champs ci-dessus) :
+
+- **Plusieurs bonnes réponses** : l'enfant touche toutes les bonnes réponses puis « Valider ».
+  Une mauvaise réponse cochée est barrée, et le jeu dit s'il en manque.
+  ```json
+  "type": "plusieurs",
+  "question": "Touche tous les nombres pairs.",
+  "choix": ["14", "23", "38", "41", "50", "67"],
+  "reponses": ["14", "38", "50"]
+  ```
+  Au moins 2 bonnes réponses, et au moins un mauvais choix.
+- **Remettre dans l'ordre** : on écrit les `elements` **dans le bon ordre** ; le jeu les
+  mélange, et l'enfant les touche un par un (un élément pas à sa place est refusé).
+  ```json
+  "type": "ordre",
+  "question": "Range les périodes de la plus ancienne à la plus récente.",
+  "elements": ["la Préhistoire", "l'Antiquité", "le Moyen Âge", "les Temps modernes", "l'époque contemporaine"]
+  ```
+  Au moins 3 éléments, tous différents.
+- **Avec une image** (pour n'importe quel mode) : `"image": "questions/drapeau_france"` affiche
+  `assets/images/questions/drapeau_france.svg` à côté de la question (« De quel pays est ce
+  drapeau ? », « Quelle heure indique l'horloge ? », « À quelle période… ? »). On peut aussi
+  utiliser les dessins des amis (`"image": "ami_herisson"`). Images fournies : horloges,
+  fractions, figures, drapeaux, fruits, thermomètres, rose des vents, monuments.
+
+![Question à remettre dans l'ordre](../docs/captures/prototype_question_ordre.png)
+
 **Ajouter une matière (un nouveau gardien)** : créer `content/questions/musique.json` sur le même
 modèle (`discipline`, `gardien`, `sigle` = la lettre sur la colonne, `accueil`, `questions`),
 poser un chiffre libre (par exemple `7`) sur la carte, et ajouter `"7": "musique"` dans
 `"gardiens"` en bas du fichier de carte. Les tests (`tests/run_tests.gd`) vérifient
-automatiquement chaque fichier de questions : compétence existante, réponse présente parmi les
-choix, au moins 3 questions par niveau.
+automatiquement chaque fichier de questions : compétence existante, question bien formée selon
+son mode (réponse présente parmi les choix, image qui existe…), au moins 3 questions par niveau.
 
 Les questions fournies sont **des exemples** (marqués `"a_verifier": true`) : elles doivent être
 relues par un enseignant avant de servir vraiment.

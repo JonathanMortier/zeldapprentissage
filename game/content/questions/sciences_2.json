@@ -290,6 +290,94 @@
       "reponse": "environ 10 heures",
       "indice": "Le sommeil aide à grandir et à apprendre.",
       "explication": "Entre 6 et 12 ans, on conseille de dormir entre 9 et 12 heures par nuit."
+    },
+    {
+      "id": "s2-20",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range dans l'ordre la vie d'une plante.",
+      "type": "ordre",
+      "elements": [
+        "la graine",
+        "la jeune pousse",
+        "la plante en fleurs",
+        "le fruit"
+      ],
+      "indice": "Tout commence par une graine.",
+      "explication": "La graine germe, la jeune pousse grandit, la plante fleurit, puis la fleur devient un fruit plein de graines."
+    },
+    {
+      "id": "s2-21",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les sens.",
+      "type": "plusieurs",
+      "choix": [
+        "la vue",
+        "l'ouïe",
+        "le goût",
+        "l'odorat",
+        "le toucher",
+        "la marche",
+        "la mémoire"
+      ],
+      "reponses": [
+        "la vue",
+        "l'ouïe",
+        "le goût",
+        "l'odorat",
+        "le toucher"
+      ],
+      "indice": "Il y en a cinq : un pour les yeux, les oreilles, la langue, le nez et la peau.",
+      "explication": "Nos cinq sens : la vue, l'ouïe, le goût, l'odorat et le toucher."
+    },
+    {
+      "id": "s2-22",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Le thermomètre indique 0 °C. Que se passe-t-il pour l'eau d'une flaque ?",
+      "image": "questions/thermometre_0",
+      "choix": [
+        "elle gèle",
+        "elle bout",
+        "elle s'évapore tout de suite",
+        "rien du tout"
+      ],
+      "reponse": "elle gèle",
+      "indice": "0 °C, c'est la température de la glace.",
+      "explication": "À 0 °C, l'eau pure commence à geler : elle devient de la glace."
+    },
+    {
+      "id": "s2-23",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle sorte d'animal est le hérisson ?",
+      "image": "ami_herisson",
+      "choix": [
+        "un mammifère",
+        "un reptile",
+        "un oiseau",
+        "un insecte"
+      ],
+      "reponse": "un mammifère",
+      "indice": "La maman hérisson allaite ses petits.",
+      "explication": "Le hérisson est un mammifère : il a des poils (ses piquants en sont !) et allaite ses petits."
     }
   ]
 }

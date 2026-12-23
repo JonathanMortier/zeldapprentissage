@@ -317,6 +317,91 @@
       "reponse": "parce qu'elle n'a pas de bonnet",
       "indice": "Relis la première phrase.",
       "explication": "Elle sort sans bonnet alors qu'il fait froid."
+    },
+    {
+      "id": "fr-20",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces mots dans l'ordre alphabétique.",
+      "type": "ordre",
+      "elements": [
+        "cerise",
+        "chat",
+        "citron",
+        "coq"
+      ],
+      "indice": "Ils commencent tous par « c » : regarde la deuxième lettre.",
+      "explication": "e, h, i, o : cerise, chat, citron, coq."
+    },
+    {
+      "id": "fr-21",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les verbes.",
+      "type": "plusieurs",
+      "choix": [
+        "manger",
+        "jardin",
+        "courir",
+        "joli",
+        "chanter",
+        "table"
+      ],
+      "reponses": [
+        "manger",
+        "courir",
+        "chanter"
+      ],
+      "indice": "Un verbe dit une action ; on peut dire « je … ».",
+      "explication": "Manger, courir et chanter sont des verbes. Jardin et table sont des noms, joli est un adjectif."
+    },
+    {
+      "id": "fr-22",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'écrit le nom de ce fruit ?",
+      "image": "questions/fruit_fraise",
+      "choix": [
+        "une fraise",
+        "une frèze",
+        "une fraize",
+        "une phraise"
+      ],
+      "reponse": "une fraise",
+      "indice": "Le son [è] s'écrit ici « ai », et le son [z] entre deux voyelles s'écrit avec un seul « s ».",
+      "explication": "Une fraise : « ai » comme dans « lait », et « s » entre deux voyelles fait [z]."
+    },
+    {
+      "id": "fr-23",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Le chevalier entre dans son ___ fort. »",
+      "image": "questions/chateau_fort",
+      "choix": [
+        "château",
+        "chapeau",
+        "chameau",
+        "gâteau"
+      ],
+      "reponse": "château",
+      "indice": "Regarde l'image.",
+      "explication": "Un château fort, avec ses tours et son pont-levis."
     }
   ]
 }

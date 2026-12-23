@@ -289,6 +289,91 @@
       "reponse": "le gramme",
       "indice": "On mesure sa masse.",
       "explication": "Une pomme pèse environ 150 grammes."
+    },
+    {
+      "id": "m2-20",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces unités de longueur de la plus petite à la plus grande.",
+      "type": "ordre",
+      "elements": [
+        "le millimètre",
+        "le centimètre",
+        "le mètre",
+        "le kilomètre"
+      ],
+      "indice": "« Milli » veut dire un millième, « kilo » veut dire mille.",
+      "explication": "1 cm = 10 mm, 1 m = 100 cm, 1 km = 1 000 m."
+    },
+    {
+      "id": "m2-21",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche toutes les figures qui ont 4 côtés.",
+      "type": "plusieurs",
+      "choix": [
+        "le carré",
+        "le rectangle",
+        "le losange",
+        "le triangle",
+        "le cercle",
+        "l'hexagone"
+      ],
+      "reponses": [
+        "le carré",
+        "le rectangle",
+        "le losange"
+      ],
+      "indice": "Le triangle en a 3, l'hexagone 6 et le cercle n'en a pas.",
+      "explication": "Le carré, le rectangle et le losange sont des quadrilatères : ils ont 4 côtés."
+    },
+    {
+      "id": "m2-22",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle cette figure ?",
+      "image": "questions/figure_hexagone",
+      "choix": [
+        "un hexagone",
+        "un pentagone",
+        "un octogone",
+        "un losange"
+      ],
+      "reponse": "un hexagone",
+      "indice": "Compte ses côtés : « hexa » veut dire six.",
+      "explication": "Elle a 6 côtés : c'est un hexagone, comme les cases d'une ruche."
+    },
+    {
+      "id": "m2-23",
+      "competence": "MATH-C3-CM1-DUREE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle heure indique cette horloge ?",
+      "image": "questions/horloge_1045",
+      "choix": [
+        "10 h 45",
+        "9 h 45",
+        "10 h 15",
+        "11 h 45"
+      ],
+      "reponse": "10 h 45",
+      "indice": "La grande aiguille est sur le 9 : 45 minutes. La petite n'est pas encore sur le 11.",
+      "explication": "Il est 10 h 45, c'est-à-dire 11 h moins le quart."
     }
   ]
 }

@@ -289,6 +289,92 @@
       "reponse": "jaunes",
       "indice": "« Feuilles » est au pluriel.",
       "explication": "L'adjectif s'accorde avec le nom : des feuilles jaunes."
+    },
+    {
+      "id": "f2-20",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Remets les mots dans l'ordre pour faire une phrase.",
+      "type": "ordre",
+      "elements": [
+        "Le",
+        "petit",
+        "renard",
+        "dort",
+        "sous l'arbre."
+      ],
+      "indice": "Une phrase commence par une majuscule et finit par un point.",
+      "explication": "« Le petit renard dort sous l'arbre. »"
+    },
+    {
+      "id": "f2-21",
+      "competence": "FR-C3-CM1-PLUR-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les noms écrits au pluriel.",
+      "type": "plusieurs",
+      "choix": [
+        "des chevaux",
+        "les feuilles",
+        "un arbre",
+        "la maison",
+        "des jeux",
+        "le nez"
+      ],
+      "reponses": [
+        "des chevaux",
+        "les feuilles",
+        "des jeux"
+      ],
+      "indice": "Regarde le déterminant : « des » et « les » annoncent un pluriel. Attention au nez !",
+      "explication": "Des chevaux, les feuilles, des jeux sont au pluriel. « Le nez » est au singulier, même avec un « z »."
+    },
+    {
+      "id": "f2-22",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel adjectif va le mieux avec cet animal ?",
+      "image": "ami_tortue",
+      "choix": [
+        "lente",
+        "rapide",
+        "bavarde",
+        "volante"
+      ],
+      "reponse": "lente",
+      "indice": "C'est Pomme, la tortue !",
+      "explication": "La tortue avance doucement : elle est lente."
+    },
+    {
+      "id": "f2-23",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « ___ banane est jaune. »",
+      "image": "questions/fruit_banane",
+      "choix": [
+        "La",
+        "Le",
+        "Les",
+        "Un"
+      ],
+      "reponse": "La",
+      "indice": "Banane est un nom féminin singulier.",
+      "explication": "On dit « une banane », donc « la banane »."
     }
   ]
 }

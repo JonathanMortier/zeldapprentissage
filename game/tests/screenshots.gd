@@ -74,19 +74,40 @@ func _run() -> void:
 		if world.gardiens[cell] == "anglais":
 			world.open_quiz(cell)
 	var quiz: Control = world.overlay
-	var q: Dictionary = quiz.current()
-	quiz.choose(q["choix"].filter(func(c): return c != q["reponse"])[0])
+	# Une question à choix simple pour ces captures.
+	var simple: Array = quiz.bank["questions"].filter(func(x): return not x.has("type") and not x.has("image"))
+	quiz.questions[0] = simple[0]
+	quiz._show_question()
+	quiz.answer_wrong()
 	await _shot("4c_question_anglais")
-	quiz.choose(q["reponse"])
+	quiz.solve_current()
 	await _shot("4d_question_reussie")
 	for i in 2:
 		quiz._on_next()
-		quiz.choose(quiz.current()["reponse"])
+		quiz.solve_current()
 	quiz._on_next()
 	for i in 120:
 		await process_frame
 	await _shot("4f_etoiles_fin_de_serie")
 	world._close_overlay()
+	for spec in [["histoire", "hi-20", "4n_question_ordre", 2], ["sciences", "sc-21", "4o_question_plusieurs", 2], ["geographie", "ge-22", "4p_question_image", 0]]:
+		for cell in world.gardiens:
+			if world.gardiens[cell] == spec[0]:
+				world.open_quiz(cell)
+		var mq: Control = world.overlay
+		mq.questions[0] = mq.bank["questions"].filter(func(x): return x["id"] == spec[1])[0]
+		mq._show_question()
+		var item: Dictionary = mq.current()
+		if spec[3] > 0 and item.get("type", "") == "ordre":
+			for e in item["elements"].slice(0, spec[3]):
+				mq.place(e)
+		elif spec[3] > 0:
+			for r in item["reponses"].slice(0, spec[3]):
+				mq.toggle(r)
+		for i in 5:
+			await process_frame
+		await _shot(spec[2])
+		world._close_overlay()
 	while world.dialogue.is_open():
 		world.dialogue._advance()
 	# Le coffre fermé par un cadenas tant que les cristaux ne brillent pas tous.

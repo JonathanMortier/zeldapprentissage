@@ -6,6 +6,12 @@ extends Control
 ## Une erreur ne fait jamais perdre : la réponse est barrée, un indice s'affiche,
 ## et l'enfant réessaie. Chaque bonne réponse du premier coup vaut une étoile,
 ## et chaque étoile une étincelle.
+##
+## Les modes de question (champ « type ») :
+## - « choix » (par défaut) : une seule bonne réponse parmi « choix » (« reponse ») ;
+## - « plusieurs » : cocher toutes les bonnes réponses (« reponses ») puis valider ;
+## - « ordre » : toucher les « elements » dans le bon ordre (ils sont écrits dans l'ordre).
+## Chaque question peut aussi montrer une « image » (dans assets/images/questions/).
 
 signal finished(bank_id: String)   ## série terminée (toutes les réponses trouvées)
 signal closed                      ## l'enfant a quitté avant la fin
@@ -33,6 +39,51 @@ var _feedback: Label
 var _next: Button
 var _hint: Button
 var _results: Control
+var _picture: TextureRect
+var _order_row: HFlowContainer   ## mode « ordre » : les éléments déjà rangés
+var _placed: Array = []          ## mode « ordre » : éléments rangés jusqu'ici
+var _selected: Dictionary = {}   ## mode « plusieurs » : réponses cochées
+var _validate: Button            ## mode « plusieurs »
+
+
+## Le mode d'une question : "choix", "plusieurs" ou "ordre".
+static func type_of(q: Dictionary) -> String:
+	return String(q.get("type", "choix"))
+
+
+## Ce qui ne va pas dans une question ("" si elle est bien formée) : utilisé par les tests.
+static func problem(q: Dictionary) -> String:
+	if q.has("image") and load("res://assets/images/%s.svg" % q["image"]) == null:
+		return "image introuvable : %s" % q["image"]
+	match type_of(q):
+		"choix":
+			if not q.get("choix", []).has(q.get("reponse", "")):
+				return "la bonne réponse n'est pas parmi les choix"
+			if q.get("choix", []).size() < 2:
+				return "moins de deux choix"
+		"plusieurs":
+			var good: Array = q.get("reponses", [])
+			var all: Array = q.get("choix", [])
+			if good.size() < 2:
+				return "moins de deux bonnes réponses"
+			if good.any(func(r): return not all.has(r)):
+				return "une bonne réponse n'est pas parmi les choix"
+			if all.size() <= good.size():
+				return "il faut au moins un mauvais choix"
+		"ordre":
+			var items: Array = q.get("elements", [])
+			if items.size() < 3:
+				return "moins de trois éléments à ranger"
+			var seen := {}
+			for e in items:
+				seen[e] = true
+			if seen.size() != items.size():
+				return "deux éléments identiques"
+		_:
+			return "type inconnu : %s" % type_of(q)
+	if String(q.get("indice", "")) == "" or String(q.get("explication", "")) == "":
+		return "indice ou explication manquant"
+	return ""
 
 
 ## Les questions d'un gardien pour ce niveau (toutes s'il y en a moins de 3 pour ce niveau).
@@ -80,8 +131,25 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 	_column.add_child(title)
 	_progress = UiKit.label("", 18, UiKit.MUTED)
 	_column.add_child(_progress)
+	# La question, avec son image à gauche quand elle en a une.
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 20)
+	_picture = TextureRect.new()
+	_picture.custom_minimum_size = Vector2(230, 170)
+	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_picture.visible = false
+	head.add_child(_picture)
 	_question = UiKit.label("", 28, UiKit.INK)
-	_column.add_child(_question)
+	_question.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_question.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(_question)
+	_column.add_child(head)
+	_order_row = HFlowContainer.new()
+	_order_row.add_theme_constant_override("h_separation", 10)
+	_order_row.add_theme_constant_override("v_separation", 8)
+	_order_row.visible = false
+	_column.add_child(_order_row)
 	_choices = GridContainer.new()
 	_choices.add_theme_constant_override("h_separation", 12)
 	_choices.add_theme_constant_override("v_separation", 10)
@@ -103,6 +171,11 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
+	_validate = UiKit.button("Valider", 180)
+	_validate.add_theme_stylebox_override("normal", UiKit._box(Color("2f6fb0"), 14))
+	_validate.visible = false
+	_validate.pressed.connect(validate)
+	row.add_child(_validate)
 	_next = UiKit.button("Question suivante", 260)
 	_next.add_theme_stylebox_override("normal", UiKit._box(GOOD, 14))
 	_next.visible = false
@@ -133,21 +206,55 @@ func _show_question() -> void:
 	_feedback.add_theme_color_override("font_color", UiKit.INK)
 	_next.visible = false
 	_hint.disabled = false
+	_placed = []
+	_selected = {}
 	for child in _choices.get_children():
+		_choices.remove_child(child)
 		child.queue_free()
-	var choices: Array = q.get("choix", []).duplicate()
+	for child in _order_row.get_children():
+		child.queue_free()
+	var tex: Texture2D = load("res://assets/images/%s.svg" % q["image"]) if q.has("image") else null
+	_picture.texture = tex
+	_picture.visible = tex != null
+	var kind := type_of(q)
+	_order_row.visible = kind == "ordre"
+	_validate.visible = kind == "plusieurs"
+	_validate.disabled = false
+	if kind == "ordre":
+		_order_row.add_child(_order_hint())
+	var choices: Array = (q.get("elements", []) if kind == "ordre" else q.get("choix", [])).duplicate()
 	choices.shuffle()
 	var longest := 0
 	for c in choices:
 		longest = maxi(longest, String(c).length())
 	# Réponses courtes : deux colonnes ; longues : une seule, sur toute la largeur.
+	# Avec une image, les boutons sont un peu plus bas pour que tout tienne à l'écran.
 	_choices.columns = 2 if longest <= 22 else 1
 	for c in choices:
 		var b := UiKit.button(String(c), 440 if _choices.columns == 2 else 900)
-		b.custom_minimum_size.y = 60
+		b.custom_minimum_size.y = 52 if tex != null or choices.size() > 4 else 60
 		b.add_theme_font_size_override("font_size", 24)
-		b.pressed.connect(choose.bind(String(c), b))
+		match kind:
+			"ordre":
+				b.pressed.connect(place.bind(String(c), b))
+			"plusieurs":
+				b.toggle_mode = true
+				b.add_theme_stylebox_override("pressed", UiKit._box(Color("2f6fb0"), 14))
+				b.add_theme_stylebox_override("hover_pressed", UiKit._box(Color("2f6fb0"), 14))
+				b.toggled.connect(_on_toggled.bind(String(c)))
+			_:
+				b.pressed.connect(choose.bind(String(c), b))
 		_choices.add_child(b)
+	if kind == "plusieurs":
+		_feedback.text = "Il y a plusieurs bonnes réponses : touche-les toutes, puis « Valider »."
+	elif kind == "ordre":
+		_feedback.text = "Touche les réponses dans le bon ordre."
+
+
+func _order_hint() -> Label:
+	var l := UiKit.label("Ton ordre :", 20, UiKit.MUTED, false)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return l
 
 
 ## L'enfant choisit une réponse (aussi utilisé par les tests).
@@ -155,36 +262,151 @@ func choose(answer: String, button: Button = null) -> bool:
 	var q := current()
 	if q.is_empty() or _solved:
 		return false
-	var duration := (Time.get_ticks_msec() - _started_ms) / 1000.0
+	if type_of(q) != "choix":
+		return false
 	if answer == q.get("reponse", ""):
-		_solved = true
-		GameState.mark_question_solved(key(bank.get("id", ""), q))
-		if not _failed:
-			stars += 1
-			GameState.record_attempt(q["competence"], true, hints_used, duration)
-		Sons.play("bonne")
-		if button:
-			Effects.spawn(self, button.global_position + button.size / 2.0 - global_position, "sparkle", 16)
-		_feedback.add_theme_color_override("font_color", GOOD.darkened(0.2))
-		_feedback.text = "Bravo ! " + String(q.get("explication", ""))
 		_mark(answer, GOOD)
-		for b in _choices.get_children():
-			b.disabled = true
-		_hint.disabled = true
-		_next.text = "Question suivante" if index + 1 < questions.size() else "Terminer"
-		_next.visible = true
+		_succeed(button)
 		return true
-	# Erreur : on l'enregistre une fois, on barre la réponse et on aide.
+	# Erreur : on barre la réponse et on aide.
+	_mark(answer, BAD)
+	_fail(button, "")
+	return false
+
+
+## Mode « ordre » : l'enfant touche l'élément suivant (aussi utilisé par les tests).
+func place(item: String, button: Button = null) -> bool:
+	var q := current()
+	if q.is_empty() or _solved or type_of(q) != "ordre":
+		return false
+	var items: Array = q.get("elements", [])
+	if _placed.size() >= items.size() or item != String(items[_placed.size()]):
+		_fail(button, "Ce n'est pas le suivant. ")
+		return false
+	_placed.append(item)
+	var chip := UiKit.label("%d. %s" % [_placed.size(), item], 21, Color.WHITE, false)
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UiKit._box(GOOD, 10))
+	box.add_child(chip)
+	_order_row.add_child(box)
+	for b in _choices.get_children():
+		if b.text == item:
+			b.disabled = true
+			b.add_theme_stylebox_override("disabled", UiKit._box(GOOD.lightened(0.45), 14))
+	if _placed.size() == items.size():
+		_succeed(button)
+	else:
+		Sons.play("clic")
+	return true
+
+
+## Mode « plusieurs » : coche ou décoche une réponse (aussi utilisé par les tests).
+func toggle(answer: String) -> void:
+	for b in _choices.get_children():
+		if b.text == answer and not b.disabled:
+			b.button_pressed = not b.button_pressed   # appelle _on_toggled
+
+
+func _on_toggled(on: bool, answer: String) -> void:
+	if on:
+		_selected[answer] = true
+	else:
+		_selected.erase(answer)
+
+
+## Mode « plusieurs » : vérifie les réponses cochées.
+func validate() -> bool:
+	var q := current()
+	if q.is_empty() or _solved or type_of(q) != "plusieurs":
+		return false
+	var good: Array = q.get("reponses", [])
+	var wrong: Array = _selected.keys().filter(func(a): return not good.has(a))
+	var missing: Array = good.filter(func(a): return not _selected.has(a))
+	if wrong.is_empty() and missing.is_empty():
+		for a in good:
+			_mark(a, GOOD)
+		_validate.disabled = true
+		_succeed(_validate)
+		return true
+	# Les mauvaises réponses cochées sont barrées ; les bonnes restent cochées.
+	for a in wrong:
+		_selected.erase(a)
+		_mark(a, BAD)
+	var why := ""
+	if not wrong.is_empty():
+		why = "Une réponse cochée n'est pas bonne. " if wrong.size() == 1 else "%d réponses cochées ne sont pas bonnes. " % wrong.size()
+	if not missing.is_empty():
+		why += "Il manque une bonne réponse. " if missing.size() == 1 else "Il manque %d bonnes réponses. " % missing.size()
+	_fail(_validate, why)
+	return false
+
+
+## Joue la bonne réponse de la question affichée, quel que soit son mode (tests, captures).
+func solve_current() -> bool:
+	var q := current()
+	match type_of(q):
+		"ordre":
+			for e in q.get("elements", []).slice(_placed.size()):
+				place(String(e))
+		"plusieurs":
+			for a in _selected.keys():
+				if not q.get("reponses", []).has(a):
+					toggle(a)
+			for a in q.get("reponses", []):
+				if not _selected.has(a):
+					toggle(a)
+			validate()
+		_:
+			choose(String(q.get("reponse", "")))
+	return _solved
+
+
+## Fait une erreur sur la question affichée (tests, captures).
+func answer_wrong() -> bool:
+	var q := current()
+	match type_of(q):
+		"ordre":
+			var items: Array = q.get("elements", [])
+			return place(String(items[items.size() - 1]))
+		"plusieurs":
+			toggle(String(q.get("choix", []).filter(func(c): return not q.get("reponses", []).has(c))[0]))
+			return validate()
+		_:
+			return choose(String(q.get("choix", []).filter(func(c): return c != q.get("reponse", ""))[0]))
+
+
+func _succeed(button: Button) -> void:
+	var q := current()
+	var duration := (Time.get_ticks_msec() - _started_ms) / 1000.0
+	_solved = true
+	GameState.mark_question_solved(key(bank.get("id", ""), q))
+	if not _failed:
+		stars += 1
+		GameState.record_attempt(q["competence"], true, hints_used, duration)
+	Sons.play("bonne")
+	if button:
+		Effects.spawn(self, button.global_position + button.size / 2.0 - global_position, "sparkle", 16)
+	_feedback.add_theme_color_override("font_color", GOOD.darkened(0.2))
+	_feedback.text = "Bravo ! " + String(q.get("explication", ""))
+	for b in _choices.get_children():
+		b.disabled = true
+	_hint.disabled = true
+	_validate.visible = false
+	_next.text = "Question suivante" if index + 1 < questions.size() else "Terminer"
+	_next.visible = true
+
+
+## Une erreur : enregistrée une seule fois par question, puis un indice.
+func _fail(button: Button, why: String) -> void:
+	var q := current()
 	if not _failed:
 		_failed = true
-		GameState.record_attempt(q["competence"], false, hints_used, duration)
-	_mark(answer, BAD)
+		GameState.record_attempt(q["competence"], false, hints_used, (Time.get_ticks_msec() - _started_ms) / 1000.0)
 	Sons.play("erreur")
 	if button:
 		_shake(button)
 	_feedback.add_theme_color_override("font_color", BAD.darkened(0.2))
-	_feedback.text = "Pas encore ! Indice : " + String(q.get("indice", "relis bien la question."))
-	return false
+	_feedback.text = "Pas encore ! " + why + "Indice : " + String(q.get("indice", "relis bien la question."))
 
 
 func _mark(answer: String, color: Color) -> void:
@@ -192,7 +414,9 @@ func _mark(answer: String, color: Color) -> void:
 		if b.text == answer:
 			b.add_theme_stylebox_override("normal", UiKit._box(color, 14))
 			b.add_theme_stylebox_override("disabled", UiKit._box(color, 14))
+			b.add_theme_stylebox_override("pressed", UiKit._box(color, 14))
 			if color == BAD:
+				b.set_pressed_no_signal(false)
 				b.disabled = true
 
 

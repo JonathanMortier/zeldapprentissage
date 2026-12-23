@@ -176,6 +176,50 @@
       "reponse": "citrouille",
       "indice": "Écoute la fin du mot : « -ouille ».",
       "explication": "Grenouille et citrouille finissent par le même son : « ouille »."
+    },
+    {
+      "id": "co-09",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range les lettres pour écrire le nom d'un animal qui miaule.",
+      "type": "ordre",
+      "elements": [
+        "C",
+        "H",
+        "A",
+        "T"
+      ],
+      "indice": "Il aime les souris…",
+      "explication": "C-H-A-T : le chat !"
+    },
+    {
+      "id": "co-10",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les mots qui riment avec « grenouille ».",
+      "type": "plusieurs",
+      "choix": [
+        "citrouille",
+        "nouille",
+        "chatouille",
+        "grenier",
+        "poule"
+      ],
+      "reponses": [
+        "citrouille",
+        "nouille",
+        "chatouille"
+      ],
+      "indice": "Écoute la fin : « -ouille ».",
+      "explication": "Grenouille, citrouille, nouille, chatouille : ils finissent tous par « -ouille »."
     }
   ]
 }

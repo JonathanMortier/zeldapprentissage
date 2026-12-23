@@ -286,6 +286,91 @@
       "reponse": "parce que notre côté de la Terre ne voit plus le Soleil",
       "indice": "La Terre tourne sur elle-même.",
       "explication": "La Terre tourne : quand notre côté est à l'opposé du Soleil, il fait nuit."
+    },
+    {
+      "id": "sc-20",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range les étapes de la vie de la grenouille dans l'ordre.",
+      "type": "ordre",
+      "elements": [
+        "l'œuf",
+        "le têtard",
+        "le têtard avec des pattes",
+        "la grenouille"
+      ],
+      "indice": "Tout commence dans l'eau, par un œuf.",
+      "explication": "L'œuf éclot, le têtard grandit, ses pattes poussent, puis il devient grenouille : c'est une métamorphose."
+    },
+    {
+      "id": "sc-21",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les mammifères.",
+      "type": "plusieurs",
+      "choix": [
+        "le lapin",
+        "la baleine",
+        "la chauve-souris",
+        "la poule",
+        "le serpent",
+        "la truite"
+      ],
+      "reponses": [
+        "le lapin",
+        "la baleine",
+        "la chauve-souris"
+      ],
+      "indice": "Les mammifères allaitent leurs petits, même s'ils volent ou nagent.",
+      "explication": "Le lapin, la baleine et la chauve-souris sont des mammifères. La poule est un oiseau, le serpent un reptile, la truite un poisson."
+    },
+    {
+      "id": "sc-22",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle température indique ce thermomètre ?",
+      "image": "questions/thermometre_20",
+      "choix": [
+        "20 °C",
+        "10 °C",
+        "30 °C",
+        "2 °C"
+      ],
+      "reponse": "20 °C",
+      "indice": "Regarde le haut du liquide rouge et le nombre à côté.",
+      "explication": "Le liquide s'arrête au trait du 20 : il fait 20 °C."
+    },
+    {
+      "id": "sc-23",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le petit de cet animal ?",
+      "image": "ami_grenouille",
+      "choix": [
+        "le têtard",
+        "le poussin",
+        "le chaton",
+        "le faon"
+      ],
+      "reponse": "le têtard",
+      "indice": "C'est Coâ, la grenouille ! Son petit vit dans l'eau.",
+      "explication": "Le petit de la grenouille est le têtard."
     }
   ]
 }

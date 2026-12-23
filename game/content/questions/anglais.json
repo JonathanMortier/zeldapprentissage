@@ -343,6 +343,93 @@
         "texte": "How are you?",
         "langue": "en"
       }
+    },
+    {
+      "id": "an-20",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range les jours de la semaine dans l'ordre, en commençant par lundi.",
+      "type": "ordre",
+      "elements": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "indice": "Monday, c'est lundi.",
+      "explication": "Monday (lundi), Tuesday (mardi), Wednesday (mercredi), Thursday (jeudi), Friday (vendredi)."
+    },
+    {
+      "id": "an-21",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les mots qui sont des couleurs.",
+      "type": "plusieurs",
+      "choix": [
+        "red",
+        "blue",
+        "dog",
+        "green",
+        "chair",
+        "yellow"
+      ],
+      "reponses": [
+        "red",
+        "blue",
+        "green",
+        "yellow"
+      ],
+      "indice": "Dog et chair ne sont pas des couleurs.",
+      "explication": "Red = rouge, blue = bleu, green = vert, yellow = jaune. Dog = chien, chair = chaise."
+    },
+    {
+      "id": "an-22",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "What is it?",
+      "image": "questions/fruit_pomme",
+      "choix": [
+        "an apple",
+        "a banana",
+        "a pear",
+        "an orange"
+      ],
+      "reponse": "an apple",
+      "indice": "C'est un fruit rouge… « apple ».",
+      "explication": "C'est une pomme : an apple."
+    },
+    {
+      "id": "an-23",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "What colour is the banana?",
+      "image": "questions/fruit_banane",
+      "choix": [
+        "yellow",
+        "red",
+        "blue",
+        "black"
+      ],
+      "reponse": "yellow",
+      "indice": "Regarde l'image : quelle est la couleur de la banane ?",
+      "explication": "The banana is yellow : la banane est jaune."
     }
   ]
 }

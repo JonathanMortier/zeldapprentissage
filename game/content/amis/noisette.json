@@ -176,6 +176,51 @@
       "reponse": "le silence",
       "indice": "Chut… il ne faut faire aucun bruit.",
       "explication": "Dès qu'on dit « silence », on fait du bruit : le silence disparaît !"
+    },
+    {
+      "id": "no-09",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Noisette a mangé les parts vertes de sa tarte. Quelle fraction de la tarte a-t-elle mangée ?",
+      "image": "questions/fraction_2_8",
+      "choix": [
+        "2/8",
+        "2/6",
+        "6/8",
+        "8/2"
+      ],
+      "reponse": "2/8",
+      "indice": "Compte les parts vertes, puis toutes les parts.",
+      "explication": "2 parts sur 8 : 2/8, c'est aussi un quart de la tarte."
+    },
+    {
+      "id": "no-10",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les fruits.",
+      "type": "plusieurs",
+      "choix": [
+        "la fraise",
+        "la pomme",
+        "la cerise",
+        "la carotte",
+        "la salade"
+      ],
+      "reponses": [
+        "la fraise",
+        "la pomme",
+        "la cerise"
+      ],
+      "indice": "La carotte et la salade sont des légumes.",
+      "explication": "La fraise, la pomme et la cerise sont des fruits."
     }
   ]
 }

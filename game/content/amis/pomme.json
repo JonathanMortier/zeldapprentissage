@@ -175,6 +175,46 @@
       "reponse": "14",
       "indice": "Une semaine a 7 jours.",
       "explication": "2 × 7 = 14 jours."
+    },
+    {
+      "id": "po-09",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Voici l'heure de mon réveil. Dans une demi-heure, quelle heure sera-t-il ?",
+      "image": "questions/horloge_0830",
+      "choix": [
+        "9 h",
+        "8 h 30",
+        "9 h 30",
+        "8 h 60"
+      ],
+      "reponse": "9 h",
+      "indice": "Il est 8 h 30. Une demi-heure, c'est 30 minutes.",
+      "explication": "8 h 30 + 30 minutes = 9 h."
+    },
+    {
+      "id": "po-10",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de faces a ce cube ?",
+      "image": "questions/figure_cube",
+      "choix": [
+        "6",
+        "3",
+        "4",
+        "8"
+      ],
+      "reponse": "6",
+      "indice": "Pense à un dé : chaque face a des points.",
+      "explication": "Un cube a 6 faces carrées, comme un dé. On n'en voit que 3 à la fois."
     }
   ]
 }

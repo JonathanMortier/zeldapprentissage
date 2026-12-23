@@ -363,6 +363,91 @@
       "reponse": "4",
       "indice": "Pense aux deux diagonales, et aux deux plis par le milieu des côtés.",
       "explication": "Le carré a 4 axes : 2 qui passent par le milieu des côtés et 2 diagonales."
+    },
+    {
+      "id": "ma-20",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces nombres du plus petit au plus grand.",
+      "type": "ordre",
+      "elements": [
+        "1 099",
+        "1 909",
+        "9 011",
+        "9 101"
+      ],
+      "indice": "Compare d'abord le chiffre des milliers, puis celui des centaines.",
+      "explication": "1 099 < 1 909 < 9 011 < 9 101."
+    },
+    {
+      "id": "ma-21",
+      "competence": "MATH-C3-CM1-CALC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les nombres pairs.",
+      "type": "plusieurs",
+      "choix": [
+        "14",
+        "23",
+        "38",
+        "41",
+        "50",
+        "67"
+      ],
+      "reponses": [
+        "14",
+        "38",
+        "50"
+      ],
+      "indice": "Un nombre pair se termine par 0, 2, 4, 6 ou 8.",
+      "explication": "14, 38 et 50 sont pairs : on peut les partager en deux parts égales."
+    },
+    {
+      "id": "ma-22",
+      "competence": "MATH-C3-CM1-DUREE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle heure indique cette horloge ?",
+      "image": "questions/horloge_0315",
+      "choix": [
+        "3 h 15",
+        "3 h 03",
+        "9 h 15",
+        "12 h 15"
+      ],
+      "reponse": "3 h 15",
+      "indice": "La petite aiguille montre les heures, la grande les minutes. Quand la grande est sur le 3, c'est le quart.",
+      "explication": "La petite aiguille est sur le 3 et la grande sur le 3 : il est 3 h 15 (ou 15 h 15 l'après-midi)."
+    },
+    {
+      "id": "ma-23",
+      "competence": "MATH-C3-CM1-FRAC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle fraction du disque est coloriée ?",
+      "image": "questions/fraction_3_4",
+      "choix": [
+        "3/4",
+        "1/4",
+        "4/3",
+        "3/3"
+      ],
+      "reponse": "3/4",
+      "indice": "Compte les parts coloriées, puis toutes les parts.",
+      "explication": "3 parts coloriées sur 4 parts égales : 3/4."
     }
   ]
 }

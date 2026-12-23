@@ -45,11 +45,12 @@ func _run() -> void:
 	await test_minigames(gs)
 	await test_friends(gs)
 	await test_travel(gs)
+	await test_question_modes(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -423,9 +424,8 @@ func test_question_banks(gs: Node) -> void:
 			check(not ids.has(q["id"]), "identifiant unique %s" % where)
 			ids[q["id"]] = true
 			check(db.competences.has(q.get("competence", "")), "compétence connue %s" % where)
-			check(q.get("choix", []).has(q.get("reponse", "")), "la bonne réponse est parmi les choix %s" % where)
-			check(q.get("choix", []).size() >= 2, "au moins deux choix %s" % where)
-			check(String(q.get("indice", "")) != "" and String(q.get("explication", "")) != "", "indice et explication %s" % where)
+			var why: String = Quiz.problem(q)
+			check(why == "", "question bien formée %s %s" % [where, why])
 			for lv in q.get("classes", []):
 				check(lv in levels, "classe valide %s" % where)
 		# Une série de 3 questions différentes pour chaque niveau.
@@ -480,11 +480,9 @@ func test_gardien(gs: Node) -> void:
 	var quiz: Control = world.overlay
 	check(quiz.questions.size() == 3, "série de 3 questions")
 	# Une erreur, puis la bonne réponse, puis deux bonnes réponses.
-	var q0: Dictionary = quiz.current()
-	var wrong: String = q0["choix"].filter(func(c): return c != q0["reponse"])[0]
-	check(not quiz.choose(wrong), "mauvaise réponse refusée")
+	check(not quiz.answer_wrong(), "mauvaise réponse refusée")
 	check(quiz._feedback.text.contains("Indice"), "un indice suit l'erreur")
-	check(quiz.choose(q0["reponse"]), "bonne réponse acceptée après une erreur")
+	check(quiz.solve_current(), "bonne réponse acceptée après une erreur")
 	check(gs.attempts.size() == 1 and not gs.attempts[0]["reussi"], "l'erreur est enregistrée une seule fois")
 	var before: int = gs.played_today_seconds()
 	for i in 3:
@@ -492,7 +490,7 @@ func test_gardien(gs: Node) -> void:
 	check(float(gs.usage_puzzle.get(gs.today_key(), 0.0)) > 0.0, "le temps des questions compte comme « énigmes »")
 	quiz._on_next()
 	for i in 2:
-		quiz.choose(quiz.current()["reponse"])
+		quiz.solve_current()
 		quiz._on_next()
 	check(gs.attempts.size() == 3 and gs.attempts[1]["reussi"] and gs.attempts[2]["reussi"], "réussites enregistrées")
 	check(quiz.is_showing_results() and quiz.stars == 2, "fin de série : 2 étoiles (une erreur à la première question)")
@@ -515,7 +513,7 @@ func test_gardien(gs: Node) -> void:
 		world.open_quiz(maths_cell)
 		quiz = world.overlay
 		for i in 3:
-			quiz.choose(quiz.current()["reponse"])
+			quiz.solve_current()
 			quiz._on_next()
 		quiz._finish()
 		check(world.bank_progress("maths").x == mini(before_round + 3, progress.y), "chaque série apporte des questions nouvelles")
@@ -528,7 +526,7 @@ func test_gardien(gs: Node) -> void:
 	world.open_quiz(maths_cell)
 	quiz = world.overlay
 	for i in 3:
-		quiz.choose(quiz.current()["reponse"])
+		quiz.solve_current()
 		quiz._on_next()
 	quiz._finish()
 	check(gs.pages.size() == 1, "pas de deuxième page pour le même gardien")
@@ -664,7 +662,7 @@ func test_minigames(gs: Node) -> void:
 	world.open_quiz(last_cell)
 	var quiz: Control = world.overlay
 	for i in 3:
-		quiz.choose(quiz.current()["reponse"])
+		quiz.solve_current()
 		quiz._on_next()
 	quiz._finish()
 	check(gs.minigame_unlocked("serpent") and not gs.minigame_unlocked("briques"), "monde terminé : le serpent est débloqué")
@@ -786,7 +784,7 @@ func test_friends(gs: Node) -> void:
 			for q in data.get("questions", []):
 				var where := "%s/%s" % [id, q.get("id", "?")]
 				check(db.competences.has(q.get("competence", "")), "compétence connue %s" % where)
-				check(q.get("choix", []).has(q.get("reponse", "")), "la bonne réponse est parmi les choix %s" % where)
+				check(Quiz.problem(q) == "", "énigme bien formée %s %s" % [where, Quiz.problem(q)])
 			for lv in ["CE2", "CM1", "CM2"]:
 				check(Quiz.pool_for(data["questions"], lv).size() >= 6, "ami %s : assez d'énigmes en %s" % [id, lv])
 	gs.flags = {"intro_vue": true}
@@ -826,7 +824,7 @@ func test_friends(gs: Node) -> void:
 	check(quiz != null and quiz.questions.size() == 2, "l'ami pose deux énigmes")
 	if quiz != null:
 		for i in quiz.questions.size():
-			quiz.choose(quiz.current()["reponse"])
+			quiz.solve_current()
 			quiz._on_next()
 		quiz._finish()
 	await process_frame
@@ -844,7 +842,7 @@ func test_friends(gs: Node) -> void:
 	world.open_friend_quiz("noisette")
 	var quiz2: Control = world.overlay
 	for i in quiz2.questions.size():
-		quiz2.choose(quiz2.current()["reponse"])
+		quiz2.solve_current()
 		quiz2._on_next()
 	quiz2._finish()
 	await process_frame
@@ -907,3 +905,69 @@ func test_travel(gs: Node) -> void:
 	world.queue_free()
 	await process_frame
 	_finished.append("test_travel")
+
+
+## Les modes de questions : remettre dans l'ordre, plusieurs bonnes réponses, image.
+func test_question_modes(gs: Node) -> void:
+	var counts := {"ordre": 0, "plusieurs": 0, "image": 0}
+	var db: Node = root.get_node("ContentDB")
+	for bank_id in ["maths", "francais", "anglais", "histoire", "geographie", "sciences", "maths_2", "francais_2", "anglais_2", "histoire_2", "geographie_2", "sciences_2"]:
+		var kinds := {}
+		for q in db.get_questions(bank_id)["questions"]:
+			kinds[Quiz.type_of(q)] = true
+			if q.has("image"):
+				kinds["image"] = true
+		for k in counts:
+			if kinds.has(k):
+				counts[k] += 1
+	check(counts["ordre"] == 12 and counts["plusieurs"] == 12 and counts["image"] == 12, "chaque matière a des questions à ranger, à plusieurs réponses et avec image")
+	var bank := {"id": "essai", "gardien": "Essai", "discipline": "Mathématiques", "questions": [
+		{"id": "o", "type": "ordre", "competence": "MATH-C3-CM1-NUM-06", "classes": ["CM1"], "question": "Range", "elements": ["1", "2", "3"], "indice": "i", "explication": "e", "image": "questions/horloge_0315"},
+		{"id": "p", "type": "plusieurs", "competence": "MATH-C3-CM1-NUM-06", "classes": ["CM1"], "question": "Pairs", "choix": ["2", "3", "4", "5"], "reponses": ["2", "4"], "indice": "i", "explication": "e"},
+		{"id": "c", "competence": "MATH-C3-CM1-NUM-06", "classes": ["CM1"], "question": "Un", "choix": ["1", "2"], "reponse": "1", "indice": "i", "explication": "e"}]}
+	for q in bank["questions"]:
+		check(Quiz.problem(q) == "", "question d'essai %s bien formée" % q["id"])
+	check(Quiz.problem({"type": "plusieurs", "choix": ["a", "b"], "reponses": ["a", "b"], "indice": "i", "explication": "e"}) != "", "« plusieurs » sans mauvais choix est refusé")
+	check(Quiz.problem({"type": "ordre", "elements": ["a", "a", "b"], "indice": "i", "explication": "e"}) != "", "« ordre » avec un doublon est refusé")
+	check(Quiz.problem({"choix": ["a"], "reponse": "a", "image": "questions/rien", "indice": "i", "explication": "e"}) != "", "image manquante repérée")
+	gs.attempts = []
+	gs.level = "CM1"
+	var quiz: Control = Control.new()
+	quiz.set_script(Quiz)
+	root.add_child(quiz)
+	quiz.setup(bank, "CM1", null, 3)
+	await process_frame
+	# On range les questions dans l'ordre du fichier pour le test.
+	quiz.questions = bank["questions"].duplicate()
+	quiz._show_question()
+	await process_frame
+	# Ordre : l'image s'affiche, un mauvais élément est refusé, puis on range tout.
+	check(quiz._picture.visible and quiz._picture.texture != null, "l'image de la question s'affiche")
+	check(quiz._order_row.visible and quiz._choices.get_child_count() == 3, "ordre : les éléments sont proposés")
+	check(not quiz.place("3"), "ordre : un élément pas à sa place est refusé")
+	check(quiz.place("1") and quiz.place("2") and not quiz._solved, "ordre : on range un par un")
+	check(quiz.place("3") and quiz._solved, "ordre : tout est rangé, c'est réussi")
+	check(quiz._order_row.get_child_count() == 4, "ordre : les éléments rangés s'affichent (avec « Ton ordre : »)")
+	quiz._on_next()
+	await process_frame
+	# Plusieurs : image cachée, une seule bonne cochée ne suffit pas, une mauvaise est barrée.
+	check(not quiz._picture.visible and quiz._validate.visible and not quiz._order_row.visible, "plusieurs : bouton « Valider », pas d'image")
+	quiz.toggle("2")
+	check(not quiz.validate() and quiz._feedback.text.contains("manque"), "plusieurs : il manque une réponse")
+	quiz.toggle("3")
+	quiz.toggle("4")
+	check(not quiz.validate() and quiz._feedback.text.contains("pas bonne"), "plusieurs : une mauvaise réponse est signalée")
+	var barred := false
+	for b in quiz._choices.get_children():
+		if b.text == "3":
+			barred = b.disabled and not b.button_pressed
+	check(barred, "plusieurs : la mauvaise réponse est barrée et décochée")
+	check(quiz.validate() and quiz._solved, "plusieurs : toutes les bonnes réponses, c'est réussi")
+	quiz._on_next()
+	await process_frame
+	check(not quiz._validate.visible and quiz.choose("1"), "choix simple : marche toujours")
+	check(quiz.stars == 1, "une étoile : seule la question à choix simple est réussie du premier coup")
+	check(gs.attempts.size() == 3 and not gs.attempts[0]["reussi"] and not gs.attempts[1]["reussi"] and gs.attempts[2]["reussi"], "une seule tentative enregistrée par question")
+	quiz.queue_free()
+	await process_frame
+	_finished.append("test_question_modes")

@@ -290,6 +290,89 @@
       "reponse": "1492",
       "indice": "C'est à la fin du XVe siècle.",
       "explication": "Christophe Colomb arrive en Amérique en 1492."
+    },
+    {
+      "id": "h2-20",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces événements du plus ancien au plus récent.",
+      "type": "ordre",
+      "elements": [
+        "la bataille d'Alésia",
+        "le couronnement de Charlemagne",
+        "l'arrivée de Colomb en Amérique",
+        "la Révolution française"
+      ],
+      "indice": "Alésia : 52 avant J.-C. ; Charlemagne : 800.",
+      "explication": "52 av. J.-C., 800, 1492, 1789."
+    },
+    {
+      "id": "h2-21",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tout ce qui existait au Moyen Âge.",
+      "type": "plusieurs",
+      "choix": [
+        "les châteaux forts",
+        "les chevaliers",
+        "les cathédrales",
+        "la télévision",
+        "les avions"
+      ],
+      "reponses": [
+        "les châteaux forts",
+        "les chevaliers",
+        "les cathédrales"
+      ],
+      "indice": "La télévision et les avions ont été inventés bien plus tard.",
+      "explication": "Au Moyen Âge, on construit des châteaux forts et des cathédrales, et les chevaliers combattent à cheval."
+    },
+    {
+      "id": "h2-22",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "À quelle période construisait-on des châteaux comme celui-ci ?",
+      "image": "questions/chateau_fort",
+      "choix": [
+        "le Moyen Âge",
+        "la Préhistoire",
+        "l'Antiquité",
+        "l'époque contemporaine"
+      ],
+      "reponse": "le Moyen Âge",
+      "indice": "Les chevaliers y vivaient avec leur seigneur.",
+      "explication": "Les châteaux forts, avec leurs tours, leurs créneaux et leur pont-levis, sont construits au Moyen Âge."
+    },
+    {
+      "id": "h2-23",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans quel pays ces pyramides ont-elles été construites, pendant l'Antiquité ?",
+      "image": "questions/pyramide",
+      "choix": [
+        "l'Égypte",
+        "la France",
+        "la Chine",
+        "le Brésil"
+      ],
+      "reponse": "l'Égypte",
+      "indice": "On y trouve le Nil et les pharaons.",
+      "explication": "Les pyramides de Gizeh ont été construites en Égypte, il y a plus de 4 500 ans."
     }
   ]
 }

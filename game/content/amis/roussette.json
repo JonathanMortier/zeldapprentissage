@@ -175,6 +175,51 @@
       "reponse": "8",
       "indice": "Compte de 2 en 2.",
       "explication": "4 × 2 = 8 oreilles."
+    },
+    {
+      "id": "ro-09",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je me lève, je me prépare et je pars. Range ma matinée dans l'ordre.",
+      "type": "ordre",
+      "elements": [
+        "je me réveille",
+        "je m'habille",
+        "je prends mon petit déjeuner",
+        "je pars à l'école"
+      ],
+      "indice": "Le réveil sonne en premier !",
+      "explication": "On se réveille, on s'habille, on déjeune, puis on part."
+    },
+    {
+      "id": "ro-10",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les nombres plus grands que 50.",
+      "type": "plusieurs",
+      "choix": [
+        "75",
+        "49",
+        "100",
+        "51",
+        "15",
+        "5"
+      ],
+      "reponses": [
+        "75",
+        "100",
+        "51"
+      ],
+      "indice": "49 est juste en dessous de 50.",
+      "explication": "75, 100 et 51 sont plus grands que 50."
     }
   ]
 }

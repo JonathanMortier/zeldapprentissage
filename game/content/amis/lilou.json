@@ -176,6 +176,45 @@
       "reponse": "la neige",
       "indice": "On fait des bonshommes avec moi.",
       "explication": "La neige tombe en flocons et fond quand il fait plus chaud."
+    },
+    {
+      "id": "li-09",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est ce fruit jaune ?",
+      "image": "questions/fruit_banane",
+      "choix": [
+        "la banane",
+        "l'ananas",
+        "la cerise",
+        "le melon"
+      ],
+      "reponse": "la banane",
+      "indice": "Regarde l'image : il est jaune et courbé.",
+      "explication": "C'est une banane !"
+    },
+    {
+      "id": "li-10",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range les saisons dans l'ordre, en commençant par le printemps.",
+      "type": "ordre",
+      "elements": [
+        "le printemps",
+        "l'été",
+        "l'automne",
+        "l'hiver"
+      ],
+      "indice": "Après le printemps, il fait chaud.",
+      "explication": "Printemps, été, automne, hiver… puis le printemps revient."
     }
   ]
 }

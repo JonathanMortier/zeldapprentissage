@@ -289,6 +289,89 @@
       "reponse": "le Sahara",
       "indice": "Il couvre tout le nord de l'Afrique.",
       "explication": "Le Sahara est le plus grand désert chaud du monde."
+    },
+    {
+      "id": "g2-20",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces villes du nord au sud.",
+      "type": "ordre",
+      "elements": [
+        "Lille",
+        "Paris",
+        "Lyon",
+        "Marseille"
+      ],
+      "indice": "Lille est tout près de la Belgique, Marseille au bord de la Méditerranée.",
+      "explication": "Du nord au sud : Lille, Paris, Lyon, Marseille."
+    },
+    {
+      "id": "g2-21",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les océans.",
+      "type": "plusieurs",
+      "choix": [
+        "l'océan Atlantique",
+        "l'océan Pacifique",
+        "l'océan Indien",
+        "la mer Méditerranée",
+        "la Manche"
+      ],
+      "reponses": [
+        "l'océan Atlantique",
+        "l'océan Pacifique",
+        "l'océan Indien"
+      ],
+      "indice": "La Méditerranée et la Manche sont des mers.",
+      "explication": "Atlantique, Pacifique et Indien sont des océans. La Méditerranée et la Manche sont des mers."
+    },
+    {
+      "id": "g2-22",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "De quel pays est ce drapeau ?",
+      "image": "questions/drapeau_italie",
+      "choix": [
+        "l'Italie",
+        "la France",
+        "l'Irlande",
+        "l'Espagne"
+      ],
+      "reponse": "l'Italie",
+      "indice": "Vert, blanc, rouge : c'est le pays de la pizza.",
+      "explication": "Le drapeau vert, blanc et rouge est celui de l'Italie."
+    },
+    {
+      "id": "g2-23",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "De quel pays est ce drapeau ?",
+      "image": "questions/drapeau_allemagne",
+      "choix": [
+        "l'Allemagne",
+        "la Belgique",
+        "l'Espagne",
+        "les Pays-Bas"
+      ],
+      "reponse": "l'Allemagne",
+      "indice": "Sa capitale est Berlin. Ses bandes sont horizontales.",
+      "explication": "Noir, rouge, or en bandes horizontales : c'est l'Allemagne. La Belgique a les mêmes couleurs, mais en bandes verticales."
     }
   ]
 }

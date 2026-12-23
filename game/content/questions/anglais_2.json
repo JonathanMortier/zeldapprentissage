@@ -351,6 +351,91 @@
         "texte": "What day is it today?",
         "langue": "en"
       }
+    },
+    {
+      "id": "a2-20",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range ces nombres anglais du plus petit au plus grand.",
+      "type": "ordre",
+      "elements": [
+        "three",
+        "seven",
+        "ten",
+        "twelve"
+      ],
+      "indice": "One, two, three… ten, eleven, twelve.",
+      "explication": "Three = 3, seven = 7, ten = 10, twelve = 12."
+    },
+    {
+      "id": "a2-21",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Touche tous les vêtements.",
+      "type": "plusieurs",
+      "choix": [
+        "a coat",
+        "a hat",
+        "a scarf",
+        "a cat",
+        "rain",
+        "a tree"
+      ],
+      "reponses": [
+        "a coat",
+        "a hat",
+        "a scarf"
+      ],
+      "indice": "On les met sur soi quand il fait froid.",
+      "explication": "A coat = un manteau, a hat = un chapeau, a scarf = une écharpe."
+    },
+    {
+      "id": "a2-22",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "What is it?",
+      "image": "questions/fruit_fraise",
+      "choix": [
+        "a strawberry",
+        "an apple",
+        "a cherry",
+        "a lemon"
+      ],
+      "reponse": "a strawberry",
+      "indice": "C'est un fruit rouge avec de petits grains.",
+      "explication": "C'est une fraise : a strawberry."
+    },
+    {
+      "id": "a2-23",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Look at the thermometer. What's the weather like?",
+      "image": "questions/thermometre_0",
+      "choix": [
+        "It's cold.",
+        "It's hot.",
+        "It's sunny.",
+        "It's raining."
+      ],
+      "reponse": "It's cold.",
+      "indice": "Le thermomètre indique 0 °C.",
+      "explication": "À 0 °C, il fait froid : « It's cold »."
     }
   ]
 }

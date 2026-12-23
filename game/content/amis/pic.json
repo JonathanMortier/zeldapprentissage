@@ -175,6 +175,46 @@
       "reponse": "15",
       "indice": "On compte de 5 en 5.",
       "explication": "5, 10, 15, 20, 25 : on ajoute 5 à chaque fois."
+    },
+    {
+      "id": "pi-09",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de côtés a cette figure ?",
+      "image": "questions/figure_pentagone",
+      "choix": [
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      "reponse": "5",
+      "indice": "Compte en suivant le bord avec ton doigt.",
+      "explication": "Elle a 5 côtés : c'est un pentagone."
+    },
+    {
+      "id": "pi-10",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Range les nombres pour continuer la suite : on ajoute 5 à chaque fois.",
+      "type": "ordre",
+      "elements": [
+        "5",
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "indice": "Commence par le plus petit.",
+      "explication": "5, 10, 15, 20, 25 : on ajoute 5 à chaque fois."
     }
   ]
 }
