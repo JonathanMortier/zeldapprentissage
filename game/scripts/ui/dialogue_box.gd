@@ -60,6 +60,13 @@ func _show_current() -> void:
 	_next.text = "Suivant" if _index < _lines.size() - 1 else "D'accord"
 
 
+## Entrée = « Suivant » (ou « D'accord »).
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and UiKit.is_enter(event, get_viewport()):
+		get_viewport().set_input_as_handled()
+		_advance()
+
+
 func _advance() -> void:
 	_index += 1
 	if _index >= _lines.size():

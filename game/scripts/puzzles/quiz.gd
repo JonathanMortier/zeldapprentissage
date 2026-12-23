@@ -44,6 +44,7 @@ var _order_row: HFlowContainer   ## mode « ordre » : les éléments déjà ran
 var _placed: Array = []          ## mode « ordre » : éléments rangés jusqu'ici
 var _selected: Dictionary = {}   ## mode « plusieurs » : réponses cochées
 var _validate: Button            ## mode « plusieurs »
+var _finished_sent := false      ## « Continuer » n'agit qu'une fois
 
 
 ## Le mode d'une question : "choix", "plusieurs" ou "ordre".
@@ -426,6 +427,18 @@ func _on_hint() -> void:
 	_feedback.text = "Indice : " + String(current().get("indice", ""))
 
 
+## Entrée = « Question suivante », « Terminer », puis « Continuer » à la fin de la série.
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or not UiKit.is_enter(event, get_viewport()):
+		return
+	if _results != null:
+		get_viewport().set_input_as_handled()
+		_finish()
+	elif _next != null and _next.visible:
+		get_viewport().set_input_as_handled()
+		_on_next()
+
+
 func _on_next() -> void:
 	if index >= questions.size():
 		return
@@ -471,6 +484,9 @@ func _show_results() -> void:
 
 
 func _finish() -> void:
+	if _finished_sent:
+		return
+	_finished_sent = true
 	finished.emit(bank.get("id", ""))
 
 

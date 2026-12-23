@@ -5,6 +5,8 @@ extends Control
 
 signal started
 
+var _started := false
+
 
 func _ready() -> void:
 	var column := UiKit.centered_card(self, UiKit.NIGHT, 720)
@@ -22,3 +24,11 @@ func _ready() -> void:
 	start.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	start.pressed.connect(func(): started.emit())
 	column.add_child(start)
+
+
+## Entrée = « Touche pour commencer » (une seule fois).
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and not _started and UiKit.is_enter(event, get_viewport()):
+		get_viewport().set_input_as_handled()
+		_started = true
+		started.emit()

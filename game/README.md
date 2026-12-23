@@ -25,7 +25,9 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    qui s'ouvre (pavé numérique pour le code) ; dans la version web, il est ouvert par
    `scripts/autoload/web_keyboard.gd`. Le code passe tout seul au champ suivant au 6e chiffre.
 3. **L'aventure** : Plume accueille l'enfant. On **touche le sol** (ou on clique) pour se déplacer,
-   ou on utilise les **flèches du clavier**. Toucher Plume donne de l'aide.
+   ou on utilise les **flèches du clavier**. Toucher Plume donne de l'aide. La touche
+   **Entrée** fait « Suivant » dans les dialogues, « Question suivante » / « Continuer » dans les
+   questions, et lance le jeu depuis l'écran titre (sauf dans un champ de saisie).
 4. **Le pont est cassé** : toucher le pont ou le socle ouvre l'énigme du pont à poids.
    Les nombres sont tirés au hasard selon le niveau (du CP à la 6e). Une erreur ne fait jamais
    perdre : elle explique ce qui ne va pas, et le bouton « Un indice ? » donne une aide graduée

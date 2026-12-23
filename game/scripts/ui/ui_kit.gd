@@ -58,6 +58,16 @@ static func label(text: String, size := 26, color := INK, wrap := true) -> Label
 	return l
 
 
+## Touche Entrée (ou Entrée du pavé numérique) qui vient d'être enfoncée, en dehors
+## d'un champ de saisie (là, Entrée sert à valider le texte) : raccourci de « Suivant ».
+static func is_enter(event: InputEvent, viewport: Viewport) -> bool:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return false
+	if event.keycode != KEY_ENTER and event.keycode != KEY_KP_ENTER:
+		return false
+	return not (viewport.gui_get_focus_owner() is LineEdit)
+
+
 static func button(text: String, min_width := 0) -> Button:
 	var b := Button.new()
 	b.text = text

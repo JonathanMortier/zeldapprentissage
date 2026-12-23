@@ -47,11 +47,12 @@ func _run() -> void:
 	await test_travel(gs)
 	await test_question_modes(gs)
 	await test_children(gs)
+	await test_enter_key(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children", "test_enter_key"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -1087,3 +1088,71 @@ func test_children(gs: Node) -> void:
 	_reset(gs)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
 	_finished.append("test_children")
+
+
+## Touche Entrée = « Suivant » (dialogues), « Question suivante » / « Continuer » (questions).
+func _press_enter() -> void:
+	var e := InputEventKey.new()
+	e.keycode = KEY_ENTER
+	e.pressed = true
+	root.push_input(e)
+	var up := InputEventKey.new()
+	up.keycode = KEY_ENTER
+	root.push_input(up)
+
+
+func test_enter_key(gs: Node) -> void:
+	_reset(gs)
+	gs.flags = {"intro_vue": true}
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	world.dialogue.show_lines(PackedStringArray(["un", "deux"]))
+	await process_frame
+	var done := [false]
+	world.dialogue.finished.connect(func(): done[0] = true)
+	_press_enter()
+	await process_frame
+	check(world.dialogue.is_open() and world.dialogue._text.text == "deux", "Entrée : réplique suivante")
+	_press_enter()
+	await process_frame
+	check(not world.dialogue.is_open() and done[0], "Entrée : « D'accord » ferme le dialogue")
+	# Dans une série de questions.
+	var cell: Vector2i = world.gardiens.keys()[0]
+	world.open_quiz(cell)
+	await process_frame
+	var quiz: Control = world.overlay
+	_press_enter()
+	await process_frame
+	check(quiz.index == 0, "Entrée ne passe pas une question pas encore réussie")
+	quiz.solve_current()
+	_press_enter()
+	await process_frame
+	check(quiz.index == 1, "Entrée : question suivante")
+	quiz.solve_current()
+	_press_enter()
+	quiz.solve_current()
+	_press_enter()
+	await process_frame
+	check(quiz.is_showing_results(), "Entrée : « Terminer » montre les étoiles")
+	var finished := [0]
+	quiz.finished.connect(func(_b): finished[0] += 1)
+	_press_enter()
+	await process_frame
+	check(finished[0] == 1, "Entrée : « Continuer » termine la série")
+	# Dans un champ de saisie, Entrée garde son rôle.
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	world.dialogue.show_lines(PackedStringArray(["un", "deux"]))
+	var field := LineEdit.new()
+	world.ui.add_child(field)
+	field.grab_focus()
+	await process_frame
+	_press_enter()
+	await process_frame
+	check(world.dialogue._text.text == "un", "Entrée dans un champ de saisie ne fait pas « Suivant »")
+	field.queue_free()
+	world.queue_free()
+	await process_frame
+	_reset(gs)
+	_finished.append("test_enter_key")
