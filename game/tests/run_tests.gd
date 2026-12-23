@@ -43,11 +43,12 @@ func _run() -> void:
 	await test_gardien(gs)
 	await test_world_fun(gs)
 	await test_minigames(gs)
+	await test_friends(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -294,7 +295,8 @@ func test_dashboard(gs: Node) -> void:
 	var count := 0
 	for d in groups:
 		count += groups[d].size()
-	check(groups.size() == 5 and count == 29, "compétences de CM1 par matière (%d)" % count)
+	var expected := comps.values().filter(func(c): return c is Dictionary and c.get("classe", "") == "CM1").size()
+	check(groups.size() == 5 and count == expected and count > 0, "compétences de CM1 par matière (%d)" % count)
 	var rows := DashboardData.discipline_progress(comps, "CM1", gs.mastery, gs.attempts)
 	check(rows.size() == 5 and rows[0]["discipline"] == "Français", "matières dans l'ordre de la maquette")
 	for r in rows:
@@ -767,6 +769,90 @@ func test_minigames(gs: Node) -> void:
 	await process_frame
 	_reset(gs)
 	_finished.append("test_minigames")
+
+
+func test_friends(gs: Node) -> void:
+	var db: Node = root.get_node("ContentDB")
+	# Les fichiers des amis sont bien formés.
+	for world_id in ["pied_des_montagnes", "bois_d_automne"]:
+		var homes: Dictionary = db.get_map(world_id).get("amis", {})
+		check(homes.size() == 3, "trois amis dans %s" % world_id)
+		for id in homes:
+			var data: Dictionary = db.get_friend(id)
+			check(not data.is_empty() and Art.texture(data.get("image", "")) != null, "ami %s : fichier et dessin" % id)
+			for key in ["bonjour", "revoir", "merci", "tout_resolu"]:
+				check(not data.get(key, []).is_empty(), "ami %s : répliques « %s »" % [id, key])
+			for q in data.get("questions", []):
+				var where := "%s/%s" % [id, q.get("id", "?")]
+				check(db.competences.has(q.get("competence", "")), "compétence connue %s" % where)
+				check(q.get("choix", []).has(q.get("reponse", "")), "la bonne réponse est parmi les choix %s" % where)
+			for lv in ["CE2", "CM1", "CM2"]:
+				check(Quiz.pool_for(data["questions"], lv).size() >= 6, "ami %s : assez d'énigmes en %s" % [id, lv])
+	gs.flags = {"intro_vue": true}
+	gs.pages = []
+	gs.level = "CM1"
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	check(world.friends.size() == 3, "les amis sont dans le monde")
+	for f in world.friends.values():
+		check(world.is_walkable(f.home) and f.has_riddles, "l'ami %s attend avec une énigme" % f.id)
+	# Les amis se promènent, sans s'éloigner de leur maison.
+	var pic: Node2D = world.friends["pic"]
+	var moved := false
+	for i in 1500:
+		await process_frame
+		if pic.position != Iso.to_screen(pic.home):
+			moved = true
+			break
+	check(moved, "les amis se promènent")
+	check(absi(pic.cell.x - pic.home.x) <= 2 and absi(pic.cell.y - pic.home.y) <= 2, "un ami reste près de sa maison")
+	# Parler à Noisette : elle dit bonjour, puis pose deux devinettes.
+	var noisette: Node2D = world.friends["noisette"]
+	var sparks_before: int = gs.sparks()
+	world.go_to_friend("noisette")
+	check(noisette.busy, "l'ami attend le héros")
+	for i in 900:
+		await process_frame
+		if world.dialogue.is_open():
+			break
+	check(world.dialogue.is_open() and world.dialogue._speaker.text == "Noisette l'écureuil", "Noisette dit bonjour")
+	check(world.player.cell.distance_to(noisette.cell) <= 1.5, "le héros s'arrête à côté de l'ami")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	await process_frame
+	var quiz: Control = world.overlay
+	check(quiz != null and quiz.questions.size() == 2, "l'ami pose deux énigmes")
+	if quiz != null:
+		for i in quiz.questions.size():
+			quiz.choose(quiz.current()["reponse"])
+			quiz._on_next()
+		quiz._finish()
+	await process_frame
+	check(gs.sparks() == sparks_before + 4, "deux étincelles par énigme réussie du premier coup")
+	check(world.friend_progress("noisette").x == 2, "les énigmes résolues sont retenues")
+	check(world.dialogue.is_open() and world.dialogue._speaker.text == "Noisette l'écureuil", "Noisette remercie le héros")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	await process_frame
+	check(not noisette.busy, "l'ami repart se promener")
+	# Toutes les énigmes résolues : la bulle « ? » devient un cœur.
+	var data: Dictionary = db.get_friend("noisette")
+	for q in Quiz.pool_for(data["questions"], gs.level):
+		gs.mark_question_solved(Quiz.key(data["id"], q))
+	world.open_friend_quiz("noisette")
+	var quiz2: Control = world.overlay
+	for i in quiz2.questions.size():
+		quiz2.choose(quiz2.current()["reponse"])
+		quiz2._on_next()
+	quiz2._finish()
+	await process_frame
+	check(not noisette.has_riddles, "toutes les énigmes de Noisette sont résolues")
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	world.queue_free()
+	await process_frame
+	_finished.append("test_friends")
 
 
 ## La case la plus proche du héros (en nombre de pas) parmi celles qu'il peut atteindre.

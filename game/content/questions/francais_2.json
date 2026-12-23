@@ -158,6 +158,137 @@
       "reponse": "des hiboux",
       "indice": "Hibou fait partie des 7 mots en -ou qui prennent un x : bijou, caillou, chou, genou, hibou, joujou, pou.",
       "explication": "Un hibou, des hiboux."
+    },
+    {
+      "id": "f2-09",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète au futur : « Tu ___ demain. »",
+      "choix": [
+        "viendras",
+        "viens",
+        "venais",
+        "viendra"
+      ],
+      "reponse": "viendras",
+      "indice": "« Demain » et le sujet « tu ».",
+      "explication": "Au futur, venir devient « tu viendras »."
+    },
+    {
+      "id": "f2-10",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète au présent : « Nous ___ des feuilles. »",
+      "choix": [
+        "ramassons",
+        "ramassez",
+        "ramassent",
+        "ramasse"
+      ],
+      "reponse": "ramassons",
+      "indice": "Avec « nous », le verbe finit par -ons.",
+      "explication": "Nous ramassons."
+    },
+    {
+      "id": "f2-11",
+      "competence": "FR-C3-CM1-CONJ-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète à l'imparfait : « Quand j'étais petit, j'___ peur du noir. »",
+      "choix": [
+        "avais",
+        "ai",
+        "aurai",
+        "avait"
+      ],
+      "reponse": "avais",
+      "indice": "C'est du passé, et le sujet est « je ».",
+      "explication": "À l'imparfait : j'avais."
+    },
+    {
+      "id": "f2-12",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans « Le hibou dort », quel mot est un nom ?",
+      "choix": [
+        "hibou",
+        "dort",
+        "le"
+      ],
+      "reponse": "hibou",
+      "indice": "On peut dire « un hibou ».",
+      "explication": "« Hibou » est un nom ; « dort » est un verbe et « le » un déterminant."
+    },
+    {
+      "id": "f2-13",
+      "competence": "FR-C3-CM1-NAT-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Lequel de ces mots est un adjectif ?",
+      "choix": [
+        "joyeux",
+        "courir",
+        "maison",
+        "vite"
+      ],
+      "reponse": "joyeux",
+      "indice": "On peut dire « un enfant … ».",
+      "explication": "« Joyeux » décrit un nom : c'est un adjectif."
+    },
+    {
+      "id": "f2-14",
+      "competence": "FR-C3-CM1-PLUR-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le pluriel de « un journal » ?",
+      "choix": [
+        "des journaux",
+        "des journals",
+        "des journauxs",
+        "des journales"
+      ],
+      "reponse": "des journaux",
+      "indice": "Comme cheval → chevaux.",
+      "explication": "Un journal, des journaux."
+    },
+    {
+      "id": "f2-15",
+      "competence": "FR-C3-CM1-PLUR-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète avec l'adjectif bien accordé : « des feuilles ___ »",
+      "choix": [
+        "jaunes",
+        "jaune",
+        "jaunent"
+      ],
+      "reponse": "jaunes",
+      "indice": "« Feuilles » est au pluriel.",
+      "explication": "L'adjectif s'accorde avec le nom : des feuilles jaunes."
     }
   ]
 }

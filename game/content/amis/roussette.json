@@ -1,0 +1,180 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_roussette",
+  "a_verifier": true,
+  "nom": "Roussette la renarde",
+  "image": "ami_renarde",
+  "couleur": "#d35400",
+  "gardien": "Roussette la renarde",
+  "discipline": "Énigmes",
+  "accueil": "Une renarde rusée a besoin d'énigmes rusées ! Réfléchis bien, il y a parfois des pièges.",
+  "bonjour": [
+    "Bonjour {prenom} ! Je suis Roussette, la renarde la plus rusée du bois.",
+    "Sauras-tu éviter les pièges de mes énigmes ?"
+  ],
+  "revoir": [
+    "Ah, {prenom} ! Tu as déjoué tous mes pièges.",
+    "On recommence ? Je ne te laisserai pas gagner si facilement !"
+  ],
+  "merci": [
+    "Bien vu, {prenom} ! Tu es aussi rusé qu'un renard.",
+    "J'ai encore des pièges en réserve, reviens !"
+  ],
+  "tout_resolu": [
+    "Tu as déjoué toutes mes ruses, {prenom} ! Chapeau !",
+    "Tu es le plus malin du Bois d'Automne."
+  ],
+  "questions": [
+    {
+      "id": "ro-01",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Léo est plus grand que Zoé. Zoé est plus grande que Tim. Qui est le plus petit ?",
+      "choix": [
+        "Tim",
+        "Zoé",
+        "Léo",
+        "on ne peut pas savoir"
+      ],
+      "reponse": "Tim",
+      "indice": "Range-les du plus grand au plus petit.",
+      "explication": "Léo > Zoé > Tim : Tim est le plus petit."
+    },
+    {
+      "id": "ro-02",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Si aujourd'hui est mardi, quel jour serons-nous après-demain ?",
+      "choix": [
+        "jeudi",
+        "mercredi",
+        "vendredi",
+        "lundi"
+      ],
+      "reponse": "jeudi",
+      "indice": "Demain, puis encore un jour.",
+      "explication": "Demain : mercredi. Après-demain : jeudi."
+    },
+    {
+      "id": "ro-03",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Un fermier a 5 poules. Toutes sauf 2 s'envolent. Combien en reste-t-il ?",
+      "choix": [
+        "2",
+        "3",
+        "5",
+        "0"
+      ],
+      "reponse": "2",
+      "indice": "« Toutes sauf 2 » : lesquelles ne s'envolent pas ?",
+      "explication": "Toutes s'envolent sauf 2 : il en reste 2. Attention au piège !"
+    },
+    {
+      "id": "ro-04",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de mois de l'année ont 28 jours ?",
+      "choix": [
+        "12",
+        "1",
+        "2",
+        "6"
+      ],
+      "reponse": "12",
+      "indice": "Février en a 28 ou 29… mais est-ce que les autres mois ont un 28e jour ?",
+      "explication": "Tous les mois ont au moins 28 jours : les 12 !"
+    },
+    {
+      "id": "ro-05",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans un panier, il y a 6 champignons. Tu en prends 4. Combien en as-tu ?",
+      "choix": [
+        "4",
+        "2",
+        "6",
+        "10"
+      ],
+      "reponse": "4",
+      "indice": "La question est : combien en as-TU ?",
+      "explication": "Tu en as pris 4 : tu en as 4. Il en reste 2 dans le panier."
+    },
+    {
+      "id": "ro-06",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Un œuf cuit en 4 minutes. Combien de minutes faut-il pour cuire 2 œufs en même temps, dans la même casserole ?",
+      "choix": [
+        "4",
+        "8",
+        "2",
+        "6"
+      ],
+      "reponse": "4",
+      "indice": "Ils cuisent ensemble, pas l'un après l'autre.",
+      "explication": "Les deux œufs cuisent en même temps : 4 minutes suffisent."
+    },
+    {
+      "id": "ro-07",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Roussette a 10 ans. Son petit frère a la moitié de son âge. Quand Roussette aura 20 ans, quel âge aura son frère ?",
+      "choix": [
+        "15",
+        "10",
+        "5",
+        "20"
+      ],
+      "reponse": "15",
+      "indice": "Aujourd'hui, le frère a 5 ans. Combien d'années de différence ?",
+      "explication": "Il a 5 ans de moins qu'elle, toujours : 20 − 5 = 15 ans."
+    },
+    {
+      "id": "ro-08",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quatre renardeaux ont chacun 2 oreilles. Combien d'oreilles en tout ?",
+      "choix": [
+        "8",
+        "6",
+        "4",
+        "10"
+      ],
+      "reponse": "8",
+      "indice": "Compte de 2 en 2.",
+      "explication": "4 × 2 = 8 oreilles."
+    }
+  ]
+}

@@ -22,6 +22,8 @@ const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 const Arcade := preload("res://scripts/minigames/arcade.gd")
 
 const FIRST_WORLD := "pied_des_montagnes"
+const FRIEND_SERIES := 2
+const FriendScript := preload("res://scripts/world/friend.gd")
 
 ## Émis quand l'enfant passe au monde suivant (le coffre ouvert) : main.gd charge la carte.
 signal next_world(world_id: String)
@@ -44,6 +46,7 @@ var hud: Control
 var ui: CanvasLayer
 var dialogue: Control
 var overlay: Control                ## énigme ou écran parent ouvert
+var friends: Dictionary = {}       ## identifiant -> ami (friend.gd)
 var _pending := ""                  ## action à faire en arrivant ("puzzle", "chest", "gardien:x,y"…)
 var _input_this_frame := false
 
@@ -145,6 +148,118 @@ func _build_world() -> void:
 	plume.target = player
 	entities.add_child(plume)
 	_add_butterflies()
+	_add_friends()
+
+
+## Les amis du monde (« amis » dans la carte : identifiant -> case de leur maison).
+func _add_friends() -> void:
+	var homes: Dictionary = map.get("amis", {})
+	for id in homes:
+		var data := ContentDB.get_friend(id)
+		if data.is_empty():
+			continue
+		var f := Node2D.new()
+		f.set_script(FriendScript)
+		f.id = id
+		f.image = data.get("image", "ami_ecureuil")
+		f.home = Vector2i(int(homes[id][0]), int(homes[id][1]))
+		f.world = self
+		f.has_riddles = friend_progress(id).x < friend_progress(id).y
+		entities.add_child(f)
+		friends[id] = f
+
+
+## Énigmes d'un ami résolues / à résoudre pour le niveau de l'enfant.
+func friend_progress(id: String) -> Vector2i:
+	var data := ContentDB.get_friend(id)
+	var pool: Array = Quiz.pool_for(data.get("questions", []), GameState.level)
+	var solved := pool.filter(func(q): return GameState.is_question_solved(Quiz.key(data.get("id", id), q))).size()
+	return Vector2i(solved, pool.size())
+
+
+## Aller parler à un ami : le héros s'arrête à côté de lui.
+func go_to_friend(id: String) -> void:
+	var f: Node2D = friends.get(id)
+	if f == null:
+		return
+	_release_friends()
+	f.busy = true
+	var path := path_to(f.cell)
+	if path.size() > 1:
+		path.pop_back()
+	if path.is_empty():
+		f.busy = false
+		return
+	_pending = "ami:" + id
+	player.follow(path)
+
+
+## Les amis qui attendaient le héros reprennent leur promenade.
+func _release_friends() -> void:
+	if overlay != null or dialogue.is_open():
+		return
+	for f in friends.values():
+		f.busy = false
+
+
+func talk_to_friend(id: String) -> void:
+	var f: Node2D = friends.get(id)
+	if f == null:
+		return
+	var data := ContentDB.get_friend(id)
+	f.busy = true
+	f.look_at_cell(player.cell)
+	f.hop()
+	if absf(f.position.x - player.position.x) > 1.0:
+		player.facing = signf(f.position.x - player.position.x)
+	Sons.play("clic")
+	var p := friend_progress(id)
+	var key := "bonjour" if p.x < p.y else "revoir"
+	dialogue.show_lines(_friend_lines(data, key), data.get("nom", "Un ami"))
+	await dialogue.finished
+	open_friend_quiz(id)
+
+
+## Un ami pose 2 énigmes à la fois (d'abord celles pas encore résolues).
+func open_friend_quiz(id: String) -> void:
+	var quiz := Control.new()
+	quiz.set_script(Quiz)
+	ui.add_child(quiz)
+	quiz.setup(ContentDB.get_friend(id), GameState.level, null, FRIEND_SERIES)
+	quiz.finished.connect(func(_bank): _on_friend_quiz_finished(id))
+	quiz.closed.connect(_on_friend_quiz_closed.bind(id))
+	overlay = quiz
+
+
+func _on_friend_quiz_closed(id: String) -> void:
+	_close_overlay()
+	if friends.has(id):
+		friends[id].busy = false
+
+
+func _on_friend_quiz_finished(id: String) -> void:
+	var earned: int = overlay.stars if overlay and overlay.get_script() == Quiz else 0
+	_close_overlay()
+	var data := ContentDB.get_friend(id)
+	var f: Node2D = friends[id]
+	var p := friend_progress(id)
+	f.has_riddles = p.x < p.y
+	f.hop()
+	var lines := _friend_lines(data, "merci" if p.x < p.y else "tout_resolu")
+	# Les énigmes des amis rapportent double : 2 étincelles par bonne réponse du premier coup.
+	if earned > 0:
+		award_sparks(earned * 2, lines, data.get("nom", "Un ami"))
+	else:
+		dialogue.show_lines(lines, data.get("nom", "Un ami"))
+	await dialogue.finished
+	f.busy = false
+
+
+func _friend_lines(data: Dictionary, key: String) -> PackedStringArray:
+	var lines := PackedStringArray()
+	for line in data.get(key, []):
+		lines.append(String(line).format({"prenom": GameState.child_name}))
+	return lines
 
 
 ## Quelques papillons au-dessus des fleurs (au plus un par massif, six en tout).
@@ -285,7 +400,7 @@ func _process(delta: float) -> void:
 		var target: Vector2i = player.cell + ARROWS[a]
 		if is_walkable(target) or Input.is_action_just_pressed(a):
 			_input_this_frame = true
-			_on_cell_tapped(target)
+			_on_cell_tapped(target, Input.is_action_just_pressed(a))
 		break
 
 
@@ -297,13 +412,25 @@ func _on_tap(point: Vector2) -> void:
 	if plume.hit(point):
 		talk("aide_apres_pont" if GameState.has_flag(wflag("pont_repare")) else "aide_avant_pont")
 		return
+	for f in friends.values():
+		if f.hit(point):
+			go_to_friend(f.id)
+			return
 	if player.hit(point) and not player.is_moving():
 		change_hat()
 		return
 	_on_cell_tapped(Iso.to_cell(point))
 
 
-func _on_cell_tapped(cell: Vector2i) -> void:
+## Toucher une case : y aller, et agir en arrivant (énigme, coffre, gardien, ami…).
+## `interact` est faux quand on garde une flèche enfoncée (on passe sans s'arrêter).
+func _on_cell_tapped(cell: Vector2i, interact := true) -> void:
+	_release_friends()
+	if interact:
+		for f in friends.values():
+			if f.cell == cell:
+				go_to_friend(f.id)
+				return
 	var ch := cell_char(cell)
 	_pending = ""
 	match ch:
@@ -339,6 +466,8 @@ func _on_arrived(cell: Vector2i) -> void:
 			_on_chest()
 		"stone":
 			_show_fiche(map.get("fiche_pierre", ""))
+		_ when action.begins_with("ami:"):
+			talk_to_friend(action.get_slice(":", 1))
 		_ when action.begins_with("gardien:"):
 			open_quiz(_cell_of(action))
 		_ when action.begins_with("buisson:"):
@@ -390,7 +519,7 @@ func collect_spark(cell: Vector2i) -> void:
 
 
 ## Ajoute des étincelles ; un nouveau chapeau est annoncé par Plume.
-func award_sparks(count: int, extra_lines := PackedStringArray()) -> void:
+func award_sparks(count: int, extra_lines := PackedStringArray(), speaker := "Plume") -> void:
 	var unlocked: Array = GameState.add_sparks(count)
 	hud.bump_sparks()
 	var lines := extra_lines
@@ -403,7 +532,7 @@ func award_sparks(count: int, extra_lines := PackedStringArray()) -> void:
 		Sons.play("recompense")
 		Effects.spawn(entities, player.position + Vector2(0, -70), "confetti", 30)
 	if not lines.is_empty():
-		dialogue.show_lines(lines)
+		dialogue.show_lines(lines, speaker)
 
 
 ## Toucher le héros : il change de chapeau (parmi ceux débloqués).

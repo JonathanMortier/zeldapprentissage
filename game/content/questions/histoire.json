@@ -157,6 +157,139 @@
       "reponse": "le XVIIIe siècle",
       "indice": "Les années 1701 à 1800 forment le XVIIIe siècle.",
       "explication": "1789 est entre 1701 et 1800 : c'est le XVIIIe siècle (le 18e)."
+    },
+    {
+      "id": "hi-09",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que voit-on peint sur les murs de la grotte de Lascaux, à la Préhistoire ?",
+      "choix": [
+        "des animaux",
+        "des voitures",
+        "des châteaux",
+        "des lettres"
+      ],
+      "reponse": "des animaux",
+      "indice": "Les hommes de la Préhistoire chassaient ces êtres vivants.",
+      "explication": "À Lascaux, on voit des chevaux, des taureaux, des cerfs… peints il y a environ 20 000 ans."
+    },
+    {
+      "id": "hi-10",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Qui a construit en Gaule des villes avec des arènes, des thermes et des aqueducs ?",
+      "choix": [
+        "les Romains",
+        "les Vikings",
+        "les Gaulois",
+        "les Égyptiens"
+      ],
+      "reponse": "les Romains",
+      "indice": "Ils ont conquis la Gaule avec Jules César.",
+      "explication": "Après la conquête, les Romains construisent des villes, comme les arènes de Nîmes ou le pont du Gard."
+    },
+    {
+      "id": "hi-11",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel monument de Paris a été construit pour l'Exposition universelle de 1889 ?",
+      "choix": [
+        "la tour Eiffel",
+        "l'Arc de triomphe",
+        "Notre-Dame",
+        "le Louvre"
+      ],
+      "reponse": "la tour Eiffel",
+      "indice": "C'est une grande tour en fer.",
+      "explication": "La tour Eiffel a été construite par l'entreprise de Gustave Eiffel pour 1889."
+    },
+    {
+      "id": "hi-12",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans quel château le roi Louis XIV s'est-il installé avec sa cour ?",
+      "choix": [
+        "le château de Versailles",
+        "la tour Eiffel",
+        "le Mont-Saint-Michel",
+        "le palais de l'Élysée"
+      ],
+      "reponse": "le château de Versailles",
+      "indice": "C'est un immense château près de Paris, avec une galerie des Glaces.",
+      "explication": "Louis XIV a fait agrandir Versailles et s'y est installé en 1682."
+    },
+    {
+      "id": "hi-13",
+      "competence": "HG-C3-CM1-HIST-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que fête-t-on en France le 14 juillet ?",
+      "choix": [
+        "la fête nationale",
+        "Noël",
+        "le Nouvel An",
+        "la fête des Mères"
+      ],
+      "reponse": "la fête nationale",
+      "indice": "Il y a un défilé et des feux d'artifice.",
+      "explication": "Le 14 juillet est la fête nationale. Il rappelle la prise de la Bastille en 1789."
+    },
+    {
+      "id": "hi-14",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien d'années y a-t-il dans un millénaire ?",
+      "choix": [
+        "1 000",
+        "100",
+        "10",
+        "10 000"
+      ],
+      "reponse": "1 000",
+      "indice": "« Mille »…",
+      "explication": "Un millénaire = 1 000 ans = 10 siècles."
+    },
+    {
+      "id": "hi-15",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle période de l'histoire vient en premier ?",
+      "choix": [
+        "la Préhistoire",
+        "l'Antiquité",
+        "le Moyen Âge",
+        "l'époque contemporaine"
+      ],
+      "reponse": "la Préhistoire",
+      "indice": "C'est avant l'invention de l'écriture.",
+      "explication": "Ordre : Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine."
     }
   ]
 }

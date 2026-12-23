@@ -10,6 +10,8 @@ const FEET := {
 	"coffre": Vector2(56, 92), "coffre_ouvert": Vector2(56, 108), "stele": Vector2(48, 124),
 	"colonne": Vector2(48, 128), "socle": Vector2(62, 40), "heros": Vector2(50, 118),
 	"plume": Vector2(56, 60),
+	"ami_ecureuil": Vector2(60, 112), "ami_herisson": Vector2(60, 88), "ami_grenouille": Vector2(60, 88),
+	"ami_renarde": Vector2(58, 118), "ami_tortue": Vector2(60, 84), "ami_lapin": Vector2(56, 128),
 	"chapeau_pointu": Vector2(50, 70), "chapeau_casquette": Vector2(50, 68), "chapeau_fleurs": Vector2(50, 66),
 	"chapeau_magicien": Vector2(50, 68), "chapeau_couronne": Vector2(50, 70),
 }

@@ -271,5 +271,21 @@
     "domaine": "Le vivant",
     "intitule": "Connaître le fonctionnement du corps humain et les règles de santé",
     "idee_hors_ecran": "Écouter son cœur après avoir couru, compter les battements avant et après."
+  },
+  "FR-C3-CM1-JEUX-08": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Français",
+    "domaine": "Vocabulaire",
+    "intitule": "Jouer avec les mots : devinettes, charades, mots cachés, rimes",
+    "idee_hors_ecran": "Inventer une devinette ou une charade chacun à table, et faire deviner les autres."
+  },
+  "MATH-C3-CM1-LOGIQUE-09": {
+    "cycle": 3,
+    "classe": "CM1",
+    "discipline": "Mathématiques",
+    "domaine": "Nombres et calcul",
+    "intitule": "Raisonner : suites logiques et petits problèmes à étapes",
+    "idee_hors_ecran": "Inventer une suite (2, 4, 6…) et la faire continuer, ou poser un petit problème piège en voiture."
   }
 }

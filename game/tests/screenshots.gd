@@ -151,6 +151,21 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	await _shot("4i_bois_pont")
+	var pomme: Node2D = world2.friends["pomme"]
+	world2.player.place_at(_walkable_near(world2, pomme.home + Vector2i(1, 1)))
+	for i in 40:
+		await process_frame
+	await _shot("4j_amis_bois")
+	world2.talk_to_friend("pomme")
+	for i in 10:
+		await process_frame
+	await _shot("4k_ami_parle")
+	while world2.dialogue.is_open():
+		world2.dialogue._advance()
+	for i in 5:
+		await process_frame
+	await _shot("4l_ami_enigme")
+	world2._close_overlay()
 	world2.queue_free()
 
 	# Tableau de bord parents avec un historique de démonstration.

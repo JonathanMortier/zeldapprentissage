@@ -1,0 +1,181 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_noisette",
+  "a_verifier": true,
+  "nom": "Noisette l'écureuil",
+  "image": "ami_ecureuil",
+  "couleur": "#c96a24",
+  "gardien": "Noisette l'écureuil",
+  "discipline": "Énigmes",
+  "accueil": "J'adore les devinettes ! Écoute bien et trouve qui je suis.",
+  "bonjour": [
+    "Coucou {prenom} ! Moi, c'est Noisette.",
+    "Je cache des noisettes… et des devinettes ! Tu veux essayer ?"
+  ],
+  "revoir": [
+    "Re-coucou {prenom} ! Tu as trouvé toutes mes devinettes.",
+    "On en refait deux pour le plaisir ?"
+  ],
+  "merci": [
+    "Bravo, {prenom} ! Tu es plus malin qu'un écureuil.",
+    "Reviens me voir : j'ai encore d'autres devinettes !"
+  ],
+  "tout_resolu": [
+    "Incroyable, {prenom} ! Tu as trouvé toutes mes devinettes.",
+    "Tu es mon champion des devinettes !"
+  ],
+  "questions": [
+    {
+      "id": "no-01",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "J'ai des aiguilles mais je ne pique pas, et je tourne toute la journée. Qui suis-je ?",
+      "choix": [
+        "une horloge",
+        "un hérisson",
+        "un sapin",
+        "une couturière"
+      ],
+      "reponse": "une horloge",
+      "indice": "Mes aiguilles montrent quelque chose…",
+      "explication": "L'horloge a des aiguilles qui tournent pour montrer l'heure."
+    },
+    {
+      "id": "no-02",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je suis plein de trous, et pourtant je retiens l'eau. Qui suis-je ?",
+      "choix": [
+        "une éponge",
+        "une passoire",
+        "un seau",
+        "un verre"
+      ],
+      "reponse": "une éponge",
+      "indice": "On m'utilise pour faire la vaisselle.",
+      "explication": "L'éponge est pleine de petits trous qui gardent l'eau à l'intérieur."
+    },
+    {
+      "id": "no-03",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je monte et je descends, mais je ne bouge jamais. Qui suis-je ?",
+      "choix": [
+        "un escalier",
+        "un ascenseur",
+        "un ballon",
+        "un oiseau"
+      ],
+      "reponse": "un escalier",
+      "indice": "Toi, tu bouges quand tu m'utilises… mais pas moi.",
+      "explication": "L'escalier permet de monter et descendre, mais il reste toujours à sa place."
+    },
+    {
+      "id": "no-04",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "J'ai des dents, mais je ne mange jamais. Qui suis-je ?",
+      "choix": [
+        "un peigne",
+        "un requin",
+        "un bébé",
+        "une souris"
+      ],
+      "reponse": "un peigne",
+      "indice": "On me passe dans les cheveux.",
+      "explication": "Le peigne a des dents pour démêler les cheveux."
+    },
+    {
+      "id": "no-05",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Plus je sèche, plus je suis mouillée. Qui suis-je ?",
+      "choix": [
+        "une serviette",
+        "une éponge",
+        "une chaussette",
+        "une flaque"
+      ],
+      "reponse": "une serviette",
+      "indice": "On m'utilise en sortant du bain.",
+      "explication": "La serviette sèche ton corps… et devient mouillée."
+    },
+    {
+      "id": "no-06",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "J'ai un lit mais je ne dors jamais, et une embouchure mais je ne parle pas. Qui suis-je ?",
+      "choix": [
+        "une rivière",
+        "une montagne",
+        "une maison",
+        "une trompette"
+      ],
+      "reponse": "une rivière",
+      "indice": "Il y en a une sur l'île, sous le pont.",
+      "explication": "Le lit d'une rivière est l'endroit où coule son eau, et l'embouchure est l'endroit où elle se jette dans la mer."
+    },
+    {
+      "id": "no-07",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je commence la nuit et je finis le matin. Qui suis-je ?",
+      "choix": [
+        "la lettre N",
+        "la lune",
+        "une étoile",
+        "un rêve"
+      ],
+      "reponse": "la lettre N",
+      "indice": "Regarde les mots « nuit » et « matin » lettre par lettre.",
+      "explication": "« Nuit » commence par N, et « matin » finit par N !"
+    },
+    {
+      "id": "no-08",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quand on prononce mon nom, je disparais. Qui suis-je ?",
+      "choix": [
+        "le silence",
+        "le vent",
+        "la nuit",
+        "un fantôme"
+      ],
+      "reponse": "le silence",
+      "indice": "Chut… il ne faut faire aucun bruit.",
+      "explication": "Dès qu'on dit « silence », on fait du bruit : le silence disparaît !"
+    }
+  ]
+}

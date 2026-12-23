@@ -20,12 +20,14 @@ WORLDS = {
         "peninsula": -0.75, "hub": (30, 21),
         "places": {"P": (10, 20), "1": (11, 11), "2": (12, 30), "3": (32, 9), "4": (45, 15),
                    "5": (34, 25), "6": (31, 33), "C": (47, 8), "M": (29, 18)},
+        "amis": {"noisette": (14, 24), "pic": (40, 12), "coa": (35, 29)},
     },
     "bois_d_automne": {
         "seed": 23, "river": 33, "lake": (16, 26), "bridge_row": 19, "start": "est",
         "peninsula": 2.35, "hub": (24, 19),
         "places": {"P": (45, 20), "1": (45, 11), "2": (43, 30), "3": (25, 9), "4": (12, 13),
                    "5": (23, 23), "6": (26, 33), "C": (8, 32), "M": (28, 15)},
+        "amis": {"roussette": (47, 26), "pomme": (21, 28), "lilou": (15, 19)},
     },
 }
 WORLD = sys.argv[1] if len(sys.argv) > 1 else "pied_des_montagnes"
@@ -232,9 +234,26 @@ for (x, y) in sparks:
     if (x, y) not in after:
         g[y][x] = "."
 
+# --- 9. Les amis : une maison sur l'herbe, dans un coin dégagé (ils s'y promènent) ---------
+def open_spot(x, y):
+    best = None
+    for yy in range(H):
+        for xx in range(W):
+            if g[yy][xx] != "." or (xx, yy) not in after or near(xx, yy, "PLB123456CM", 2):
+                continue
+            room = sum(g[yy + dy][xx + dx] in ".sf*p" for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+            if room < 7:
+                continue
+            d = (xx - x) ** 2 + (yy - y) ** 2
+            if best is None or d < best[0]:
+                best = (d, xx, yy)
+    return [best[1], best[2]]
+amis = {k: open_spot(*v) for k, v in CFG.get("amis", {}).items()}
+
 data = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else \
     json.load(open(OUT.replace(WORLD, "pied_des_montagnes"), encoding="utf-8"))
 data["lignes"] = ["".join(r) for r in g]
+data["amis"] = amis
 legend = data["legende"]
 legend["o"] = "mer (bloque le passage)"
 legend["p"] = "plage"

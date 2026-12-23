@@ -212,6 +212,157 @@
       "reponse": "100",
       "indice": "Pense aux pièces : 4 pièces de 25 centimes.",
       "explication": "25 × 4 = 100 (4 fois 25 centimes font 1 euro)."
+    },
+    {
+      "id": "ma-12",
+      "competence": "MATH-C3-CM1-MULT-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien font 9 × 4 ?",
+      "choix": [
+        "36",
+        "32",
+        "45",
+        "27"
+      ],
+      "reponse": "36",
+      "indice": "9 × 4, c'est 9 + 9 + 9 + 9.",
+      "explication": "9 × 4 = 36."
+    },
+    {
+      "id": "ma-13",
+      "competence": "MATH-C3-CM1-MULT-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien font 8 × 8 ?",
+      "choix": [
+        "64",
+        "56",
+        "72",
+        "48"
+      ],
+      "reponse": "64",
+      "indice": "8 × 4 = 32, et 8 × 8, c'est le double.",
+      "explication": "8 × 8 = 64."
+    },
+    {
+      "id": "ma-14",
+      "competence": "MATH-C3-CM1-CALC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien font 48 + 37 ?",
+      "choix": [
+        "85",
+        "75",
+        "81",
+        "95"
+      ],
+      "reponse": "85",
+      "indice": "48 + 30 = 78, puis ajoute 7.",
+      "explication": "48 + 37 = 85."
+    },
+    {
+      "id": "ma-15",
+      "competence": "MATH-C3-CM1-CALC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien font 1 000 − 250 ?",
+      "choix": [
+        "750",
+        "850",
+        "650",
+        "1 250"
+      ],
+      "reponse": "750",
+      "indice": "Combien faut-il ajouter à 250 pour arriver à 1 000 ?",
+      "explication": "1 000 − 250 = 750."
+    },
+    {
+      "id": "ma-16",
+      "competence": "MATH-C3-CM1-FRAC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Un gâteau est coupé en 8 parts égales. Tu en manges 3. Quelle fraction du gâteau as-tu mangée ?",
+      "choix": [
+        "3/8",
+        "5/8",
+        "3/5",
+        "8/3"
+      ],
+      "reponse": "3/8",
+      "indice": "Le gâteau entier fait 8 parts : c'est le nombre du bas.",
+      "explication": "Tu as mangé 3 parts sur 8 : 3/8."
+    },
+    {
+      "id": "ma-17",
+      "competence": "MATH-C3-CM1-DUREE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de secondes y a-t-il dans une minute ?",
+      "choix": [
+        "60",
+        "100",
+        "30",
+        "24"
+      ],
+      "reponse": "60",
+      "indice": "C'est le même nombre que les minutes dans une heure.",
+      "explication": "1 minute = 60 secondes."
+    },
+    {
+      "id": "ma-18",
+      "competence": "MATH-C3-CM1-DUREE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Il est 8 h 50. Le bus passe dans 20 minutes. À quelle heure passe-t-il ?",
+      "choix": [
+        "9 h 10",
+        "8 h 70",
+        "9 h 20",
+        "8 h 30"
+      ],
+      "reponse": "9 h 10",
+      "indice": "Dans 10 minutes, il sera 9 h pile.",
+      "explication": "8 h 50 + 10 min = 9 h, puis + 10 min = 9 h 10."
+    },
+    {
+      "id": "ma-19",
+      "competence": "MATH-C3-CM1-SYM-05",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien d'axes de symétrie a un carré ?",
+      "choix": [
+        "4",
+        "2",
+        "1",
+        "8"
+      ],
+      "reponse": "4",
+      "indice": "Pense aux deux diagonales, et aux deux plis par le milieu des côtés.",
+      "explication": "Le carré a 4 axes : 2 qui passent par le milieu des côtés et 2 diagonales."
     }
   ]
 }

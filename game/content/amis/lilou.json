@@ -1,0 +1,181 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_lilou",
+  "a_verifier": true,
+  "nom": "Lilou le lapin",
+  "image": "ami_lapin",
+  "couleur": "#b06d8c",
+  "gardien": "Lilou le lapin",
+  "discipline": "Énigmes",
+  "accueil": "Hop hop ! Devinettes et jeux de mots, c'est parti !",
+  "bonjour": [
+    "Salut {prenom} ! Je suis Lilou, le lapin qui saute partout.",
+    "J'ai des devinettes plein les oreilles. On joue ?"
+  ],
+  "revoir": [
+    "Hop ! {prenom}, tu as trouvé toutes mes devinettes.",
+    "On en refait deux ? Hop hop !"
+  ],
+  "merci": [
+    "Super, {prenom} ! Tu mérites une carotte d'or.",
+    "Reviens me voir, j'en ai d'autres !"
+  ],
+  "tout_resolu": [
+    "Toutes mes devinettes sont trouvées ! Hop hop hourra, {prenom} !",
+    "Tu es le meilleur ami des lapins."
+  ],
+  "questions": [
+    {
+      "id": "li-01",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je suis orange, les lapins m'adorent, et je pousse sous la terre. Qui suis-je ?",
+      "choix": [
+        "la carotte",
+        "la citrouille",
+        "l'orange",
+        "l'abricot"
+      ],
+      "reponse": "la carotte",
+      "indice": "Je suis un légume long et pointu.",
+      "explication": "La carotte est une racine orange qui pousse sous la terre."
+    },
+    {
+      "id": "li-02",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot est l'intrus : lundi, mardi, janvier, jeudi ?",
+      "choix": [
+        "janvier",
+        "lundi",
+        "mardi",
+        "jeudi"
+      ],
+      "reponse": "janvier",
+      "indice": "Trois de ces mots sont des jours.",
+      "explication": "Janvier est un mois ; les autres sont des jours de la semaine."
+    },
+    {
+      "id": "li-03",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "J'ai des feuilles, mais je ne suis pas un arbre. On me lit. Qui suis-je ?",
+      "choix": [
+        "un livre",
+        "une salade",
+        "un sapin",
+        "une fleur"
+      ],
+      "reponse": "un livre",
+      "indice": "On tourne mes pages.",
+      "explication": "Les pages d'un livre s'appellent aussi des feuilles."
+    },
+    {
+      "id": "li-04",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot se cache dans CHAPEAU ?",
+      "choix": [
+        "peau",
+        "pull",
+        "lapin",
+        "chou"
+      ],
+      "reponse": "peau",
+      "indice": "Regarde la fin du mot.",
+      "explication": "CHA-PEAU : la peau se cache dans le chapeau."
+    },
+    {
+      "id": "li-05",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Avec les lettres de ROSE, on peut écrire un autre mot. Lequel ?",
+      "choix": [
+        "oser",
+        "rase",
+        "sort",
+        "ours"
+      ],
+      "reponse": "oser",
+      "indice": "Il faut utiliser R, O, S, E, et rien d'autre.",
+      "explication": "ROSE et OSER ont exactement les mêmes lettres."
+    },
+    {
+      "id": "li-06",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Plus il y en a, moins on voit. Qu'est-ce que c'est ?",
+      "choix": [
+        "le noir",
+        "la lumière",
+        "les lunettes",
+        "le soleil"
+      ],
+      "reponse": "le noir",
+      "indice": "Pense à ta chambre quand on éteint la lampe.",
+      "explication": "Plus il fait noir, moins on voit."
+    },
+    {
+      "id": "li-07",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le petit du lapin ?",
+      "choix": [
+        "le lapereau",
+        "le lapinou",
+        "le chaton",
+        "le faon"
+      ],
+      "reponse": "le lapereau",
+      "indice": "Le mot commence comme « lapin ».",
+      "explication": "Le petit du lapin est le lapereau. Le faon est le petit du cerf."
+    },
+    {
+      "id": "li-08",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Je suis blanche, je tombe du ciel en hiver et je fonds au soleil. Qui suis-je ?",
+      "choix": [
+        "la neige",
+        "la pluie",
+        "la grêle",
+        "le nuage"
+      ],
+      "reponse": "la neige",
+      "indice": "On fait des bonshommes avec moi.",
+      "explication": "La neige tombe en flocons et fond quand il fait plus chaud."
+    }
+  ]
+}

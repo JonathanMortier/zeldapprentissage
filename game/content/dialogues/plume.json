@@ -4,11 +4,13 @@
     "L'Oubli a déchiré le Grand Livre du savoir, et ses pages se sont envolées sur l'archipel.",
     "Six gardiens du savoir protègent les pages. Réussis toutes leurs questions pour remplir leurs cristaux : alors le coffre s'ouvrira et te mènera au monde suivant !",
     "Ramasse aussi les étincelles dorées : il y en a partout, et même cachées dans les buissons. Touche un buisson pour le couper.",
+    "Des amis se promènent aussi sur l'île : Noisette l'écureuil, Pic le hérisson et Coâ la grenouille. Touche-les, ils adorent les énigmes !",
     "Avec assez d'étincelles, tu gagneras des chapeaux. Touche le sol pour te déplacer, et touche-moi si tu as besoin d'aide !"
   ],
   "aide_avant_pont": [
     "Le pont s'ouvre avec le pont à poids, sur le socle juste devant la rivière.",
-    "Les gardiens des Nombres et des Mots t'attendent aussi de ce côté-ci. Chaque bonne réponse du premier coup te donne une étincelle !"
+    "Les gardiens des Nombres et des Mots t'attendent aussi de ce côté-ci. Chaque bonne réponse du premier coup te donne une étincelle !",
+    "Noisette l'écureuil se promène près du départ : va lui dire bonjour, elle a des devinettes pour toi."
   ],
   "aide_apres_pont": [
     "Le pont est réparé ! De l'autre côté, quatre gardiens t'attendent : Langues, Temps, Cartes et Nature.",

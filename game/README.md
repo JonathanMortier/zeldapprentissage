@@ -55,6 +55,18 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    parents, **Essayer les mini-jeux** ouvre les trois jeux, même ceux pas encore débloqués.
    L'ordre de déblocage se règle dans `content/minijeux.json`.
 
+5f. **Les amis** : dans chaque monde, trois amis se promènent autour de leur maison (sur l'île :
+   Noisette l'écureuil, Pic le hérisson, Coâ la grenouille ; dans le Bois d'Automne : Roussette la
+   renarde, Pomme la tortue, Lilou le lapin). Une bulle « ? » au-dessus d'eux signale qu'ils ont
+   encore des énigmes ; on les touche pour leur parler. Chacun pose 2 énigmes à la fois
+   (devinettes, charades, suites logiques, problèmes pièges) qui rapportent 2 étincelles par
+   bonne réponse du premier coup. Quand toutes sont résolues, la bulle devient un cœur. Les
+   énigmes des amis ne comptent pas pour terminer le monde. Elles sont dans `content/amis/`
+   (même format que les questions, avec les répliques de l'ami), et leur maison est dans
+   « amis » du fichier de carte.
+
+   ![Pomme la tortue propose une énigme](../docs/captures/prototype_ami.png)
+
 5e. **Le coffre et le monde suivant** : le coffre de chaque monde est fermé par un cadenas
    tant que les six cristaux ne brillent pas en or. Une fois ouvert, il donne une page du Grand
    Livre et emmène l'enfant dans le monde suivant : après l'île, **le Bois d'Automne**, avec
@@ -101,7 +113,8 @@ game/
     puzzles/               réglages des énigmes par niveau, textes des indices
     dialogues/plume.json   répliques de Plume
     culture/fiches.json    fiches culturelles
-    questions/             questions des gardiens, un fichier par matière
+    questions/             questions des gardiens, un fichier par matière et par monde (environ 15 par niveau)
+    amis/                  les amis et leurs énigmes
     maps/                  cartes dessinées avec des lettres (voir la légende dans le fichier)
   assets/sons/           bruitages et musique (fabriqués par tools/generer_sons.py)
   assets/images/         dessins du décor et des personnages (SVG : arbres, héros, chapeaux…)

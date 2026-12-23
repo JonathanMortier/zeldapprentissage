@@ -169,6 +169,154 @@
       "reponse": "Tom",
       "indice": "Relis la première phrase.",
       "explication": "C'est Tom qui a oublié son goûter ; Inès partage le sien."
+    },
+    {
+      "id": "fr-10",
+      "competence": "FR-C3-CM1-ACC-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Nous ___ nos devoirs. »",
+      "choix": [
+        "finissons",
+        "finissez",
+        "finissent",
+        "finis"
+      ],
+      "reponse": "finissons",
+      "indice": "Le sujet est « nous ».",
+      "explication": "Avec « nous », le verbe finir devient « finissons »."
+    },
+    {
+      "id": "fr-11",
+      "competence": "FR-C3-CM1-ACC-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Mes amis ___ au parc. »",
+      "choix": [
+        "vont",
+        "va",
+        "allons",
+        "vas"
+      ],
+      "reponse": "vont",
+      "indice": "« Mes amis » peut être remplacé par « ils ».",
+      "explication": "Ils vont : mes amis vont au parc."
+    },
+    {
+      "id": "fr-12",
+      "competence": "FR-C3-CM1-HOMO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Mon frère ___ malade. »",
+      "choix": [
+        "est",
+        "et"
+      ],
+      "reponse": "est",
+      "indice": "Remplace par « était » : est-ce que la phrase marche ?",
+      "explication": "« Mon frère était malade » marche : on écrit « est », le verbe être."
+    },
+    {
+      "id": "fr-13",
+      "competence": "FR-C3-CM1-HOMO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Complète : « Ils ___ partis en vacances. »",
+      "choix": [
+        "sont",
+        "son"
+      ],
+      "reponse": "sont",
+      "indice": "Remplace par « étaient » pour vérifier.",
+      "explication": "« Ils étaient partis » marche : on écrit « sont », le verbe être."
+    },
+    {
+      "id": "fr-14",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le contraire de « rapide » ?",
+      "choix": [
+        "lent",
+        "vite",
+        "pressé",
+        "fort"
+      ],
+      "reponse": "lent",
+      "indice": "Pense à la tortue.",
+      "explication": "Le contraire de rapide est lent."
+    },
+    {
+      "id": "fr-15",
+      "competence": "FR-C3-CM1-VOC-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot veut dire presque la même chose que « effrayé » ?",
+      "choix": [
+        "apeuré",
+        "joyeux",
+        "fatigué",
+        "calme"
+      ],
+      "reponse": "apeuré",
+      "indice": "Quand on est effrayé, on a…",
+      "explication": "Effrayé et apeuré veulent dire : qui a peur."
+    },
+    {
+      "id": "fr-16",
+      "competence": "FR-C3-CM1-LECT-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« Le soleil se couche. Max allume sa lampe et lit dans son lit. » À quel moment de la journée se passe l'histoire ?",
+      "choix": [
+        "le soir",
+        "le matin",
+        "à midi",
+        "l'après-midi"
+      ],
+      "reponse": "le soir",
+      "indice": "Que fait le soleil ?",
+      "explication": "Le soleil se couche le soir : l'histoire se passe le soir."
+    },
+    {
+      "id": "fr-17",
+      "competence": "FR-C3-CM1-LECT-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« Malgré le froid, Nina sort sans bonnet. Elle a vite les oreilles gelées. » Pourquoi Nina a-t-elle froid aux oreilles ?",
+      "choix": [
+        "parce qu'elle n'a pas de bonnet",
+        "parce qu'elle a trop couru",
+        "parce qu'elle est malade",
+        "parce qu'il pleut"
+      ],
+      "reponse": "parce qu'elle n'a pas de bonnet",
+      "indice": "Relis la première phrase.",
+      "explication": "Elle sort sans bonnet alors qu'il fait froid."
     }
   ]
 }

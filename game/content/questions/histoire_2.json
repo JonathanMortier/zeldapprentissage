@@ -158,6 +158,138 @@
       "reponse": "le Moyen Âge",
       "indice": "C'est l'époque des châteaux forts.",
       "explication": "Ordre : Préhistoire, Antiquité, Moyen Âge, Temps modernes, époque contemporaine."
+    },
+    {
+      "id": "h2-09",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le guerrier à cheval, en armure, au service d'un seigneur ?",
+      "choix": [
+        "le chevalier",
+        "le gladiateur",
+        "le pirate",
+        "le pharaon"
+      ],
+      "reponse": "le chevalier",
+      "indice": "Son nom contient le mot « cheval ».",
+      "explication": "Le chevalier combattait à cheval pour son seigneur."
+    },
+    {
+      "id": "h2-10",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le pont qu'on lève pour fermer l'entrée d'un château fort ?",
+      "choix": [
+        "le pont-levis",
+        "l'aqueduc",
+        "le viaduc",
+        "le pont suspendu"
+      ],
+      "reponse": "le pont-levis",
+      "indice": "Il se « lève ».",
+      "explication": "Le pont-levis se relève pour empêcher les ennemis d'entrer."
+    },
+    {
+      "id": "h2-11",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle grande cathédrale, construite au Moyen Âge, se trouve sur l'île de la Cité, à Paris ?",
+      "choix": [
+        "Notre-Dame de Paris",
+        "le Sacré-Cœur",
+        "la tour Eiffel",
+        "le Panthéon"
+      ],
+      "reponse": "Notre-Dame de Paris",
+      "indice": "Elle a des gargouilles et deux grandes tours.",
+      "explication": "La construction de Notre-Dame de Paris a commencé en 1163."
+    },
+    {
+      "id": "h2-12",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Au Moyen Âge, qui étaient les troubadours ?",
+      "choix": [
+        "des poètes et musiciens",
+        "des soldats",
+        "des paysans",
+        "des marchands"
+      ],
+      "reponse": "des poètes et musiciens",
+      "indice": "Ils allaient de château en château.",
+      "explication": "Les troubadours chantaient des poèmes en s'accompagnant de musique."
+    },
+    {
+      "id": "h2-13",
+      "competence": "HG-C3-CM1-MOYEN-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel empereur, au Moyen Âge, a encouragé la création d'écoles ?",
+      "choix": [
+        "Charlemagne",
+        "Louis XIV",
+        "Napoléon",
+        "Vercingétorix"
+      ],
+      "reponse": "Charlemagne",
+      "indice": "Il a été couronné empereur en l'an 800.",
+      "explication": "Charlemagne a fait ouvrir des écoles, souvent près des monastères."
+    },
+    {
+      "id": "h2-14",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de temps environ a duré le Moyen Âge ?",
+      "choix": [
+        "environ 1 000 ans",
+        "environ 100 ans",
+        "environ 10 ans",
+        "environ 5 000 ans"
+      ],
+      "reponse": "environ 1 000 ans",
+      "indice": "Il commence vers l'an 500 et se termine vers 1500.",
+      "explication": "De la fin de l'Empire romain (476) à la fin du XVe siècle : environ 1 000 ans."
+    },
+    {
+      "id": "h2-15",
+      "competence": "HG-C3-CM1-FRISE-02",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "En quelle année Christophe Colomb arrive-t-il en Amérique, une date souvent choisie pour la fin du Moyen Âge ?",
+      "choix": [
+        "1492",
+        "1789",
+        "800",
+        "1945"
+      ],
+      "reponse": "1492",
+      "indice": "C'est à la fin du XVe siècle.",
+      "explication": "Christophe Colomb arrive en Amérique en 1492."
     }
   ]
 }

@@ -34,6 +34,11 @@ func load_json(relative_path: String) -> Dictionary:
 	return data
 
 
+## Un ami et ses énigmes (content/amis/<id>.json).
+func get_friend(friend_id: String) -> Dictionary:
+	return load_json("amis/%s.json" % friend_id)
+
+
 func has_map(map_id: String) -> bool:
 	return FileAccess.file_exists(CONTENT_DIR + "maps/%s.json" % map_id)
 

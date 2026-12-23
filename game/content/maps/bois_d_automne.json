@@ -82,6 +82,7 @@
       "Nous voici dans le Bois d'Automne, {prenom} ! Les feuilles sont toutes dorées.",
       "Six nouveaux gardiens gardent les pages de ce bois : les Formes, les Phrases, les Saisons, les Châteaux, le Globe et les Graines.",
       "Comme sur l'île, réussis toutes leurs questions pour remplir leurs cristaux. Le coffre, tout au sud-ouest, s'ouvrira à la fin.",
+      "Trois amis vivent dans ce bois : Roussette la renarde, Pomme la tortue et Lilou le lapin. Leurs énigmes rapportent des étincelles !",
       "Et n'oublie pas les étincelles cachées sous les feuilles !"
     ],
     "aide_avant_pont": [
@@ -95,6 +96,20 @@
     "coffre_ouvert": [
       "Le coffre s'ouvre ! Encore une page du Grand Livre, {prenom} !",
       "Elle est rangée dans ton musée. Les feuilles dansent pour te féliciter !"
+    ]
+  },
+  "amis": {
+    "roussette": [
+      47,
+      26
+    ],
+    "pomme": [
+      22,
+      28
+    ],
+    "lilou": [
+      15,
+      20
     ]
   }
 }

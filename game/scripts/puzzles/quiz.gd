@@ -65,16 +65,16 @@ static func pick(all: Array, level: String, mastery: Dictionary, rng: RandomNumb
 	return out
 
 
-func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = null) -> void:
+func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = null, count := SERIES) -> void:
 	bank = bank_data
 	if rng == null:
 		rng = RandomNumberGenerator.new()
 		rng.randomize()
-	questions = pick(bank.get("questions", []), level, GameState.mastery, rng, SERIES, bank.get("id", ""))
+	questions = pick(bank.get("questions", []), level, GameState.mastery, rng, count, bank.get("id", ""))
 	for q in questions:
 		recent.append(q["id"])
 	recent = recent.slice(-12)
-	var color := DashboardData.color_for(bank.get("discipline", ""))
+	var color := Color(bank["couleur"]) if bank.has("couleur") else DashboardData.color_for(bank.get("discipline", ""))
 	_column = UiKit.centered_card(self, Color(0.05, 0.08, 0.15, 0.8), 940)
 	var title := UiKit.label("%s · %s" % [bank.get("gardien", "Gardien"), bank.get("discipline", "")], 26, color.darkened(0.25))
 	_column.add_child(title)

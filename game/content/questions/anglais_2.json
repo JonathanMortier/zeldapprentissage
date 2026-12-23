@@ -190,6 +190,167 @@
         "texte": "orange",
         "langue": "en"
       }
+    },
+    {
+      "id": "a2-09",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « dimanche » en anglais ?",
+      "choix": [
+        "Sunday",
+        "Saturday",
+        "Monday",
+        "Thursday"
+      ],
+      "reponse": "Sunday",
+      "indice": "Il commence comme « sun », le soleil.",
+      "explication": "Dimanche = Sunday. Saturday = samedi.",
+      "audio": {
+        "texte": "Sunday",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-10",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « It's cold » ?",
+      "choix": [
+        "Il fait froid",
+        "Il fait chaud",
+        "Il pleut",
+        "Il fait nuit"
+      ],
+      "reponse": "Il fait froid",
+      "indice": "Le contraire de « hot ».",
+      "explication": "« It's cold » = il fait froid. « It's hot » = il fait chaud.",
+      "audio": {
+        "texte": "It's cold",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-11",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « l'hiver » en anglais ?",
+      "choix": [
+        "winter",
+        "summer",
+        "spring",
+        "autumn"
+      ],
+      "reponse": "winter",
+      "indice": "C'est la saison de la neige.",
+      "explication": "Hiver = winter.",
+      "audio": {
+        "texte": "winter",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-12",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « a coat » ?",
+      "choix": [
+        "un manteau",
+        "un chat",
+        "un bateau",
+        "un gâteau"
+      ],
+      "reponse": "un manteau",
+      "indice": "On le met quand il fait froid.",
+      "explication": "A coat = un manteau. Un chat = a cat, un bateau = a boat.",
+      "audio": {
+        "texte": "a coat",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-13",
+      "competence": "ANG-C3-CM1-TEMPS-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment dit-on « juillet » en anglais ?",
+      "choix": [
+        "July",
+        "June",
+        "January",
+        "August"
+      ],
+      "reponse": "July",
+      "indice": "June, c'est juin.",
+      "explication": "Juillet = July. June = juin, January = janvier, August = août.",
+      "audio": {
+        "texte": "July",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-14",
+      "competence": "ANG-C3-CM1-VOC-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Que veut dire « brown » ?",
+      "choix": [
+        "marron",
+        "vert",
+        "gris",
+        "rose"
+      ],
+      "reponse": "marron",
+      "indice": "C'est la couleur du chocolat.",
+      "explication": "Brown = marron. Green = vert, grey = gris, pink = rose.",
+      "audio": {
+        "texte": "brown",
+        "langue": "en"
+      }
+    },
+    {
+      "id": "a2-15",
+      "competence": "ANG-C3-CM1-DIAL-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "« What day is it today? » : que te demande-t-on ?",
+      "choix": [
+        "quel jour on est",
+        "quelle heure il est",
+        "quel temps il fait",
+        "quel âge tu as"
+      ],
+      "reponse": "quel jour on est",
+      "indice": "« Day » veut dire jour.",
+      "explication": "« What day is it today? » = Quel jour sommes-nous ?",
+      "audio": {
+        "texte": "What day is it today?",
+        "langue": "en"
+      }
     }
   ]
 }

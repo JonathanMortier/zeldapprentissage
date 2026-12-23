@@ -1,0 +1,181 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_coa",
+  "a_verifier": true,
+  "nom": "Coâ la grenouille",
+  "image": "ami_grenouille",
+  "couleur": "#3e8e47",
+  "gardien": "Coâ la grenouille",
+  "discipline": "Énigmes",
+  "accueil": "Coâ ! J'adore jouer avec les mots : charades, mots cachés, rimes…",
+  "bonjour": [
+    "Coâ coâ, {prenom} ! Je suis Coâ, la grenouille de la mare.",
+    "Tu veux jouer avec les mots ?"
+  ],
+  "revoir": [
+    "Coâ ! {prenom}, tu as déjà résolu tous mes jeux de mots.",
+    "On rejoue pour le plaisir ?"
+  ],
+  "merci": [
+    "Coâ-bravo, {prenom} ! Tu sautes d'un mot à l'autre comme une grenouille.",
+    "Reviens vite me voir !"
+  ],
+  "tout_resolu": [
+    "Tous mes jeux de mots sont résolus ! Coâ-incroyable, {prenom} !",
+    "Tu es le roi de la mare aux mots !"
+  ],
+  "questions": [
+    {
+      "id": "co-01",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Charade : mon premier miaule, mon second recouvre ton corps. Mon tout se porte sur la tête.",
+      "choix": [
+        "un chapeau",
+        "un chaton",
+        "un bonnet",
+        "une casquette"
+      ],
+      "reponse": "un chapeau",
+      "indice": "Mon premier, c'est « chat ». Mon second, c'est la… ",
+      "explication": "Chat + peau = chapeau !"
+    },
+    {
+      "id": "co-02",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Charade : mon premier est le contraire de « haut », mon second le contraire de « tard ». Mon tout flotte sur l'eau.",
+      "choix": [
+        "un bateau",
+        "un radeau",
+        "un canard",
+        "un bouchon"
+      ],
+      "reponse": "un bateau",
+      "indice": "Le contraire de « haut », c'est « bas ».",
+      "explication": "Bas + tôt = bateau !"
+    },
+    {
+      "id": "co-03",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Avec les lettres de CHIEN, on peut écrire la maison du chien. Laquelle ?",
+      "choix": [
+        "niche",
+        "cabane",
+        "panier",
+        "chenil"
+      ],
+      "reponse": "niche",
+      "indice": "Le mot a 5 lettres : C, H, I, E, N.",
+      "explication": "CHIEN et NICHE utilisent exactement les mêmes lettres."
+    },
+    {
+      "id": "co-04",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot est l'intrus : pomme, poire, carotte, cerise ?",
+      "choix": [
+        "carotte",
+        "pomme",
+        "poire",
+        "cerise"
+      ],
+      "reponse": "carotte",
+      "indice": "Trois de ces aliments poussent sur des arbres.",
+      "explication": "La carotte est un légume ; les autres sont des fruits."
+    },
+    {
+      "id": "co-05",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot se cache dans GRENOUILLE ?",
+      "choix": [
+        "nouille",
+        "renard",
+        "loup",
+        "grue"
+      ],
+      "reponse": "nouille",
+      "indice": "Cherche les lettres qui se suivent à la fin du mot.",
+      "explication": "GRE-NOUILLE : il y a une nouille dans la grenouille !"
+    },
+    {
+      "id": "co-06",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Lequel de ces mots se lit pareil de gauche à droite et de droite à gauche ?",
+      "choix": [
+        "kayak",
+        "canoë",
+        "bateau",
+        "radeau"
+      ],
+      "reponse": "kayak",
+      "indice": "Lis chaque mot à l'envers.",
+      "explication": "K-A-Y-A-K à l'envers donne encore KAYAK. On appelle ça un palindrome."
+    },
+    {
+      "id": "co-07",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien y a-t-il de lettres dans l'alphabet ?",
+      "choix": [
+        "26",
+        "24",
+        "30",
+        "20"
+      ],
+      "reponse": "26",
+      "indice": "De A à Z… compte bien !",
+      "explication": "L'alphabet a 26 lettres, de A à Z."
+    },
+    {
+      "id": "co-08",
+      "competence": "FR-C3-CM1-JEUX-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel mot rime avec « grenouille » ?",
+      "choix": [
+        "citrouille",
+        "crapaud",
+        "mare",
+        "salade"
+      ],
+      "reponse": "citrouille",
+      "indice": "Écoute la fin du mot : « -ouille ».",
+      "explication": "Grenouille et citrouille finissent par le même son : « ouille »."
+    }
+  ]
+}

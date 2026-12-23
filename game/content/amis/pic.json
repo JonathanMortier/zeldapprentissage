@@ -1,0 +1,180 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_pic",
+  "a_verifier": true,
+  "nom": "Pic le hérisson",
+  "image": "ami_herisson",
+  "couleur": "#7a5233",
+  "gardien": "Pic le hérisson",
+  "discipline": "Énigmes",
+  "accueil": "Les nombres, ça me pique la curiosité ! Trouve la suite ou la réponse.",
+  "bonjour": [
+    "Bonjour {prenom} ! Je suis Pic, le hérisson qui compte tout.",
+    "J'ai des énigmes de nombres pour toi. Prêt ?"
+  ],
+  "revoir": [
+    "Te revoilà, {prenom} ! Tu as résolu toutes mes énigmes de nombres.",
+    "On s'entraîne encore un peu ?"
+  ],
+  "merci": [
+    "Bien joué, {prenom} ! Tu as les idées bien piquantes.",
+    "Reviens, j'ai d'autres énigmes dans mes épines !"
+  ],
+  "tout_resolu": [
+    "Bravo, {prenom} ! Toutes mes énigmes sont résolues.",
+    "Tu calcules plus vite qu'un hérisson qui court !"
+  ],
+  "questions": [
+    {
+      "id": "pi-01",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 2, 4, 6, 8, … ?",
+      "choix": [
+        "10",
+        "9",
+        "12",
+        "16"
+      ],
+      "reponse": "10",
+      "indice": "On ajoute toujours le même nombre.",
+      "explication": "On ajoute 2 à chaque fois : 8 + 2 = 10."
+    },
+    {
+      "id": "pi-02",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 3, 6, 12, 24, … ?",
+      "choix": [
+        "48",
+        "30",
+        "36",
+        "27"
+      ],
+      "reponse": "48",
+      "indice": "Chaque nombre est le double du précédent.",
+      "explication": "On double à chaque fois : 24 × 2 = 48."
+    },
+    {
+      "id": "pi-03",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 1, 4, 9, 16, … ?",
+      "choix": [
+        "25",
+        "20",
+        "23",
+        "32"
+      ],
+      "reponse": "25",
+      "indice": "1 × 1, 2 × 2, 3 × 3, 4 × 4… et ensuite ?",
+      "explication": "Ce sont les carrés : 5 × 5 = 25."
+    },
+    {
+      "id": "pi-04",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 100, 90, 80, 70, … ?",
+      "choix": [
+        "60",
+        "50",
+        "65",
+        "69"
+      ],
+      "reponse": "60",
+      "indice": "On enlève toujours la même quantité.",
+      "explication": "On enlève 10 à chaque fois : 70 − 10 = 60."
+    },
+    {
+      "id": "pi-05",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Pic a 3 pommes. Il en ramasse 6 de plus, puis en mange 2. Combien lui en reste-t-il ?",
+      "choix": [
+        "7",
+        "9",
+        "11",
+        "4"
+      ],
+      "reponse": "7",
+      "indice": "Fais-le en deux étapes : d'abord ce qu'il ramasse, puis ce qu'il mange.",
+      "explication": "3 + 6 = 9, puis 9 − 2 = 7."
+    },
+    {
+      "id": "pi-06",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans une course, tu dépasses le coureur qui est deuxième. Quelle est ta place maintenant ?",
+      "choix": [
+        "deuxième",
+        "premier",
+        "troisième",
+        "dernier"
+      ],
+      "reponse": "deuxième",
+      "indice": "Tu prends la place de celui que tu dépasses.",
+      "explication": "Tu prends sa place : tu es deuxième. Le premier est toujours devant !"
+    },
+    {
+      "id": "pi-07",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de pattes ont 3 hérissons en tout ?",
+      "choix": [
+        "12",
+        "9",
+        "6",
+        "15"
+      ],
+      "reponse": "12",
+      "indice": "Un hérisson a 4 pattes.",
+      "explication": "3 × 4 = 12 pattes."
+    },
+    {
+      "id": "pi-08",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre manque : 5, 10, … , 20, 25 ?",
+      "choix": [
+        "15",
+        "12",
+        "18",
+        "11"
+      ],
+      "reponse": "15",
+      "indice": "On compte de 5 en 5.",
+      "explication": "5, 10, 15, 20, 25 : on ajoute 5 à chaque fois."
+    }
+  ]
+}

@@ -154,6 +154,138 @@
       "reponse": "environ 24 heures",
       "indice": "C'est ce qui fait le jour et la nuit.",
       "explication": "La Terre fait un tour sur elle-même en environ 24 heures : c'est l'alternance du jour et de la nuit."
+    },
+    {
+      "id": "sc-09",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment appelle-t-on l'eau à l'état solide ?",
+      "choix": [
+        "la glace",
+        "la vapeur",
+        "la pluie",
+        "la rosée"
+      ],
+      "reponse": "la glace",
+      "indice": "C'est dur et froid.",
+      "explication": "L'eau solide, c'est la glace."
+    },
+    {
+      "id": "sc-10",
+      "competence": "SC-C3-CM1-EAU-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Une flaque d'eau disparaît au soleil. Que lui arrive-t-il ?",
+      "choix": [
+        "elle s'évapore",
+        "elle gèle",
+        "elle devient du sable",
+        "elle se cache"
+      ],
+      "reponse": "elle s'évapore",
+      "indice": "L'eau se transforme en vapeur invisible.",
+      "explication": "Avec la chaleur, l'eau s'évapore : elle devient de la vapeur d'eau dans l'air."
+    },
+    {
+      "id": "sc-11",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Qu'est-ce qu'un animal carnivore ?",
+      "choix": [
+        "un animal qui mange d'autres animaux",
+        "un animal qui ne mange que des plantes",
+        "un animal qui ne mange jamais",
+        "un animal qui vit dans l'eau"
+      ],
+      "reponse": "un animal qui mange d'autres animaux",
+      "indice": "Le loup en est un.",
+      "explication": "Un carnivore mange de la viande, c'est-à-dire d'autres animaux."
+    },
+    {
+      "id": "sc-12",
+      "competence": "SC-C3-CM1-VIV-02",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Lequel de ces animaux est un mammifère ?",
+      "choix": [
+        "la baleine",
+        "le requin",
+        "la truite",
+        "le crocodile"
+      ],
+      "reponse": "la baleine",
+      "indice": "Les mammifères allaitent leurs petits.",
+      "explication": "La baleine vit dans la mer, mais c'est un mammifère : elle allaite son petit et respire de l'air."
+    },
+    {
+      "id": "sc-13",
+      "competence": "SC-C3-CM1-TERRE-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de temps met la Terre pour faire le tour du Soleil ?",
+      "choix": [
+        "environ 1 an",
+        "1 jour",
+        "1 mois",
+        "10 ans"
+      ],
+      "reponse": "environ 1 an",
+      "indice": "Pendant ce tour, les saisons passent toutes.",
+      "explication": "La Terre fait le tour du Soleil en un an, environ 365 jours."
+    },
+    {
+      "id": "sc-14",
+      "competence": "SC-C3-CM1-TERRE-03",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle planète est la plus proche du Soleil ?",
+      "choix": [
+        "Mercure",
+        "Mars",
+        "Jupiter",
+        "la Terre"
+      ],
+      "reponse": "Mercure",
+      "indice": "C'est la plus petite planète du système solaire.",
+      "explication": "Mercure est la planète la plus proche du Soleil."
+    },
+    {
+      "id": "sc-15",
+      "competence": "SC-C3-CM1-TERRE-03",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Pourquoi fait-il nuit chez nous ?",
+      "choix": [
+        "parce que notre côté de la Terre ne voit plus le Soleil",
+        "parce que le Soleil s'éteint",
+        "parce que la Lune cache le Soleil",
+        "parce que les nuages cachent le Soleil"
+      ],
+      "reponse": "parce que notre côté de la Terre ne voit plus le Soleil",
+      "indice": "La Terre tourne sur elle-même.",
+      "explication": "La Terre tourne : quand notre côté est à l'opposé du Soleil, il fait nuit."
     }
   ]
 }

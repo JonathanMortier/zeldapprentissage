@@ -158,6 +158,138 @@
       "reponse": "se brosser les dents après les repas",
       "indice": "Le sucre abîme les dents.",
       "explication": "Se brosser les dents et limiter le sucre évite les caries."
+    },
+    {
+      "id": "s2-09",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle partie de la plante devient le fruit ?",
+      "choix": [
+        "la fleur",
+        "la racine",
+        "la tige",
+        "la feuille"
+      ],
+      "reponse": "la fleur",
+      "indice": "Au printemps, les pommiers en sont couverts.",
+      "explication": "Après la pollinisation, la fleur se transforme en fruit, qui contient les graines."
+    },
+    {
+      "id": "s2-10",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel gaz les plantes rejettent-elles à la lumière, et que nous respirons ?",
+      "choix": [
+        "l'oxygène",
+        "la fumée",
+        "le sel",
+        "le sable"
+      ],
+      "reponse": "l'oxygène",
+      "indice": "Nous en avons besoin pour vivre.",
+      "explication": "À la lumière, les plantes produisent de l'oxygène."
+    },
+    {
+      "id": "s2-11",
+      "competence": "SC-C3-CM1-PLANTE-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel insecte aide les fleurs à donner des fruits en transportant le pollen ?",
+      "choix": [
+        "l'abeille",
+        "la fourmi",
+        "le moustique",
+        "la puce"
+      ],
+      "reponse": "l'abeille",
+      "indice": "Il fabrique aussi du miel.",
+      "explication": "En butinant, l'abeille transporte le pollen d'une fleur à l'autre."
+    },
+    {
+      "id": "s2-12",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de dents a généralement un adulte ?",
+      "choix": [
+        "32",
+        "20",
+        "50",
+        "12"
+      ],
+      "reponse": "32",
+      "indice": "Un enfant a 20 dents de lait ; un adulte en a plus.",
+      "explication": "Un adulte a 32 dents (dents de sagesse comprises). Un enfant a 20 dents de lait."
+    },
+    {
+      "id": "s2-13",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel organe nous permet de penser et commande tout le corps ?",
+      "choix": [
+        "le cerveau",
+        "le cœur",
+        "l'estomac",
+        "les poumons"
+      ],
+      "reponse": "le cerveau",
+      "indice": "Il est protégé par le crâne.",
+      "explication": "Le cerveau reçoit les informations des sens et commande les mouvements."
+    },
+    {
+      "id": "s2-14",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Pourquoi faut-il se laver les mains avant de manger ?",
+      "choix": [
+        "pour enlever les microbes",
+        "pour les rendre plus grandes",
+        "pour avoir plus faim",
+        "pour les réchauffer"
+      ],
+      "reponse": "pour enlever les microbes",
+      "indice": "On ne les voit pas, mais ils peuvent rendre malade.",
+      "explication": "Le savon enlève les microbes qui pourraient nous rendre malades."
+    },
+    {
+      "id": "s2-15",
+      "competence": "SC-C3-CM1-CORPS-05",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien d'heures un enfant de ton âge devrait-il dormir chaque nuit ?",
+      "choix": [
+        "environ 10 heures",
+        "environ 4 heures",
+        "environ 15 heures",
+        "environ 2 heures"
+      ],
+      "reponse": "environ 10 heures",
+      "indice": "Le sommeil aide à grandir et à apprendre.",
+      "explication": "Entre 6 et 12 ans, on conseille de dormir entre 9 et 12 heures par nuit."
     }
   ]
 }

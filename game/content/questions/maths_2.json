@@ -158,6 +158,137 @@
       "reponse": "5 m 50 cm",
       "indice": "Ajoute d'abord les mètres, puis les centimètres.",
       "explication": "3 m + 2 m 50 cm = 5 m 50 cm."
+    },
+    {
+      "id": "m2-09",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment écrit-on « deux mille trente » en chiffres ?",
+      "choix": [
+        "2 030",
+        "2 300",
+        "230",
+        "20 030"
+      ],
+      "reponse": "2 030",
+      "indice": "Deux mille, puis zéro centaine, puis trente.",
+      "explication": "Deux mille trente = 2 030."
+    },
+    {
+      "id": "m2-10",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre se trouve juste entre 1 499 et 1 501 ?",
+      "choix": [
+        "1 500",
+        "1 498",
+        "1 502",
+        "1 510"
+      ],
+      "reponse": "1 500",
+      "indice": "Ajoute 1 à 1 499.",
+      "explication": "1 499 + 1 = 1 500, et 1 500 + 1 = 1 501."
+    },
+    {
+      "id": "m2-11",
+      "competence": "MATH-C3-CM1-NUM-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "On range 312, 231 et 123 du plus petit au plus grand. Quel nombre vient en premier ?",
+      "choix": [
+        "123",
+        "231",
+        "312"
+      ],
+      "reponse": "123",
+      "indice": "Regarde le chiffre des centaines.",
+      "explication": "123 < 231 < 312 : 123 a le plus petit chiffre des centaines."
+    },
+    {
+      "id": "m2-12",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de sommets a un rectangle ?",
+      "choix": [
+        "4",
+        "3",
+        "2",
+        "6"
+      ],
+      "reponse": "4",
+      "indice": "Les sommets sont les « coins ».",
+      "explication": "Un rectangle a 4 sommets et 4 côtés."
+    },
+    {
+      "id": "m2-13",
+      "competence": "MATH-C3-CM1-GEOM-07",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Comment s'appelle le segment qui traverse un cercle d'un bord à l'autre en passant par le centre ?",
+      "choix": [
+        "le diamètre",
+        "le rayon",
+        "le côté",
+        "le sommet"
+      ],
+      "reponse": "le diamètre",
+      "indice": "Le rayon ne va que du centre au bord.",
+      "explication": "Le diamètre mesure deux fois le rayon."
+    },
+    {
+      "id": "m2-14",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de mètres y a-t-il dans 1 kilomètre ?",
+      "choix": [
+        "1 000",
+        "100",
+        "10",
+        "10 000"
+      ],
+      "reponse": "1 000",
+      "indice": "« Kilo » veut dire mille.",
+      "explication": "1 km = 1 000 m."
+    },
+    {
+      "id": "m2-15",
+      "competence": "MATH-C3-CM1-MES-08",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle unité utilise-t-on pour peser une pomme ?",
+      "choix": [
+        "le gramme",
+        "le mètre",
+        "le litre",
+        "la minute"
+      ],
+      "reponse": "le gramme",
+      "indice": "On mesure sa masse.",
+      "explication": "Une pomme pèse environ 150 grammes."
     }
   ]
 }

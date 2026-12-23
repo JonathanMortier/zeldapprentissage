@@ -157,6 +157,138 @@
       "reponse": "en haut",
       "indice": "Cherche la flèche ou la rose des vents.",
       "explication": "Sur la plupart des cartes, le nord est en haut (une flèche N l'indique)."
+    },
+    {
+      "id": "ge-09",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel fleuve traverse Paris ?",
+      "choix": [
+        "la Seine",
+        "la Loire",
+        "le Rhône",
+        "la Garonne"
+      ],
+      "reponse": "la Seine",
+      "indice": "Les bateaux-mouches naviguent dessus.",
+      "explication": "La Seine traverse Paris avant de se jeter dans la Manche."
+    },
+    {
+      "id": "ge-10",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Dans quelles montagnes se trouve le mont Blanc ?",
+      "choix": [
+        "les Alpes",
+        "les Pyrénées",
+        "le Massif central",
+        "l'Himalaya"
+      ],
+      "reponse": "les Alpes",
+      "indice": "Elles sont à l'est de la France, près de la Suisse et de l'Italie.",
+      "explication": "Le mont Blanc est dans les Alpes."
+    },
+    {
+      "id": "ge-11",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle grande île française se trouve dans la mer Méditerranée ?",
+      "choix": [
+        "la Corse",
+        "la Sicile",
+        "la Réunion",
+        "la Martinique"
+      ],
+      "reponse": "la Corse",
+      "indice": "On l'appelle « l'île de Beauté ».",
+      "explication": "La Corse est une île française de la Méditerranée. La Sicile est italienne."
+    },
+    {
+      "id": "ge-12",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien de pays ont une frontière avec la France métropolitaine ?",
+      "choix": [
+        "8",
+        "3",
+        "12",
+        "5"
+      ],
+      "reponse": "8",
+      "indice": "Belgique, Luxembourg, Allemagne, Suisse, Italie, Espagne… et deux tout petits pays.",
+      "explication": "8 pays : Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre et Espagne."
+    },
+    {
+      "id": "ge-13",
+      "competence": "HG-C3-CM1-GEO-04",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel pays voisin de la France a pour capitale Berlin ?",
+      "choix": [
+        "l'Allemagne",
+        "l'Italie",
+        "l'Espagne",
+        "le Portugal"
+      ],
+      "reponse": "l'Allemagne",
+      "indice": "Il est au nord-est de la France.",
+      "explication": "Berlin est la capitale de l'Allemagne."
+    },
+    {
+      "id": "ge-14",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur une carte, que montre la rose des vents ?",
+      "choix": [
+        "le nord, le sud, l'est et l'ouest",
+        "la vitesse du vent",
+        "les fleurs de la région",
+        "la température"
+      ],
+      "reponse": "le nord, le sud, l'est et l'ouest",
+      "indice": "Elle aide à s'orienter.",
+      "explication": "La rose des vents indique les points cardinaux."
+    },
+    {
+      "id": "ge-15",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Si le nord est en haut de la carte, où se trouve l'ouest ?",
+      "choix": [
+        "à gauche",
+        "à droite",
+        "en bas",
+        "en haut"
+      ],
+      "reponse": "à gauche",
+      "indice": "L'est est à droite.",
+      "explication": "Nord en haut, sud en bas, est à droite, ouest à gauche."
     }
   ]
 }

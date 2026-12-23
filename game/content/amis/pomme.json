@@ -1,0 +1,180 @@
+{
+  "_note": "Énigmes d'un ami du héros (à faire relire). Même format que les questions des gardiens : elles ne comptent pas pour terminer le monde, mais rapportent des étincelles.",
+  "id": "ami_pomme",
+  "a_verifier": true,
+  "nom": "Pomme la tortue",
+  "image": "ami_tortue",
+  "couleur": "#5c9a3a",
+  "gardien": "Pomme la tortue",
+  "discipline": "Énigmes",
+  "accueil": "Je vais lentement, mais je réfléchis bien. Trouve la suite avec moi !",
+  "bonjour": [
+    "Bon… jour… {prenom}. Je suis Pomme, la tortue.",
+    "Je ne suis pas rapide, mais mes énigmes sont malignes. On essaie ?"
+  ],
+  "revoir": [
+    "Tiens, {prenom} ! Tu as résolu toutes mes énigmes.",
+    "Prenons notre temps pour en refaire deux."
+  ],
+  "merci": [
+    "Bravo, {prenom}. Doucement, mais sûrement !",
+    "J'ai encore d'autres énigmes sous ma carapace."
+  ],
+  "tout_resolu": [
+    "Toutes mes énigmes sont résolues, {prenom} !",
+    "Même une tortue sait reconnaître un champion."
+  ],
+  "questions": [
+    {
+      "id": "po-01",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Rond, carré, rond, carré, rond… Quelle forme vient ensuite ?",
+      "choix": [
+        "carré",
+        "rond",
+        "triangle",
+        "étoile"
+      ],
+      "reponse": "carré",
+      "indice": "Les formes reviennent dans le même ordre.",
+      "explication": "Rond et carré alternent : après un rond vient un carré."
+    },
+    {
+      "id": "po-02",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 1, 3, 5, 7, … ?",
+      "choix": [
+        "9",
+        "8",
+        "10",
+        "11"
+      ],
+      "reponse": "9",
+      "indice": "On ajoute toujours 2.",
+      "explication": "Ce sont les nombres impairs : 7 + 2 = 9."
+    },
+    {
+      "id": "po-03",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Pomme avance de 2 cases chaque minute. Combien de minutes lui faut-il pour avancer de 10 cases ?",
+      "choix": [
+        "5",
+        "10",
+        "20",
+        "8"
+      ],
+      "reponse": "5",
+      "indice": "Combien de fois 2 dans 10 ?",
+      "explication": "10 ÷ 2 = 5 minutes."
+    },
+    {
+      "id": "po-04",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 1, 1, 2, 3, 5, 8, … ?",
+      "choix": [
+        "13",
+        "11",
+        "10",
+        "16"
+      ],
+      "reponse": "13",
+      "indice": "Chaque nombre est la somme des deux nombres d'avant.",
+      "explication": "5 + 8 = 13. C'est la suite de Fibonacci, qu'on retrouve dans les pommes de pin !"
+    },
+    {
+      "id": "po-05",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel nombre continue la suite : 50, 45, 40, 35, … ?",
+      "choix": [
+        "30",
+        "25",
+        "34",
+        "32"
+      ],
+      "reponse": "30",
+      "indice": "On enlève toujours 5.",
+      "explication": "35 − 5 = 30."
+    },
+    {
+      "id": "po-06",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Une tortue a 4 pattes, un oiseau en a 2. Combien de pattes pour 2 tortues et 3 oiseaux ?",
+      "choix": [
+        "14",
+        "12",
+        "10",
+        "18"
+      ],
+      "reponse": "14",
+      "indice": "Compte les pattes des tortues, puis celles des oiseaux.",
+      "explication": "2 × 4 = 8 et 3 × 2 = 6, donc 8 + 6 = 14 pattes."
+    },
+    {
+      "id": "po-07",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Il est 10 h. Pomme fait une sieste de 3 heures. À quelle heure se réveille-t-elle ?",
+      "choix": [
+        "13 h",
+        "12 h",
+        "7 h",
+        "11 h"
+      ],
+      "reponse": "13 h",
+      "indice": "Ajoute 3 heures à 10 h.",
+      "explication": "10 h + 3 h = 13 h, c'est-à-dire 1 h de l'après-midi."
+    },
+    {
+      "id": "po-08",
+      "competence": "MATH-C3-CM1-LOGIQUE-09",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Combien y a-t-il de jours dans 2 semaines ?",
+      "choix": [
+        "14",
+        "10",
+        "12",
+        "7"
+      ],
+      "reponse": "14",
+      "indice": "Une semaine a 7 jours.",
+      "explication": "2 × 7 = 14 jours."
+    }
+  ]
+}

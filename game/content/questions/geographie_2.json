@@ -158,6 +158,137 @@
       "reponse": "un planisphère",
       "indice": "Le globe est rond ; celle-ci est plate.",
       "explication": "Un planisphère montre toute la Terre sur une carte plate."
+    },
+    {
+      "id": "g2-09",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur quel continent se trouve le Brésil ?",
+      "choix": [
+        "l'Amérique",
+        "l'Afrique",
+        "l'Asie",
+        "l'Europe"
+      ],
+      "reponse": "l'Amérique",
+      "indice": "La forêt amazonienne y pousse.",
+      "explication": "Le Brésil est en Amérique du Sud."
+    },
+    {
+      "id": "g2-10",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "À quel continent appartient l'Australie ?",
+      "choix": [
+        "l'Océanie",
+        "l'Asie",
+        "l'Afrique",
+        "l'Europe"
+      ],
+      "reponse": "l'Océanie",
+      "indice": "Son nom ressemble à « océan ».",
+      "explication": "L'Australie fait partie de l'Océanie, avec de nombreuses îles du Pacifique."
+    },
+    {
+      "id": "g2-11",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel océan se trouve entre l'Afrique et l'Australie ?",
+      "choix": [
+        "l'océan Indien",
+        "l'océan Atlantique",
+        "l'océan Arctique",
+        "l'océan Pacifique"
+      ],
+      "reponse": "l'océan Indien",
+      "indice": "Il porte le nom d'un grand pays d'Asie.",
+      "explication": "L'océan Indien baigne l'Afrique de l'Est, l'Inde et l'Australie. L'île de la Réunion s'y trouve."
+    },
+    {
+      "id": "g2-12",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quelle ligne imaginaire partage la Terre en deux moitiés, le nord et le sud ?",
+      "choix": [
+        "l'équateur",
+        "le méridien",
+        "l'horizon",
+        "la frontière"
+      ],
+      "reponse": "l'équateur",
+      "indice": "Il fait très chaud tout le long de cette ligne.",
+      "explication": "L'équateur sépare l'hémisphère Nord et l'hémisphère Sud."
+    },
+    {
+      "id": "g2-13",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Où vivent les ours polaires ?",
+      "choix": [
+        "près du pôle Nord",
+        "près du pôle Sud",
+        "dans la savane",
+        "dans le désert"
+      ],
+      "reponse": "près du pôle Nord",
+      "indice": "Ils ne rencontrent jamais les manchots.",
+      "explication": "Les ours polaires vivent dans l'Arctique, autour du pôle Nord. Les manchots vivent au sud."
+    },
+    {
+      "id": "g2-14",
+      "competence": "HG-C3-CM1-CARTE-01",
+      "classes": [
+        "CM1",
+        "CM2"
+      ],
+      "question": "Sur une carte, à quoi sert l'échelle ?",
+      "choix": [
+        "à connaître les vraies distances",
+        "à connaître la couleur des pays",
+        "à mesurer la hauteur des montagnes",
+        "à lire le nom des villes"
+      ],
+      "reponse": "à connaître les vraies distances",
+      "indice": "Par exemple : 1 cm sur la carte = 10 km en vrai.",
+      "explication": "L'échelle indique combien de kilomètres réels représente une longueur sur la carte."
+    },
+    {
+      "id": "g2-15",
+      "competence": "HG-C3-CM1-MONDE-06",
+      "classes": [
+        "CE2",
+        "CM1",
+        "CM2"
+      ],
+      "question": "Quel est le plus grand désert chaud du monde, en Afrique ?",
+      "choix": [
+        "le Sahara",
+        "le désert de Gobi",
+        "le Kalahari",
+        "le désert d'Atacama"
+      ],
+      "reponse": "le Sahara",
+      "indice": "Il couvre tout le nord de l'Afrique.",
+      "explication": "Le Sahara est le plus grand désert chaud du monde."
     }
   ]
 }

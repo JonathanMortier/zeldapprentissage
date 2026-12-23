@@ -75,5 +75,19 @@
     "4": "histoire",
     "5": "geographie",
     "6": "sciences"
+  },
+  "amis": {
+    "noisette": [
+      13,
+      24
+    ],
+    "pic": [
+      40,
+      12
+    ],
+    "coa": [
+      33,
+      29
+    ]
   }
 }
