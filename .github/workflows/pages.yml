@@ -67,6 +67,8 @@ jobs:
           mkdir -p build/web
           godot --headless --path game --export-release "Web" ../build/web/index.html
           test -f build/web/index.wasm
+          # Le navigateur va chercher la nouvelle version du jeu au lieu de garder l'ancienne.
+          python3 game/tools/preparer_pages.py build/web
 
       - uses: actions/upload-pages-artifact@v3
         with:

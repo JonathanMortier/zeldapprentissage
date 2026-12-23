@@ -166,6 +166,13 @@ func _run() -> void:
 		await process_frame
 	await _shot("4l_ami_enigme")
 	world2._close_overlay()
+	gs.flags["monde_fini_pied_des_montagnes"] = true
+	world2.hud.update_travel()
+	world2.open_travel()
+	for i in 5:
+		await process_frame
+	await _shot("4m_carte_des_iles")
+	world2._close_overlay()
 	world2.queue_free()
 
 	# Tableau de bord parents avec un historique de démonstration.

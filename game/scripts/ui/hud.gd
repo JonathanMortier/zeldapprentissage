@@ -1,10 +1,11 @@
 extends Control
 ## Bandeau en haut de l'écran : pages retrouvées, objectif du moment, étincelles,
-## sablier du temps restant, mini-jeux, bouton du son et bouton vers l'espace parents.
+## sablier du temps restant, îles (dès qu'une île est terminée), mini-jeux, bouton du son et bouton vers l'espace parents.
 ## Les textes ne sont mis à jour que lorsqu'ils changent (léger pour les téléphones).
 
 signal parent_requested
 signal games_requested
+signal travel_requested
 
 const Effects := preload("res://scripts/world/effects.gd")
 const REFRESH := 0.25   ## secondes entre deux mises à jour du sablier
@@ -15,6 +16,7 @@ var _sparks: Label
 var _spark_icon: Control
 var _time: Label
 var _sound: Button
+var _travel: Button
 var _since := REFRESH
 var _shown := {}        ## dernière valeur affichée de chaque texte
 
@@ -57,6 +59,13 @@ func _ready() -> void:
 	_time = _outlined(22, Color.WHITE)
 	_time.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	row.add_child(_time)
+	_travel = UiKit.button("Îles", 110)
+	_travel.add_theme_font_size_override("font_size", 20)
+	_travel.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_travel.tooltip_text = "Retourner sur une île déjà visitée"
+	_travel.pressed.connect(func(): travel_requested.emit())
+	row.add_child(_travel)
+	update_travel()
 	var games := UiKit.button("Mini-jeux", 150)
 	games.add_theme_font_size_override("font_size", 20)
 	games.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -84,6 +93,11 @@ func _outlined(font_size: int, color: Color) -> Label:
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	l.add_theme_constant_override("outline_size", 6)
 	return l
+
+
+## Le bouton « Îles » n'apparaît que s'il y a une autre île où aller.
+func update_travel() -> void:
+	_travel.visible = GameState.open_worlds().size() > 1
 
 
 func set_objective(text: String) -> void:

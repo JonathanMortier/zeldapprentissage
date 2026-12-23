@@ -67,6 +67,13 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
 
    ![Pomme la tortue propose une énigme](../docs/captures/prototype_ami.png)
 
+5g. **Les îles** : dès qu'une île est terminée, un bouton « Îles » apparaît dans le bandeau. Il
+   ouvre la liste des îles ouvertes (la première, et chaque île dont la précédente est
+   terminée) : on peut y retourner, par exemple pour finir les énigmes des amis, puis revenir.
+   Tout ce qui a été fait sur chaque île est gardé.
+
+   ![La carte des îles](../docs/captures/prototype_iles.png)
+
 5e. **Le coffre et le monde suivant** : le coffre de chaque monde est fermé par un cadenas
    tant que les six cristaux ne brillent pas en or. Une fois ouvert, il donne une page du Grand
    Livre et emmène l'enfant dans le monde suivant : après l'île, **le Bois d'Automne**, avec
@@ -248,6 +255,11 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   *Settings › Pages › Build and deployment › Source* : choisir **GitHub Actions**, puis relancer
   le flux dans l'onglet *Actions* (« Run workflow »). Pour un dépôt privé, Pages demande un
   compte payant (GitHub Pro) ; sinon il faut rendre le dépôt public. Le site, lui, est public.
+  Après l'export, `game/tools/preparer_pages.py` remplace le service worker de Godot par une
+  version « en ligne d'abord » : un simple rechargement de la page montre la dernière version
+  (celui de Godot gardait l'ancienne copie). Les navigateurs qui ont encore l'ancien service
+  worker passent au nouveau d'eux-mêmes (en général dans les 24 h) ; pour forcer tout de suite,
+  vider les données du site dans le navigateur, ou ouvrir le jeu dans un onglet privé.
 - **Aperçu sur claude.ai** : le préréglage « Web (aperçu) » exporte une version sans
   installation (pas de service worker) dans `build/apercu/`. L'hébergeur ne sert pas les
   fichiers `.pck` : `python3 game/tools/preparer_apercu_web.py build/apercu` convertit les

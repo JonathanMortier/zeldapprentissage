@@ -20,6 +20,7 @@ const GARDIEN_LETTERS := ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 const ParentGate := preload("res://scripts/parent/parent_gate.gd")
 const ParentDashboard := preload("res://scripts/parent/parent_dashboard.gd")
 const Arcade := preload("res://scripts/minigames/arcade.gd")
+const TravelMap := preload("res://scripts/ui/travel_map.gd")
 
 const FIRST_WORLD := "pied_des_montagnes"
 const FRIEND_SERIES := 2
@@ -69,6 +70,7 @@ func _ready() -> void:
 	Sons.start_music()
 	if lit_crystals() == gardiens.size():
 		GameState.complete_world(map_id)   # monde déjà terminé (sauvegarde existante)
+		hud.update_travel()
 	GameState.play_time_exhausted.connect(_on_time_exhausted)
 	if not GameState.has_flag(wflag("intro_vue")):
 		GameState.set_flag(wflag("intro_vue"))
@@ -327,6 +329,7 @@ func _build_ui() -> void:
 	hud.set_script(Hud)
 	hud.parent_requested.connect(_open_parent_gate)
 	hud.games_requested.connect(open_arcade)
+	hud.travel_requested.connect(open_travel)
 	ui.add_child(hud)
 	dialogue = Control.new()
 	dialogue.set_script(DialogueBox)
@@ -663,6 +666,7 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 		lines += _lines("grand_final", values)
 		Effects.spawn(ui, get_viewport_rect().size / 2.0, "confetti", 80)
 		var game := GameState.complete_world(map_id)
+		hud.update_travel()
 		if game != "":
 			var info: Dictionary = ContentDB.load_json("minijeux.json").get("minijeux", {}).get(game, {})
 			lines += _lines("minijeu_debloque", {"prenom": GameState.child_name, "jeu": info.get("nom", game)})
@@ -784,6 +788,30 @@ func open_arcade() -> void:
 	ui.add_child(arcade)
 	arcade.closed.connect(_close_overlay)
 	overlay = arcade
+
+
+## La carte des îles (bouton « Îles » du bandeau) : on peut retourner sur une île déjà
+## ouverte, par exemple pour revoir ses amis ou jouer dans un monde terminé.
+func open_travel() -> void:
+	if _ui_busy():
+		return
+	var travel := Control.new()
+	travel.set_script(TravelMap)
+	travel.current = map_id
+	ui.add_child(travel)
+	travel.closed.connect(_close_overlay)
+	travel.chosen.connect(travel_to)
+	overlay = travel
+
+
+## Change d'île tout de suite (la partie est sauvegardée, le monde se recharge).
+func travel_to(world_id: String) -> void:
+	_close_overlay()
+	if world_id == map_id or not GameState.world_unlocked(world_id):
+		return
+	GameState.set_current_world(world_id)
+	GameState.save_game()
+	next_world.emit(world_id)
 
 
 ## Temps écoulé : un mini-jeu s'arrête tout de suite (une énigme, elle, peut se finir).

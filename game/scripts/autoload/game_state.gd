@@ -210,6 +210,28 @@ func set_current_world(world_id: String) -> void:
 	set_flag("monde_actuel", world_id)
 
 
+## Un monde est ouvert si c'est le premier, ou si le monde d'avant est terminé.
+func world_unlocked(world_id: String) -> bool:
+	var ids: Array = ContentDB.load_json("minijeux.json").get("mondes", []).map(func(w): return w.get("id", ""))
+	var i := ids.find(world_id)
+	if i < 0 or not ContentDB.has_map(world_id):
+		return false
+	return i == 0 or has_flag("monde_fini_" + String(ids[i - 1]))
+
+
+func world_done(world_id: String) -> bool:
+	return has_flag("monde_fini_" + world_id)
+
+
+## Les mondes où l'on peut aller (dans l'ordre) : [{id, nom}, …].
+func open_worlds() -> Array:
+	var out := []
+	for w in ContentDB.load_json("minijeux.json").get("mondes", []):
+		if world_unlocked(w.get("id", "")):
+			out.append(w)
+	return out
+
+
 func minigame_unlocked(game_id: String) -> bool:
 	return has_flag("minijeu_" + game_id)
 

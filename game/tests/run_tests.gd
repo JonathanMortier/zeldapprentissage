@@ -44,11 +44,12 @@ func _run() -> void:
 	await test_world_fun(gs)
 	await test_minigames(gs)
 	await test_friends(gs)
+	await test_travel(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -865,3 +866,44 @@ func _nearest(world: Node2D, cells: Array) -> Vector2i:
 			best_len = path.size()
 			best = c
 	return best
+
+
+func test_travel(gs: Node) -> void:
+	# Au début, une seule île : pas de bouton « Îles ».
+	gs.flags = {"intro_vue": true}
+	gs.pages = []
+	check(gs.open_worlds().size() == 1, "au début, seule la première île est ouverte")
+	check(not gs.world_unlocked("bois_d_automne"), "le Bois d'Automne est fermé au début")
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	check(not world.hud._travel.visible, "pas de bouton « Îles » tant qu'aucune île n'est terminée")
+	world.queue_free()
+	await process_frame
+	# Première île terminée, l'enfant est dans le Bois d'Automne : il peut revenir.
+	gs.flags = {"intro_vue": true, "bois_d_automne/intro_vue": true, "monde_fini_pied_des_montagnes": true, "monde_actuel": "bois_d_automne"}
+	check(gs.world_unlocked("bois_d_automne") and gs.open_worlds().size() == 2, "île terminée : deux îles ouvertes")
+	check(not gs.world_unlocked("monde_3"), "un monde sans carte reste fermé")
+	world = load("res://scenes/world.tscn").instantiate()
+	world.map_id = "bois_d_automne"
+	root.add_child(world)
+	await process_frame
+	check(world.hud._travel.visible, "le bouton « Îles » apparaît")
+	world.open_travel()
+	await process_frame
+	check(world.overlay != null and world.overlay.get_script() == world.TravelMap, "la carte des îles s'ouvre")
+	var here: Button = world.overlay.find_child("ile_bois_d_automne", true, false)
+	var back: Button = world.overlay.find_child("ile_pied_des_montagnes", true, false)
+	check(here != null and here.disabled, "l'île actuelle est grisée (tu es ici)")
+	check(back != null and not back.disabled and back.text.contains("terminée"), "l'île précédente est proposée, terminée")
+	var went := []
+	world.next_world.connect(func(id): went.append(id))
+	back.pressed.emit()
+	await process_frame
+	check(went == ["pied_des_montagnes"], "toucher l'île précédente y emmène")
+	check(gs.current_world() == "pied_des_montagnes" and world.overlay == null, "l'île choisie devient l'île actuelle")
+	world.travel_to("monde_3")
+	check(went.size() == 1, "on ne peut pas aller sur une île fermée")
+	world.queue_free()
+	await process_frame
+	_finished.append("test_travel")
