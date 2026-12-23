@@ -101,6 +101,9 @@ static func problem(q: Dictionary) -> String:
 				return "deux éléments identiques"
 		_:
 			return "type inconnu : %s" % type_of(q)
+	var heard := String(q.get("audio", {}).get("texte", "")).to_lower()
+	if heard != "" and answers_of(q).any(func(a): return heard.contains(String(a).to_lower())):
+		return "« audio » donne la réponse : la mettre dans « audio_reponse »"
 	if String(q.get("indice", "")) == "" or String(q.get("explication", "")) == "":
 		return "indice ou explication manquant"
 	return ""
@@ -544,6 +547,8 @@ func _show_question() -> void:
 	_picture.texture = tex
 	_picture.visible = tex != null
 	_listen.visible = can_listen(q)
+	_listen.text = "Écouter"
+	_listen.custom_minimum_size.x = 150
 	var kind := type_of(q)
 	_order_row.visible = kind == "ordre"
 	_validate.visible = kind == "plusieurs"
@@ -719,7 +724,10 @@ func _succeed(button: Button) -> void:
 		b.disabled = true
 	_hint.disabled = true
 	_hint.visible = false
-	_listen.visible = false
+	# Une réponse en anglais peut maintenant s'écouter.
+	_listen.visible = can_listen(q, true)
+	_listen.text = "Écouter la réponse"
+	_listen.custom_minimum_size.x = 250
 	_gems.queue_redraw()
 	_relayout()
 	_validate.visible = false
@@ -833,21 +841,40 @@ func _shake(control: Control) -> void:
 		tween.tween_property(control, "position:x", x + dx, 0.05)
 
 
-## « Écouter » n'apparaît que pour les questions qui ont un mot ou une phrase en anglais
-## (champ « audio »), et seulement si l'appareil a une voix anglaise. Les questions en
-## français ne sont jamais lues : les voix de synthèse des navigateurs sont peu agréables.
-func can_listen(q: Dictionary) -> bool:
-	var audio: Dictionary = q.get("audio", {})
-	return String(audio.get("texte", "")) != "" and String(audio.get("langue", "")) == "en" and _voice_for("en") != ""
+## « Écouter » ne lit que de l'anglais, et seulement si l'appareil a une voix anglaise :
+## - avant la bonne réponse, le champ « audio » (le mot à traduire, la question en anglais),
+##   qui ne doit jamais contenir la réponse ;
+## - une fois la bonne réponse trouvée, le champ « audio_reponse » (la réponse en anglais).
+## Les questions en français ne sont jamais lues : les voix de synthèse des navigateurs sont
+## peu agréables.
+func listen_text(q: Dictionary, solved := false) -> String:
+	var audio: Dictionary = q.get("audio_reponse" if solved else "audio", {})
+	if String(audio.get("langue", "")) != "en":
+		return ""
+	return String(audio.get("texte", ""))
+
+
+func can_listen(q: Dictionary, solved := false) -> bool:
+	return listen_text(q, solved) != "" and _voice_for("en") != ""
 
 
 ## Lit le mot ou la phrase en anglais avec la voix anglaise de l'appareil.
 func _on_listen() -> void:
-	var q := current()
-	if not can_listen(q):
+	var text := listen_text(current(), _solved)
+	if text == "" or _voice_for("en") == "":
 		return
 	DisplayServer.tts_stop()
-	DisplayServer.tts_speak(String(q["audio"]["texte"]), _voice_for("en"))
+	DisplayServer.tts_speak(text, _voice_for("en"))
+
+
+## Ce qu'une question donne comme bonne(s) réponse(s) (pour vérifier qu'« audio » ne la lit pas).
+static func answers_of(q: Dictionary) -> Array:
+	match type_of(q):
+		"ordre":
+			return q.get("elements", [])
+		"plusieurs":
+			return q.get("reponses", [])
+	return [q.get("reponse", "")]
 
 
 func _voice_for(language: String) -> String:

@@ -226,10 +226,14 @@ on copie un bloc dans la liste `questions` et on le modifie :
   S'il n'y a pas assez de questions pour un niveau, le jeu prend dans tout le fichier.
 - `reponse` : recopiée **exactement** comme dans `choix` (2 à 4 choix, mélangés à l'affichage).
 - `indice` : affiché après une erreur ; `explication` : affichée quand c'est réussi.
-- facultatif, pour l'anglais : `"audio": {"texte": "How old are you?", "langue": "en"}` fait lire
-  la phrase par la voix anglaise de l'appareil avec le bouton « Écouter ». Ce bouton n'apparaît
-  que pour ces questions (et si l'appareil a une voix anglaise) : les questions en français ne
-  sont jamais lues. Ne pas mettre en « audio » un mot qui donne la réponse.
+- facultatif, pour l'anglais, deux champs (toujours `"langue": "en"`) :
+  - `"audio": {"texte": "How old are you?", "langue": "en"}` : ce que le bouton « Écouter » lit
+    **avant** la réponse (le mot à traduire, la question en anglais). Il ne doit **jamais**
+    contenir la réponse : les tests le vérifient ;
+  - `"audio_reponse": {"texte": "red", "langue": "en"}` : la réponse en anglais, que l'enfant peut
+    écouter (« Écouter la réponse ») **une fois qu'il l'a trouvée**.
+  Le bouton n'apparaît que si l'appareil a une voix anglaise ; les questions en français ne sont
+  jamais lues.
 
 **Les autres modes de question** (champ `type`, en plus des champs ci-dessus) :
 

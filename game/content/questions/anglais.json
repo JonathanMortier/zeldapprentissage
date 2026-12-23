@@ -25,7 +25,7 @@
       "reponse": "red",
       "indice": "C'est la couleur des fraises.",
       "explication": "Rouge se dit « red ». Blue = bleu, green = vert, yellow = jaune.",
-      "audio": {
+      "audio_reponse": {
         "texte": "red",
         "langue": "en"
       }
@@ -71,7 +71,7 @@
       "reponse": "twelve",
       "indice": "Ten, eleven, …",
       "explication": "12 se dit « twelve ». Twenty = 20, eleven = 11.",
-      "audio": {
+      "audio_reponse": {
         "texte": "twelve",
         "langue": "en"
       }
@@ -116,7 +116,11 @@
       ],
       "reponse": "Good morning!",
       "indice": "« Morning » veut dire matin.",
-      "explication": "« Good morning! » = bonjour (le matin). « Good night! » se dit avant d'aller dormir."
+      "explication": "« Good morning! » = bonjour (le matin). « Good night! » se dit avant d'aller dormir.",
+      "audio_reponse": {
+        "texte": "Good morning!",
+        "langue": "en"
+      }
     },
     {
       "id": "an-06",
@@ -138,6 +142,10 @@
       "explication": "« What's your name? » = comment t'appelles-tu ? On répond « My name is… ».",
       "audio": {
         "texte": "What's your name?",
+        "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "My name is Tom.",
         "langue": "en"
       }
     },
@@ -181,7 +189,11 @@
       ],
       "reponse": "Thank you",
       "indice": "On le dit quand on reçoit un cadeau.",
-      "explication": "Merci = « thank you ». Please = s'il te plaît, sorry = pardon."
+      "explication": "Merci = « thank you ». Please = s'il te plaît, sorry = pardon.",
+      "audio_reponse": {
+        "texte": "Thank you",
+        "langue": "en"
+      }
     },
     {
       "id": "an-09",
@@ -224,7 +236,7 @@
       "reponse": "blue",
       "indice": "C'est la couleur du ciel… et le mot ressemble au français.",
       "explication": "Bleu = blue. Black = noir, brown = marron, green = vert.",
-      "audio": {
+      "audio_reponse": {
         "texte": "blue",
         "langue": "en"
       }
@@ -247,7 +259,7 @@
       "reponse": "five",
       "indice": "One, two, three, four…",
       "explication": "5 = five. Four = 4, fifteen = 15, nine = 9.",
-      "audio": {
+      "audio_reponse": {
         "texte": "five",
         "langue": "en"
       }
@@ -293,7 +305,7 @@
       "reponse": "Goodbye!",
       "indice": "Hello, c'est pour dire bonjour.",
       "explication": "Goodbye = au revoir.",
-      "audio": {
+      "audio_reponse": {
         "texte": "Goodbye!",
         "langue": "en"
       }
@@ -316,7 +328,7 @@
       "reponse": "please",
       "indice": "C'est le mot magique pour demander poliment.",
       "explication": "Please = s'il te plaît. Thank you = merci, sorry = pardon.",
-      "audio": {
+      "audio_reponse": {
         "texte": "please",
         "langue": "en"
       }
@@ -342,6 +354,10 @@
       "audio": {
         "texte": "How are you?",
         "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "I'm fine, thank you.",
+        "langue": "en"
       }
     },
     {
@@ -363,8 +379,8 @@
       ],
       "indice": "Monday, c'est lundi.",
       "explication": "Monday (lundi), Tuesday (mardi), Wednesday (mercredi), Thursday (jeudi), Friday (vendredi).",
-      "audio": {
-        "texte": "Thursday. Monday. Friday. Tuesday. Wednesday.",
+      "audio_reponse": {
+        "texte": "Monday. Tuesday. Wednesday. Thursday. Friday",
         "langue": "en"
       }
     },
@@ -394,8 +410,8 @@
       ],
       "indice": "Dog et chair ne sont pas des couleurs.",
       "explication": "Red = rouge, blue = bleu, green = vert, yellow = jaune. Dog = chien, chair = chaise.",
-      "audio": {
-        "texte": "red. blue. dog. green. chair. yellow.",
+      "audio_reponse": {
+        "texte": "red. blue. green. yellow",
         "langue": "en"
       }
     },
@@ -421,6 +437,10 @@
       "audio": {
         "texte": "What is it?",
         "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "an apple",
+        "langue": "en"
       }
     },
     {
@@ -444,6 +464,10 @@
       "explication": "The banana is yellow : la banane est jaune.",
       "audio": {
         "texte": "What colour is the banana?",
+        "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "yellow",
         "langue": "en"
       }
     }

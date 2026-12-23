@@ -1172,10 +1172,39 @@ func test_listen(gs: Node) -> void:
 	check(not quiz.can_listen(french), "pas de « Écouter » pour une question en français")
 	check(quiz.can_listen(english) == has_en_voice, "« Écouter » pour un mot anglais (si l'appareil a une voix anglaise)")
 	check(not quiz.can_listen({"audio": {"texte": "chat", "langue": "fr"}}), "jamais de lecture en français")
+	# Une réponse en anglais ne s'écoute qu'une fois trouvée.
+	var red := {"question": "Comment dit-on « rouge » en anglais ?", "choix": ["red", "blue"], "reponse": "red", "audio_reponse": {"texte": "red", "langue": "en"}}
+	check(quiz.listen_text(red, false) == "" and quiz.listen_text(red, true) == "red", "« rouge » : on n'entend « red » qu'après l'avoir trouvé")
+	check(quiz.listen_text(english, false) == "cat", "« cat » : on peut écouter le mot avant de répondre")
+	var leak := {"question": "Comment dit-on « bleu » ?", "choix": ["blue", "red"], "reponse": "blue", "audio": {"texte": "blue", "langue": "en"}, "indice": "x", "explication": "y"}
+	check(Quiz.problem(leak).contains("audio"), "une question dont « audio » donne la réponse est signalée")
 	for bank_id in ["anglais", "anglais_2"]:
 		for q in root.get_node("ContentDB").get_questions(bank_id)["questions"]:
+			for field in ["audio", "audio_reponse"]:
+				if q.has(field):
+					check(q[field].get("langue", "") == "en" and String(q[field].get("texte", "")) != "", "%s anglais valide %s" % [field, q["id"]])
 			if q.has("audio"):
-				check(q["audio"].get("langue", "") == "en" and String(q["audio"].get("texte", "")) != "", "audio anglais valide %s" % q["id"])
+				var heard := String(q["audio"]["texte"]).to_lower()
+				check(not Quiz.answers_of(q).any(func(r): return heard.contains(String(r).to_lower())), "« Écouter » ne donne pas la réponse : %s" % q["id"])
+	# Dans une vraie série : le bouton change après la bonne réponse.
+	var round := Control.new()
+	round.set_script(Quiz)
+	root.add_child(round)
+	var qs: Array = []
+	for i in 3:
+		var q: Dictionary = red.duplicate(true)
+		q["id"] = "rouge-%d" % i
+		q["competence"] = "essai"
+		q["classes"] = ["CM1"]
+		q["indice"] = "x"
+		q["explication"] = "y"
+		qs.append(q)
+	round.setup({"id": "essai_ecoute", "gardien": "Essai", "discipline": "Anglais", "questions": qs}, "CM1")
+	await process_frame
+	check(not round._listen.visible, "avant la réponse : pas de « Écouter » qui donnerait « red »")
+	round.solve_current()
+	check(round._listen.text == "Écouter la réponse" and round._listen.visible == has_en_voice, "après la bonne réponse : « Écouter la réponse » (si l'appareil a une voix anglaise)")
+	round.queue_free()
 	quiz.queue_free()
 	await process_frame
 	_finished.append("test_listen")

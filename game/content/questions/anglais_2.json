@@ -25,7 +25,7 @@
       "reponse": "Monday",
       "indice": "Il commence comme « Moon », la lune… comme lundi, le jour de la Lune !",
       "explication": "Lundi = Monday. Sunday = dimanche, Tuesday = mardi, Friday = vendredi.",
-      "audio": {
+      "audio_reponse": {
         "texte": "Monday",
         "langue": "en"
       }
@@ -71,7 +71,7 @@
       "reponse": "It's sunny",
       "indice": "Le soleil se dit « sun ».",
       "explication": "« It's sunny » = il y a du soleil. Windy = venteux, cloudy = nuageux.",
-      "audio": {
+      "audio_reponse": {
         "texte": "It's sunny",
         "langue": "en"
       }
@@ -117,7 +117,7 @@
       "reponse": "December",
       "indice": "Il ressemble beaucoup au mot français.",
       "explication": "Décembre = December.",
-      "audio": {
+      "audio_reponse": {
         "texte": "December",
         "langue": "en"
       }
@@ -186,7 +186,7 @@
       "reponse": "orange",
       "indice": "C'est presque pareil qu'en français !",
       "explication": "La couleur orange se dit aussi « orange ». Brown = marron, purple = violet, pink = rose.",
-      "audio": {
+      "audio_reponse": {
         "texte": "orange",
         "langue": "en"
       }
@@ -209,7 +209,7 @@
       "reponse": "Sunday",
       "indice": "Il commence comme « sun », le soleil.",
       "explication": "Dimanche = Sunday. Saturday = samedi.",
-      "audio": {
+      "audio_reponse": {
         "texte": "Sunday",
         "langue": "en"
       }
@@ -255,7 +255,7 @@
       "reponse": "winter",
       "indice": "C'est la saison de la neige.",
       "explication": "Hiver = winter.",
-      "audio": {
+      "audio_reponse": {
         "texte": "winter",
         "langue": "en"
       }
@@ -301,7 +301,7 @@
       "reponse": "July",
       "indice": "June, c'est juin.",
       "explication": "Juillet = July. June = juin, January = janvier, August = août.",
-      "audio": {
+      "audio_reponse": {
         "texte": "July",
         "langue": "en"
       }
@@ -370,8 +370,8 @@
       ],
       "indice": "One, two, three… ten, eleven, twelve.",
       "explication": "Three = 3, seven = 7, ten = 10, twelve = 12.",
-      "audio": {
-        "texte": "ten. three. twelve. seven.",
+      "audio_reponse": {
+        "texte": "three. seven. ten. twelve",
         "langue": "en"
       }
     },
@@ -400,8 +400,8 @@
       ],
       "indice": "On les met sur soi quand il fait froid.",
       "explication": "A coat = un manteau, a hat = un chapeau, a scarf = une écharpe.",
-      "audio": {
-        "texte": "a coat. a hat. a scarf. a cat. rain. a tree.",
+      "audio_reponse": {
+        "texte": "a coat. a hat. a scarf",
         "langue": "en"
       }
     },
@@ -427,6 +427,10 @@
       "audio": {
         "texte": "What is it?",
         "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "a strawberry",
+        "langue": "en"
       }
     },
     {
@@ -450,6 +454,10 @@
       "explication": "À 0 °C, il fait froid : « It's cold ».",
       "audio": {
         "texte": "Look at the thermometer. What's the weather like?",
+        "langue": "en"
+      },
+      "audio_reponse": {
+        "texte": "It's cold.",
         "langue": "en"
       }
     }
