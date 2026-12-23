@@ -9,6 +9,9 @@ const MAX_FAILED_ATTEMPTS := 5
 const IDLE_LIMIT_SEC := 120.0
 
 var save_path := "user://sauvegarde.json"
+## Version bêta (en ligne sous /beta/) : elle a sa propre sauvegarde, pour ne jamais
+## toucher à la partie de la version normale (même site, donc même stockage).
+var is_beta := false
 
 # --- Réglages parents -------------------------------------------------------
 var parent_salt := ""
@@ -37,6 +40,11 @@ var _idle_time := 0.0
 
 
 func _ready() -> void:
+	if OS.has_feature("web") and JavaScriptBridge.eval("location.pathname", true) is String:
+		is_beta = String(JavaScriptBridge.eval("location.pathname", true)).contains("/beta/")
+	if is_beta:
+		save_path = "user://sauvegarde_beta.json"
+		DisplayServer.window_set_title("%s (bêta)" % ProjectSettings.get_setting("application/config/name"))
 	load_game()
 
 

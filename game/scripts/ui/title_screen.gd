@@ -13,6 +13,9 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
 	var sub := UiKit.label("Retrouve les pages du Grand Livre avec Plume !", 24, UiKit.MUTED)
+	if GameState.is_beta:
+		sub.text = "Version bêta : pour essayer les nouveautés. Elle a sa propre partie."
+		sub.add_theme_color_override("font_color", Color("c0562f"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(sub)
 	var start := UiKit.button("Touche pour commencer", 420)

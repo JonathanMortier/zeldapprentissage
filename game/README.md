@@ -287,6 +287,14 @@ est animée par la carte graphique, les dessins sont des images préparées une 
   (celui de Godot gardait l'ancienne copie). Les navigateurs qui ont encore l'ancien service
   worker passent au nouveau d'eux-mêmes (en général dans les 24 h) ; pour forcer tout de suite,
   vider les données du site dans le navigateur, ou ouvrir le jeu dans un onglet privé.
+- **Version bêta (branche `develop`)** : chaque envoi sur `develop` met la bêta en ligne à
+  `https://<compte>.github.io/zeldapprentissage/beta/`, pour essayer les nouveautés avant de
+  les passer sur `main`. Pages ne publie qu'un site à la fois : chaque mise en ligne reconstruit
+  donc les deux branches (avec leurs tests) et les publie ensemble. Si la bêta ne passe pas ses
+  tests lors d'un envoi sur `main`, la version normale est quand même mise en ligne et `/beta/`
+  affiche une page d'attente. La bêta a **sa propre sauvegarde** (`sauvegarde_beta.json`) :
+  elle ne touche jamais à la partie de la version normale, même dans le même navigateur.
+  Elle se reconnaît au message orange de l'écran titre et à « (bêta) » dans l'onglet.
 - **Aperçu sur claude.ai** : le préréglage « Web (aperçu) » exporte une version sans
   installation (pas de service worker) dans `build/apercu/`. L'hébergeur ne sert pas les
   fichiers `.pck` : `python3 game/tools/preparer_apercu_web.py build/apercu` convertit les
