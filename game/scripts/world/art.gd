@@ -17,6 +17,7 @@ const FEET := {
 }
 
 static var _cache: Dictionary = {}
+static var _big_cache: Dictionary = {}
 
 
 static func texture(name: String) -> Texture2D:
@@ -40,3 +41,24 @@ static func draw(canvas: CanvasItem, name: String, at := Vector2.ZERO, flip := f
 		canvas.draw_set_transform(Vector2.ZERO)
 	else:
 		canvas.draw_texture_rect(tex, rect, false, modulate)
+
+
+## L'image `name` rendue nette en grand (portraits, gardien de l'écran des questions) :
+## le fichier SVG est exporté avec le jeu et redessiné à l'échelle voulue ; à défaut,
+## l'image importée est agrandie.
+static func big(name: String, scale: float) -> Texture2D:
+	var key := "%s@%.2f" % [name, scale]
+	if _big_cache.has(key):
+		return _big_cache[key]
+	var result: Texture2D = null
+	var path := "res://assets/images/%s.svg" % name
+	if FileAccess.file_exists(path):
+		var image := Image.new()
+		if image.load_svg_from_string(FileAccess.get_file_as_string(path), scale) == OK:
+			result = ImageTexture.create_from_image(image)
+	if result == null and texture(name) != null:
+		var img := texture(name).get_image()
+		img.resize(int(img.get_width() * scale), int(img.get_height() * scale))
+		result = ImageTexture.create_from_image(img)
+	_big_cache[key] = result
+	return result

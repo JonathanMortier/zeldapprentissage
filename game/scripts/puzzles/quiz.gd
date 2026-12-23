@@ -162,7 +162,7 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 func _build(level: String) -> void:
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_keeper = _big_svg(String(bank.get("image", "colonne")), 2.2)
+	_keeper = Art.big(String(bank.get("image", "colonne")), 2.2)
 	_scene = Control.new()
 	_scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scene.mouse_filter = Control.MOUSE_FILTER_STOP   # le monde derrière ne reçoit rien
@@ -428,22 +428,6 @@ func _set_help(mood: String) -> void:
 	box.content_margin_bottom = 10
 	_help.add_theme_stylebox_override("panel", box)
 	_feedback.add_theme_color_override("font_color", ink)
-
-
-## Une image SVG rendue nette à la taille voulue (le fichier SVG est exporté avec le jeu) ;
-## à défaut, l'image importée.
-func _big_svg(name: String, scale: float) -> Texture2D:
-	var path := "res://assets/images/%s.svg" % name
-	if FileAccess.file_exists(path):
-		var image := Image.new()
-		if image.load_svg_from_string(FileAccess.get_file_as_string(path), scale) == OK:
-			return ImageTexture.create_from_image(image)
-	var tex := Art.texture(name)
-	if tex == null:
-		return null
-	var img := tex.get_image()
-	img.resize(int(img.get_width() * scale), int(img.get_height() * scale))
-	return ImageTexture.create_from_image(img)
 
 
 ## Bouton de réponse : la lettre (A, B, C…) dans un carré à gauche, le texte ensuite.

@@ -24,7 +24,14 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    et les **temps maximum par jour et par semaine**. Sur téléphone, c'est le **clavier du téléphone**
    qui s'ouvre (pavé numérique pour le code) ; dans la version web, il est ouvert par
    `scripts/autoload/web_keyboard.gd`. Le code passe tout seul au champ suivant au 6e chiffre.
-3. **L'aventure** : Plume accueille l'enfant. On **touche le sol** (ou on clique) pour se déplacer,
+3. **L'aventure** : Plume accueille l'enfant. **Le haut de l'écran** est fait de pastilles
+   lisibles sur le décor (`scripts/ui/hud.gd`) : à gauche la carte de l'enfant (initiale, prénom,
+   niveau, pages du Grand Livre, étincelles, sablier) ; au centre l'objectif court (« réparer le
+   pont », « réveiller les 6 gardiens »…) avec un cristal par gardien, qui se remplit avec les
+   questions réussies et devient doré ; à droite des boutons ronds avec leur nom (Îles, Jeux, Son,
+   Parents). **Les dialogues** (`scripts/ui/dialogue_box.gd`) sont une boîte basse avec le
+   portrait de celui qui parle (Plume, l'ami, la pierre gravée), son nom sur une étiquette, des
+   points pour la réplique en cours et « Suivant » (rappel « Entrée » sauf sur téléphone). On **touche le sol** (ou on clique) pour se déplacer,
    ou on utilise les **flèches du clavier**. Toucher Plume donne de l'aide. La touche
    **Entrée** fait « Suivant » dans les dialogues, « Question suivante » / « Continuer » dans les
    questions, et lance le jeu depuis l'écran titre (sauf dans un champ de saisie).
@@ -107,7 +114,8 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    ![L'arcade des mini-jeux](../docs/captures/prototype_minijeux.png)
 
    ![Une question du gardien des Langues](../docs/captures/prototype_question.png)
-6. **Temps de jeu** : le sablier en haut à droite décompte le temps ; quand il est écoulé,
+6. **Temps de jeu** : le sablier (le rond vert de la carte de l'enfant, en haut à gauche, avec
+   les minutes qui restent ; il passe au rouge les 5 dernières minutes) décompte le temps ; quand il est écoulé,
    « Plume se repose ». Le temps passé dans une énigme est compté à part (« énigmes »),
    le temps passé dans l'espace parents ne compte pas.
 7. **Tableau de bord parents** (bouton *Espace parents*, avec le code), d'après la maquette :

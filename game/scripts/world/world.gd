@@ -336,6 +336,10 @@ func _build_ui() -> void:
 	dialogue = Control.new()
 	dialogue.set_script(DialogueBox)
 	ui.add_child(dialogue)
+	# Le portrait et la couleur de chaque ami, pour ses dialogues.
+	for id in ContentDB.friend_ids():
+		var data := ContentDB.get_friend(id)
+		dialogue.add_character(data.get("nom", "Un ami"), data.get("image", "ami_ecureuil"), Color(data.get("couleur", "#2f6fb0")))
 
 
 # ============================ Carte ============================
@@ -586,14 +590,22 @@ func update_objective() -> void:
 	var text := ""
 	var p := world_progress()
 	if not GameState.has_flag(wflag("pont_repare")):
-		text = "Objectif : réparer le pont · questions %d / %d" % [p.x, p.y]
+		text = "Objectif : réparer le pont"
 	elif p.x < p.y:
-		text = "Objectif : réussir toutes les questions des gardiens (%d / %d)" % [p.x, p.y]
+		text = "Objectif : réveiller les %d gardiens" % gardiens.size()
 	elif not GameState.pages.has(map.get("fiche_coffre", "")):
 		text = "Tous les cristaux brillent : ouvre le coffre !"
 	else:
 		text = "Monde terminé ! Le coffre mène au monde suivant."
 	hud.set_objective(text)
+	# Un cristal par gardien, rempli selon les questions réussies.
+	var crystals: Array = []
+	for id in gardiens.values():
+		var bank := ContentDB.get_questions(id)
+		var bp := bank_progress(id)
+		var color := Color(bank["couleur"]) if bank.has("couleur") else DashboardData.color_for(bank.get("discipline", ""))
+		crystals.append({"id": id, "couleur": color, "part": float(bp.x) / maxf(1.0, bp.y)})
+	hud.set_crystals(crystals)
 	_refresh_chest()
 
 
@@ -762,7 +774,7 @@ func _show_fiche(fiche_id: String) -> void:
 	if fiche.is_empty():
 		return
 	GameState.add_to_museum(fiche_id)
-	dialogue.show_lines(PackedStringArray([fiche.get("texte", "")]), fiche.get("titre", "Découverte"))
+	dialogue.show_lines(PackedStringArray([fiche.get("texte", "")]), fiche.get("titre", "Découverte"), "stele")
 
 
 func _open_parent_gate() -> void:

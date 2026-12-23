@@ -49,11 +49,12 @@ func _run() -> void:
 	await test_children(gs)
 	await test_enter_key(gs)
 	await test_listen(gs)
+	await test_hud_and_portraits(gs)
 	test_dashboard_data()
 	await test_dashboard(gs)
 
 	check(zone_done, "le parcours complet de la zone est allé jusqu'au bout")
-	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children", "test_enter_key", "test_listen"]:
+	for name in ["test_iso", "test_parent_code", "test_mastery", "test_play_time", "test_puzzle_generation", "test_full_zone", "test_dashboard_data", "test_dashboard", "test_touch_keyboard", "test_question_banks", "test_gardien", "test_world_fun", "test_minigames", "test_friends", "test_travel", "test_question_modes", "test_children", "test_enter_key", "test_listen", "test_hud_and_portraits"]:
 		check(_finished.has(name), "le test %s est allé jusqu'au bout (sinon : erreur de script)" % name)
 	print("%d vérifications, %d échec(s)" % [checks, failures])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(gs.save_path))
@@ -509,7 +510,7 @@ func test_gardien(gs: Node) -> void:
 	check(gs.sparks() == sparks_before + 2, "chaque étoile donne une étincelle")
 	var progress: Vector2i = world.bank_progress("maths")
 	check(progress.x == 3 and progress.y >= 9, "3 questions réussies sur toutes celles du gardien")
-	check(world.hud._objective.text.contains("3 / %d" % world.world_progress().y), "l'objectif compte les questions réussies")
+	check(is_equal_approx(world.hud.crystal_part("maths"), 3.0 / progress.y), "le cristal du gardien se remplit dans le bandeau du haut")
 	check(not gs.pages.has("page_maths") and not world.props[maths_cell].done, "pas de page tant que toutes les questions ne sont pas réussies")
 	check(is_equal_approx(world.props[maths_cell].progress, 3.0 / progress.y), "le cristal se remplit")
 	while world.dialogue.is_open():
@@ -1178,3 +1179,48 @@ func test_listen(gs: Node) -> void:
 	quiz.queue_free()
 	await process_frame
 	_finished.append("test_listen")
+
+
+## Le haut de l'écran en pastilles, et le portrait de celui qui parle.
+func test_hud_and_portraits(gs: Node) -> void:
+	_reset(gs)
+	gs.child_name = "Lina"
+	gs.flags = {"intro_vue": true}
+	var world: Node2D = load("res://scenes/world.tscn").instantiate()
+	root.add_child(world)
+	await process_frame
+	var hud: Control = world.hud
+	hud.refresh()
+	check(hud._name.text == "Lina" and hud._initial.text == "L", "la carte de l'enfant montre son prénom et son initiale")
+	check(hud._pages.text == "0 page", "les pages du Grand Livre")
+	check(hud._crystals.size() == world.gardiens.size(), "un cristal par gardien dans le bandeau")
+	check(hud._objective.text == "Objectif : réparer le pont", "objectif court, sans « questions 0 / 118 »")
+	for id in ["jeux", "son", "parents"]:
+		check(hud.find_child(id, true, false) is Button, "bouton rond « %s »" % id)
+	var games := [false]
+	hud.games_requested.connect(func(): games[0] = true)
+	(hud.find_child("jeux", true, false) as Button).pressed.emit()
+	check(games[0], "le bouton Jeux ouvre les mini-jeux")
+	gs.daily_minutes = 45
+	hud.refresh()
+	check(hud._hourglass.visible and hud._time.text == "45", "le sablier montre les minutes qui restent")
+	# Dialogues : portrait de Plume, d'un ami, de la pierre gravée.
+	world.dialogue.show_lines(PackedStringArray(["Bonjour !"]))
+	check(world.dialogue.current_portrait() != null and world.dialogue._speaker.text == "Plume", "Plume parle avec son portrait")
+	world.dialogue._advance()
+	if not world.friends.is_empty():
+		var data: Dictionary = root.get_node("ContentDB").get_friend(world.friends.keys()[0])
+		world.dialogue.show_lines(PackedStringArray(["Salut !"]), data["nom"])
+		check(world.dialogue.current_portrait() != null, "un ami parle avec son portrait")
+		world.dialogue._advance()
+	world.dialogue.show_lines(PackedStringArray(["Il était une fois…"]), "Découverte", "stele")
+	check(world.dialogue.current_portrait() != null, "la pierre gravée a aussi son image")
+	world.dialogue.show_lines(PackedStringArray(["un", "deux", "trois"]), "Quelqu'un")
+	check(world.dialogue.current_portrait() == null and world.dialogue._dots.visible, "sans portrait connu : pas d'image, des points pour les répliques")
+	world.dialogue._advance()
+	world.dialogue._advance()
+	world.dialogue._advance()
+	world.queue_free()
+	await process_frame
+	_reset(gs)
+	_finished.append("test_hud_and_portraits")

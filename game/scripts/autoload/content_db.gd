@@ -35,6 +35,15 @@ func load_json(relative_path: String) -> Dictionary:
 
 
 ## Un ami et ses énigmes (content/amis/<id>.json).
+## Les identifiants de tous les amis (un fichier par ami dans content/amis).
+func friend_ids() -> Array:
+	var ids: Array = []
+	for f in DirAccess.get_files_at("res://content/amis"):
+		if f.ends_with(".json"):
+			ids.append(f.get_basename())
+	return ids
+
+
 func get_friend(friend_id: String) -> Dictionary:
 	return load_json("amis/%s.json" % friend_id)
 
