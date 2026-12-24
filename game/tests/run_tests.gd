@@ -698,6 +698,20 @@ func test_world_fun(gs: Node) -> void:
 
 
 func test_minigames(gs: Node) -> void:
+	# Sur téléphone en largeur (1067 × 600 points), le menu des mini-jeux tient à l'écran.
+	UiKit.phone = true
+	var menu := Control.new()
+	menu.set_script(load("res://scripts/minigames/arcade.gd"))
+	menu.parent_mode = true
+	root.add_child(menu)
+	for f in 3:
+		await process_frame
+	var card: PanelContainer = menu.find_children("*", "PanelContainer", true, false)[0]
+	var need: Vector2 = card.get_combined_minimum_size()
+	check(need.x <= 1047 and need.y <= 580, "menu des mini-jeux : tient sur un téléphone en largeur (%d × %d)" % [need.x, need.y])
+	menu.queue_free()
+	UiKit.phone = false
+	await process_frame
 	gs.flags = {"intro_vue": true, "pont_repare": true}
 	gs.pages = []
 	var world: Node2D = load("res://scenes/world.tscn").instantiate()

@@ -26,7 +26,8 @@ func _ready() -> void:
 	_screen = Control.new()
 	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_screen)
-	var col := UiKit.centered_card(_screen, Color(0.05, 0.08, 0.15, 0.88), 1080)
+	# Sur téléphone (écran de 1067 points de large), les tuiles sont un peu plus petites.
+	var col := UiKit.centered_card(_screen, Color(0.05, 0.08, 0.15, 0.88), 1000 if UiKit.phone else 1080)
 	col.add_child(UiKit.label("Les mini-jeux de Plume", 32, UiKit.NIGHT))
 	var sub := "Mode essai parent : tous les jeux sont ouverts, le temps ne compte pas." if parent_mode \
 		else "Chaque monde terminé débloque un nouveau jeu."
@@ -34,7 +35,9 @@ func _ready() -> void:
 	_tiles = HBoxContainer.new()
 	_tiles.add_theme_constant_override("separation", 18)
 	col.add_child(_tiles)
-	var back := UiKit.button("Retour", 200)
+	var back := UiKit.button("Retour", 240)
+	back.name = "retour"
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	back.pressed.connect(func(): closed.emit())
 	col.add_child(back)
 	_fill_tiles()
@@ -61,7 +64,7 @@ func _fill_tiles() -> void:
 		var info: Dictionary = _data.get("minijeux", {}).get(id, {})
 		var open := is_open(id)
 		var tile := Button.new()
-		tile.custom_minimum_size = Vector2(330, 330)
+		tile.custom_minimum_size = Vector2(300, 290) if UiKit.phone else Vector2(330, 330)
 		tile.focus_mode = Control.FOCUS_NONE
 		tile.disabled = not open
 		var box := VBoxContainer.new()
@@ -73,7 +76,7 @@ func _fill_tiles() -> void:
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tile.add_child(box)
 		var preview := Control.new()
-		preview.custom_minimum_size = Vector2(0, 170)
+		preview.custom_minimum_size = Vector2(0, 150 if UiKit.phone else 170)
 		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		preview.draw.connect(_draw_preview.bind(preview, id, open))
 		box.add_child(preview)

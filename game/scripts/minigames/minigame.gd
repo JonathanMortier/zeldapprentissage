@@ -133,6 +133,7 @@ func game_over(title := "Partie terminée !") -> void:
 	_update_score()
 	_message.text = "%s\nScore : %d%s" % [title, score, "\nNouveau record !" if record else ""]
 	_shade.visible = true
+	board.queue_redraw()   # le plateau ne montre plus les consignes de jeu
 	for child in _over_box.get_children():
 		child.queue_free()
 	var again := UiKit.button("Rejouer", 220)
