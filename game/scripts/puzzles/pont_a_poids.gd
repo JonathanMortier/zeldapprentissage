@@ -90,55 +90,88 @@ func setup(puzzle: Dictionary, child_level: String) -> void:
 	_refresh()
 
 
+## Écran compact pour tenir sur un téléphone en largeur : à gauche le nombre gravé, le plateau
+## et les blocs ; à droite, en colonne, les boutons (« Vérifier » en premier, toujours visible).
 func _build() -> void:
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var column := UiKit.centered_card(self, Color(0.05, 0.08, 0.15, 0.72), 900)
-	column.add_child(UiKit.label(config.get("titre", "Énigme"), 34, UiKit.NIGHT))
-	column.add_child(UiKit.label(config.get("consigne", ""), 22, UiKit.MUTED))
+	var card := UiKit.centered_card(self, Color(0.05, 0.08, 0.15, 0.72), 1020)
+	card.add_theme_constant_override("separation", 10)
+	var body := HBoxContainer.new()
+	body.add_theme_constant_override("separation", 22)
+	card.add_child(body)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("separation", 10)
+	body.add_child(column)
 
-	var goal := HBoxContainer.new()
-	goal.add_theme_constant_override("separation", 24)
-	goal.alignment = BoxContainer.ALIGNMENT_BEGIN
-	goal.add_child(UiKit.label("Nombre gravé :", 26, UiKit.INK, false))
-	var target_label := UiKit.label(str(target), 56, UiKit.NIGHT, false)
-	goal.add_child(target_label)
-	goal.add_child(UiKit.label("Sur le plateau :", 26, UiKit.INK, false))
-	_sum_label = UiKit.label("0", 56, Color("6a4ce2"), false)
-	goal.add_child(_sum_label)
-	column.add_child(goal)
+	var head := HBoxContainer.new()
+	head.add_theme_constant_override("separation", 18)
+	var title := UiKit.label(config.get("titre", "Énigme"), 30, UiKit.NIGHT, false)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(title)
+	head.add_child(_counter("Nombre gravé", str(target), UiKit.NIGHT))
+	var sum_box := _counter("Sur le plateau", "0", Color("6a4ce2"))
+	_sum_label = sum_box.get_child(1)
+	head.add_child(sum_box)
+	column.add_child(head)
+	column.add_child(UiKit.label(config.get("consigne", ""), 20, UiKit.MUTED))
 
-	column.add_child(UiKit.label("Plateau (touche un bloc pour l'enlever)", 20, UiKit.MUTED))
+	column.add_child(UiKit.label("Plateau (touche un bloc pour l'enlever)", 18, UiKit.MUTED))
 	_plate = HFlowContainer.new()
-	_plate.custom_minimum_size = Vector2(0, 84)
+	_plate.custom_minimum_size = Vector2(0, 76)
 	_plate.add_theme_constant_override("h_separation", 12)
 	column.add_child(_plate)
 
-	column.add_child(UiKit.label("Blocs disponibles (touche un bloc pour le poser)", 20, UiKit.MUTED))
+	column.add_child(UiKit.label("Blocs disponibles (touche un bloc pour le poser)", 18, UiKit.MUTED))
 	_stock = HFlowContainer.new()
 	_stock.add_theme_constant_override("h_separation", 12)
-	_stock.add_theme_constant_override("v_separation", 12)
+	_stock.add_theme_constant_override("v_separation", 10)
 	column.add_child(_stock)
 
-	_feedback = UiKit.label("", 22, UiKit.INK)
-	_feedback.custom_minimum_size = Vector2(0, 64)
+	_feedback = UiKit.label("", 21, UiKit.INK)
 	column.add_child(_feedback)
 
-	var actions := HBoxContainer.new()
+	var actions := VBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)
-	var check := UiKit.button("Vérifier", 180)
+	actions.custom_minimum_size.x = 200
+	body.add_child(actions)
+	var check := UiKit.button("Vérifier", 200)
+	check.name = "verifier"
+	check.add_theme_stylebox_override("normal", UiKit._box(Color("2e9e5b"), 14))
+	check.add_theme_stylebox_override("hover", UiKit._box(Color("2e9e5b").lightened(0.1), 14))
 	check.pressed.connect(_on_check)
 	actions.add_child(check)
-	_hint_button = UiKit.button("Un indice ?", 180)
+	_hint_button = UiKit.button("Un indice ?", 200)
 	_hint_button.pressed.connect(_on_hint)
 	actions.add_child(_hint_button)
-	var clear := UiKit.button("Tout enlever", 180)
+	var clear := UiKit.button("Tout enlever", 200)
 	clear.pressed.connect(func(): placed.clear(); _refresh())
 	actions.add_child(clear)
-	var leave := UiKit.button("Plus tard", 150)
+	var leave := UiKit.button("Plus tard", 200)
 	leave.pressed.connect(func(): closed.emit())
 	actions.add_child(leave)
-	column.add_child(actions)
+
+
+## Un petit compteur : son nom au-dessus, le nombre en gros.
+func _counter(caption: String, value: String, color: Color) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", -6)
+	var top := UiKit.label(caption, 17, UiKit.MUTED, false)
+	top.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(top)
+	var number := UiKit.label(value, 44, color, false)
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(number)
+	return box
+
+
+## Entrée = « Vérifier ».
+func _input(event: InputEvent) -> void:
+	if is_visible_in_tree() and not _finished and UiKit.is_enter(event, get_viewport()):
+		get_viewport().set_input_as_handled()
+		_on_check()
 
 
 func current_sum() -> int:

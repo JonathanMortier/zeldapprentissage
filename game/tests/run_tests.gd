@@ -36,7 +36,7 @@ func _run() -> void:
 	test_parent_code(gs)
 	test_mastery()
 	test_play_time(gs)
-	test_puzzle_generation()
+	await test_puzzle_generation()
 	await test_full_zone(gs)
 	await test_touch_keyboard(gs)
 	test_question_banks(gs)
@@ -153,6 +153,21 @@ func test_puzzle_generation() -> void:
 				total += draw["blocs"][i]
 			check(total == draw["cible"], "solution juste (%s, tirage %d)" % [lv, seed])
 			check(draw["blocs"].size() == int(settings["nb_blocs"]), "nombre de blocs (%s)" % lv)
+	# Sur un téléphone en largeur (600 points de haut), l'énigme tient sans rien couper,
+	# même au niveau qui a le plus de blocs et avec un long message d'aide.
+	for lv in ["CP", "6e"]:
+		var bridge := Control.new()
+		bridge.set_script(Bridge)
+		root.add_child(bridge)
+		bridge.setup(puzzle, lv)
+		bridge._feedback.text = "Rappel : il te manque 125. Cherche un bloc qui vaut 125, ou deux blocs qui font 125 ensemble."
+		for f in 3:
+			await process_frame
+		var card: PanelContainer = bridge.find_children("*", "PanelContainer", true, false)[0]
+		var need: Vector2 = card.get_combined_minimum_size()
+		check(need.y <= 580 and need.x <= 1060, "énigme du pont : tient sur un téléphone en largeur (%s, %d × %d)" % [lv, need.x, need.y])
+		check(bridge.find_child("verifier", true, false) != null, "bouton « Vérifier »")
+		bridge.queue_free()
 	_finished.append("test_puzzle_generation")
 
 
