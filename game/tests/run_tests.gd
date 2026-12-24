@@ -480,8 +480,31 @@ func test_gardien(gs: Node) -> void:
 		var reachable_before: bool = not world.path_to(cell).is_empty()
 		var side_before: bool = world.gardiens[cell] in ["maths", "francais"]
 		check(reachable_before == side_before, "gardien %s accessible seulement du bon côté du pont" % world.gardiens[cell])
+	# Les piliers du savoir occupent 4 cases (2 × 2) et ne coupent aucun chemin.
+	for cell in world.gardiens:
+		var block: Array = world.gardien_block(cell)
+		check(block.size() == 4 and world.props[cell].big > 1.0, "le pilier %s occupe 4 cases" % world.gardiens[cell])
+		check(block.all(func(c): return not world.is_walkable(c)), "on ne marche pas sur le pilier %s" % world.gardiens[cell])
+		for f in world.friends.values():
+			check(not block.has(f.home), "la maison de %s n'est pas sous un pilier" % f.id)
+	for id in ["pied_des_montagnes", "bois_d_automne"]:
+		var other: Node2D = load("res://scenes/world.tscn").instantiate()
+		other.map_id = id
+		root.add_child(other)
+		await process_frame
+		for cell in other.gardiens:
+			check(other.gardien_block(cell).size() == 4, "%s : pilier %s sur 4 cases" % [id, other.gardiens[cell]])
+		other.queue_free()
+		await process_frame
+	# Grande zone à toucher : en haut du cristal comme sur une case du pilier.
+	var prop: Node2D = world.props[maths_cell]
+	check(prop.hit(prop.position + Vector2(0, -92 * prop.big)), "toucher le cristal du pilier")
+	check(prop.hit(prop.position + Vector2(-25 * prop.big, -30)), "toucher le bas du pilier")
+	var corner: Vector2i = world.gardien_block(maths_cell).filter(func(c): return c != maths_cell)[0]
+	world._on_cell_tapped(corner)
+	check(world._pending == "gardien:%d,%d" % [maths_cell.x, maths_cell.y], "toucher une autre case du pilier mène au gardien")
 	# Toucher le gardien : le héros y va et la série de questions s'ouvre.
-	world._on_cell_tapped(maths_cell)
+	world._on_tap(prop.position + Vector2(0, -92 * prop.big))
 	for i in 900:
 		await process_frame
 		if world.overlay != null:

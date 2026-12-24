@@ -21,6 +21,7 @@ var theme := ""            ## arbres : décor du monde (voir TREES)
 var label_text := ""
 var color := Color.WHITE   ## couleur de la matière (gardiens)
 var done := false          ## gardien : toutes ses questions sont réussies
+var big := 1.0            ## gardien : taille du dessin (1.8 quand il occupe 2 × 2 cases)
 var progress := 0.0:       ## gardien : part des questions réussies (0 à 1)
 	set(value):
 		progress = value
@@ -115,6 +116,11 @@ func _draw_chest() -> void:
 ## La jauge autour du cristal se remplit avec les questions réussies ;
 ## quand tout est réussi, le cristal devient doré.
 func _draw_gardien() -> void:
+	if big != 1.0:
+		# Ombre sous le grand pilier (les 2 × 2 cases), puis tout le pilier agrandi.
+		draw_set_transform(Vector2(0, 6), 0.0, Vector2(1, 0.5))
+		draw_circle(Vector2.ZERO, 30.0 * big, Color(0.15, 0.25, 0.1, 0.22))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(big, big))
 	Art.draw(self, "colonne")
 	_label(Vector2(0, -26), label_text, 22, Color("3f3a30"))
 	var y := -92.0 + sin(_time * 2.0) * 4.0
@@ -142,6 +148,15 @@ func _draw_gardien() -> void:
 		var t := fmod(_time, 2.5)
 		if t < 0.6:   # petit éclat qui passe de temps en temps
 			draw_colored_polygon(Effects.star(center + Vector2(8, -12), 8 * sin(t / 0.6 * PI), 2, 4), Color.WHITE)
+
+
+## Gardien : toucher n'importe où sur le pilier ou son cristal (zone large, pour les doigts).
+func hit(point: Vector2) -> bool:
+	if kind != "gardien":
+		return false
+	var w := 70.0 * big
+	var top := 150.0 * big
+	return Rect2(position + Vector2(-w / 2.0, -top), Vector2(w, top + 24.0 * big)).has_point(point)
 
 
 func _label(at: Vector2, text: String, size: int, col: Color) -> void:

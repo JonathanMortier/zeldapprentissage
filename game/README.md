@@ -43,7 +43,10 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    **coffre** : une page du Grand Livre, rangée dans le musée.
 5b. **Les gardiens du savoir** : six colonnes surmontées d'un cristal de la couleur de leur matière
    (mathématiques et français avant la rivière ; anglais, histoire, géographie et sciences après le
-   pont). Toucher un gardien ouvre une **série de 3 questions** choisies selon le niveau de l'enfant
+   pont). Chaque pilier occupe **4 cases (2 × 2)** : la case de son chiffre sur la carte et trois
+   cases d'herbe à côté, choisies pour ne couper aucun chemin (`_make_big_gardien` dans
+   `world.gd`). On peut le toucher sur tout son dessin, colonne et cristal compris, ou sur
+   n'importe laquelle de ses cases. Toucher un gardien ouvre une **série de 3 questions** choisies selon le niveau de l'enfant
    en commençant par les compétences les moins maîtrisées. Une erreur affiche un indice et on
    réessaie ; chaque bonne réponse du premier coup vaut **une étoile** (et une étincelle). La
    première série terminée donne une page du Grand Livre et le cristal se rallume en doré.

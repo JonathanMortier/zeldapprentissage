@@ -43,6 +43,7 @@ var entities: Node2D
 var props: Dictionary = {}          ## case -> nœud du décor
 var special: Dictionary = {}        ## lettre -> case (P, L, B, C, M)
 var gardiens: Dictionary = {}       ## case -> identifiant de la banque de questions
+var gardien_cells: Dictionary = {}  ## chacune des 4 cases d'un pilier -> case du gardien
 var bushes: Dictionary = {}         ## case -> true si le buisson cache une étincelle
 var sparks: Dictionary = {}         ## case -> étincelle posée par terre
 var hud: Control
@@ -134,6 +135,8 @@ func _build_world() -> void:
 				gardiens[cell] = bank_id
 				_refresh_gardien(cell)
 			astar.set_point_solid(cell, not is_walkable(cell))
+	for cell in gardiens:
+		_make_big_gardien(cell)
 
 	player = Node2D.new()
 	player.set_script(PlayerScript)
@@ -153,6 +156,39 @@ func _build_world() -> void:
 	entities.add_child(plume)
 	_add_butterflies()
 	_add_friends()
+
+
+## Le pilier du savoir occupe 2 × 2 cases : celle de son chiffre sur la carte et trois cases
+## d'herbe à côté (choisies pour ne couper aucun chemin). Il est dessiné en grand, au milieu.
+const GARDIEN_SIZE := 1.8
+
+func _make_big_gardien(cell: Vector2i) -> void:
+	for corner in [Vector2i(0, -1), Vector2i(-1, -1), Vector2i(0, 0), Vector2i(-1, 0)]:
+		var block: Array[Vector2i] = []
+		for d in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]:
+			block.append(cell + corner + d)
+		var free := block.all(func(c): return c == cell or (cell_char(c) in [".", "f"] and not gardien_cells.has(c)))
+		if not free:
+			continue
+		var center := Vector2.ZERO
+		for c in block:
+			center += Iso.to_screen(c) / 4.0
+			gardien_cells[c] = cell
+			astar.set_point_solid(c, true)
+		props[cell].position = center
+		props[cell]._base_y = center.y
+		props[cell].big = GARDIEN_SIZE
+		return
+	gardien_cells[cell] = cell   # pas de place : il reste sur une seule case
+
+
+## Les cases occupées par le pilier de ce gardien.
+func gardien_block(cell: Vector2i) -> Array[Vector2i]:
+	var block: Array[Vector2i] = []
+	for c in gardien_cells:
+		if gardien_cells[c] == cell:
+			block.append(c)
+	return block
 
 
 ## Les amis du monde (« amis » dans la carte : identifiant -> case de leur maison).
@@ -351,6 +387,8 @@ func cell_char(cell: Vector2i) -> String:
 
 
 func is_walkable(cell: Vector2i) -> bool:
+	if gardien_cells.has(cell):
+		return false
 	var ch := cell_char(cell)
 	if ch == "=":
 		return GameState.has_flag(wflag("pont_repare"))
@@ -365,8 +403,16 @@ func path_to(target: Vector2i) -> Array[Vector2i]:
 	if is_walkable(target):
 		return astar.get_id_path(start, target)
 	var best: Array[Vector2i] = []
-	for dir in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
-		var n: Vector2i = target + dir
+	# Un pilier du savoir : on peut s'arrêter à côté de n'importe laquelle de ses cases.
+	var targets: Array[Vector2i] = [target]
+	if gardien_cells.has(target):
+		targets = gardien_block(gardien_cells[target])
+	var around: Array[Vector2i] = []
+	for t in targets:
+		for dir in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if not around.has(t + dir):
+				around.append(t + dir)
+	for n in around:
 		if not astar.region.has_point(n) or not is_walkable(n):
 			continue
 		var p := astar.get_id_path(start, n)
@@ -428,6 +474,11 @@ func _on_tap(point: Vector2) -> void:
 	if player.hit(point) and not player.is_moving():
 		change_hat()
 		return
+	# Les piliers du savoir se touchent sur tout leur dessin (colonne et cristal).
+	for cell in gardiens:
+		if props[cell].hit(point):
+			_on_cell_tapped(cell)
+			return
 	_on_cell_tapped(Iso.to_cell(point))
 
 
@@ -453,7 +504,8 @@ func _on_cell_tapped(cell: Vector2i, interact := true) -> void:
 			_pending = "chest"
 		"M":
 			_pending = "stone"
-	if gardiens.has(cell):
+	if gardien_cells.has(cell):
+		cell = gardien_cells[cell]
 		_pending = "gardien:%d,%d" % [cell.x, cell.y]
 	if bushes.has(cell):
 		_pending = "buisson:%d,%d" % [cell.x, cell.y]
@@ -671,8 +723,8 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	GameState.set_flag("gardien_fini_" + bank_id)
 	GameState.add_page("page_" + bank_id)
 	Sons.play("recompense")
-	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "sparkle", 24)
-	Effects.spawn(entities, Iso.to_screen(cell) + Vector2(0, -76), "confetti", 30)
+	Effects.spawn(entities, props[cell].position + Vector2(0, -92 * props[cell].big), "sparkle", 24)
+	Effects.spawn(entities, props[cell].position + Vector2(0, -92 * props[cell].big), "confetti", 30)
 	player.hop()
 	update_objective()
 	var lines := _lines("gardien_page", values)
