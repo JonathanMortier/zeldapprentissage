@@ -28,6 +28,7 @@ const HELP := Color("fff3d6")         ## bandeau de Plume
 const HELP_INK := Color("6b4a12")
 const LETTERS := "ABCDEFGH"
 const SIDE := 330                     ## place du gardien, à gauche de la carte
+const SIDE_PHONE := 190               ## sur téléphone : gardien plus petit, carte plus large
 
 static var recent: Array = []   ## questions posées récemment (pour varier)
 
@@ -51,7 +52,9 @@ var _picture: TextureRect
 var _order_row: HFlowContainer   ## mode « ordre » : les éléments déjà rangés
 var _placed: Array = []          ## mode « ordre » : éléments rangés jusqu'ici
 var _selected: Dictionary = {}   ## mode « plusieurs » : réponses cochées
-var _validate: Button            ## mode « plusieurs »
+var _validate: Button            ## « Valider » : modes « choix » et « plusieurs »
+var _picked := ""                ## mode « choix » : réponse touchée, pas encore validée
+var _picked_button: Button
 var _listen: Button              ## « Écouter » : seulement pour les mots en anglais
 var _finished_sent := false      ## « Continuer » n'agit qu'une fois
 var _color := Color("2f6fb0")    ## couleur de la matière (bandeau, cristal)
@@ -165,7 +168,7 @@ func setup(bank_data: Dictionary, level: String, rng: RandomNumberGenerator = nu
 func _build(level: String) -> void:
 	theme = UiKit.theme()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_keeper = Art.big(String(bank.get("image", "colonne")), 2.2)
+	_keeper = Art.big(String(bank.get("image", "colonne")), 1.45 if UiKit.phone else 2.2)
 	_scene = Control.new()
 	_scene.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_scene.mouse_filter = Control.MOUSE_FILTER_STOP   # le monde derrière ne reçoit rien
@@ -238,17 +241,17 @@ func _build(level: String) -> void:
 	body.add_theme_constant_override("margin_bottom", 14)
 	scroller.add_child(body)
 	_column = VBoxContainer.new()
-	_column.add_theme_constant_override("separation", 18)
+	_column.add_theme_constant_override("separation", 12 if UiKit.phone else 18)
 	body.add_child(_column)
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 22)
 	_picture = TextureRect.new()
-	_picture.custom_minimum_size = Vector2(220, 165)
+	_picture.custom_minimum_size = Vector2(150, 112) if UiKit.phone else Vector2(220, 165)
 	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_picture.visible = false
 	head.add_child(_picture)
-	_question = UiKit.label("", 31, TEXT)
+	_question = UiKit.label("", 34 if UiKit.phone else 31, TEXT)
 	_question.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_question.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(_question)
@@ -320,10 +323,11 @@ func _layout() -> void:
 		return
 	var w := size.x if size.x > 0 else 1280.0
 	var h := size.y if size.y > 0 else 720.0
-	var card_w := clampf(w - SIDE - 60, 640, 900)
-	var x0 := maxf(20.0, (w - SIDE - card_w) / 2.0)
-	_frame.add_theme_constant_override("margin_left", int(x0 + SIDE))
-	_frame.add_theme_constant_override("margin_right", int(maxf(20.0, w - x0 - SIDE - card_w)))
+	var side := _side()
+	var card_w := clampf(w - side - 60, 640, 900)
+	var x0 := maxf(20.0 if not UiKit.phone else 10.0, (w - side - card_w) / 2.0)
+	_frame.add_theme_constant_override("margin_left", int(x0 + side))
+	_frame.add_theme_constant_override("margin_right", int(maxf(20.0, w - x0 - side - card_w)))
 	# La carte prend la hauteur de son contenu (au plus tout l'écran ; au-delà, le corps défile).
 	var need := _header.get_combined_minimum_size().y + _column.get_combined_minimum_size().y + 36
 	if _footer.visible:
@@ -335,6 +339,10 @@ func _layout() -> void:
 
 
 ## Après un changement de contenu (question suivante, bravo, étoiles) : la carte s'ajuste.
+func _side() -> float:
+	return SIDE_PHONE if UiKit.phone else SIDE
+
+
 func _relayout() -> void:
 	if not _relayout_queued:
 		_relayout_queued = true
@@ -359,15 +367,15 @@ func _draw_scene() -> void:
 	_scene.draw_rect(Rect2(0, h - 210, w, 210), GRASS)
 	if _card == null:
 		return
-	var feet := Vector2(_card.position.x - SIDE / 2.0, h - 70)
+	var feet := Vector2(_card.position.x - _side() / 2.0, h - 70)
 	_scene.draw_set_transform(feet + Vector2(0, 8), 0.0, Vector2(1, 0.22))
-	_scene.draw_circle(Vector2.ZERO, 105, Color(0.15, 0.3, 0.12, 0.45))
+	_scene.draw_circle(Vector2.ZERO, 70.0 if UiKit.phone else 105.0, Color(0.15, 0.3, 0.12, 0.45))
 	_scene.draw_set_transform(Vector2.ZERO)
 	if _keeper:
 		var ks := _keeper.get_size()
 		_scene.draw_texture_rect(_keeper, Rect2(feet - Vector2(ks.x / 2.0, ks.y - 22), ks), false)
 		if not bank.has("image"):
-			_draw_crystal(feet + Vector2(0, -ks.y - 32), 1.9)
+			_draw_crystal(feet + Vector2(0, -ks.y - 32), 1.3 if UiKit.phone else 1.9)
 	# Pointe de la bulle, vers le cristal du gardien (ou la tête de l'ami).
 	var head_y := feet.y - (_keeper.get_size().y + 32 if _keeper and not bank.has("image") else (_keeper.get_size().y * 0.7 if _keeper else 200.0))
 	var tip_y := clampf(head_y, _card.position.y + 60, _card.position.y + _card.size.y - 40)
@@ -439,9 +447,9 @@ func _answer_button(text: String, letter: String) -> Button:
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	b.custom_minimum_size = Vector2(0, 64)
+	b.custom_minimum_size = Vector2(0, 78 if UiKit.phone else 64)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.add_theme_font_size_override("font_size", 25)
+	b.add_theme_font_size_override("font_size", 29 if UiKit.phone else 25)
 	var badge := Label.new()
 	badge.text = letter
 	badge.name = "lettre"
@@ -467,6 +475,7 @@ func _style_answer(b: Button, state: String) -> void:
 		"": [Color.WHITE, Color("d9d2c0"), TEXT, Color("e3ecf8"), Color("2f6fb0")],
 		"bon": [Color("dff3e5"), Color("2e8a52"), Color("1d5e37"), Color("2e8a52"), Color.WHITE],
 		"faux": [Color("fbeeeb"), Color("e3b4ab"), Color("8f3324"), Color("f3d3cc"), Color("a3392a")],
+		"choisi": [Color("e3ecf8"), Color("2f6fb0"), TEXT, Color("2f6fb0"), Color.WHITE],
 	}
 	var look: Array = looks[state]
 	var normal := _answer_box(look[0], look[1])
@@ -531,7 +540,7 @@ func _show_question() -> void:
 	_gems.queue_redraw()
 	_relayout()
 	_question.text = q.get("question", "")
-	_feedback.text = "Prends ton temps. Si tu bloques, demande un indice !"
+	_feedback.text = "Touche une réponse, puis « Valider ». Si tu bloques, demande un indice !"
 	_set_help("")
 	_next.visible = false
 	_hint.visible = true
@@ -551,8 +560,10 @@ func _show_question() -> void:
 	_listen.custom_minimum_size.x = 150
 	var kind := type_of(q)
 	_order_row.visible = kind == "ordre"
-	_validate.visible = kind == "plusieurs"
-	_validate.disabled = false
+	_validate.visible = kind != "ordre"
+	_validate.disabled = kind == "choix"   # « choix » : d'abord toucher une réponse
+	_picked = ""
+	_picked_button = null
 	if kind == "ordre":
 		_order_row.add_child(_order_hint())
 	var choices: Array = (q.get("elements", []) if kind == "ordre" else q.get("choix", [])).duplicate()
@@ -567,7 +578,7 @@ func _show_question() -> void:
 		var c: String = String(choices[i])
 		var b := _answer_button(c, LETTERS[i % LETTERS.length()])
 		if tex != null or choices.size() > 4:
-			b.custom_minimum_size.y = 58
+			b.custom_minimum_size.y = 64 if UiKit.phone else 58
 		match kind:
 			"ordre":
 				b.pressed.connect(place.bind(String(c), b))
@@ -575,7 +586,7 @@ func _show_question() -> void:
 				b.toggle_mode = true
 				b.toggled.connect(_on_toggled.bind(String(c)))
 			_:
-				b.pressed.connect(choose.bind(String(c), b))
+				b.pressed.connect(pick_answer.bind(String(c), b))
 		_choices.add_child(b)
 	if kind == "plusieurs":
 		_feedback.text = "Il y a plusieurs bonnes réponses : touche-les toutes, puis « Valider »."
@@ -596,6 +607,12 @@ func choose(answer: String, button: Button = null) -> bool:
 		return false
 	if type_of(q) != "choix":
 		return false
+	# La réponse choisie (en bleu) est maintenant vérifiée : on oublie le choix.
+	if _picked_button and is_instance_valid(_picked_button) and _picked_button.text != answer and not _picked_button.disabled:
+		_style_answer(_picked_button, "")
+	_picked = ""
+	_picked_button = null
+	_validate.disabled = true
 	if answer == q.get("reponse", ""):
 		_mark(answer, true)
 		_succeed(button)
@@ -646,10 +663,51 @@ func _on_toggled(on: bool, answer: String) -> void:
 		_selected.erase(answer)
 
 
-## Mode « plusieurs » : vérifie les réponses cochées.
+## Mode « choix » : l'enfant touche une réponse (elle devient bleue) ; « Valider » la vérifie.
+## Toucher une autre réponse change le choix. Évite les erreurs d'un doigt qui glisse.
+func pick_answer(answer: String, button: Button = null) -> void:
+	if _solved or type_of(current()) != "choix":
+		return
+	for b in _choices.get_children():
+		if b.text == answer:
+			button = b
+	if _picked_button and is_instance_valid(_picked_button) and not _picked_button.disabled:
+		_style_answer(_picked_button, "")
+	_picked = answer
+	_picked_button = button
+	if button:
+		_style_answer(button, "choisi")
+	_validate.disabled = false
+	Sons.play("clic")
+
+
+## Choisit une réponse au clavier : touches A, B, C, D… (comme les lettres des réponses).
+func pick_letter(letter: String) -> void:
+	var i := LETTERS.find(letter.to_upper())
+	if i < 0 or i >= _choices.get_child_count():
+		return
+	var b: Button = _choices.get_child(i)
+	if b.disabled:
+		return
+	if type_of(current()) == "plusieurs":
+		toggle(b.text)
+	elif type_of(current()) == "ordre":
+		place(b.text, b)
+	else:
+		pick_answer(b.text, b)
+
+
+## « Valider » : vérifie la réponse choisie (mode « choix ») ou les réponses cochées
+## (mode « plusieurs »).
 func validate() -> bool:
 	var q := current()
-	if q.is_empty() or _solved or type_of(q) != "plusieurs":
+	if q.is_empty() or _solved:
+		return false
+	if type_of(q) == "choix":
+		if _picked == "":
+			return false
+		return choose(_picked, _picked_button)
+	if type_of(q) != "plusieurs":
 		return false
 	var good: Array = q.get("reponses", [])
 	var wrong: Array = _selected.keys().filter(func(a): return not good.has(a))
@@ -765,9 +823,18 @@ func _on_hint() -> void:
 	_feedback.text = "Indice : " + String(current().get("indice", ""))
 
 
-## Entrée = « Question suivante », « Terminer », puis « Continuer » à la fin de la série.
+## Clavier : A, B, C, D… choisit une réponse ; Entrée = « Valider », puis « Question
+## suivante », « Terminer », et « Continuer » à la fin de la série.
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or not UiKit.is_enter(event, get_viewport()):
+	if not is_visible_in_tree():
+		return
+	if event is InputEventKey and event.pressed and not event.echo and _results == null and not _solved:
+		var letter := OS.get_keycode_string(event.keycode)
+		if letter.length() == 1 and LETTERS.contains(letter.to_upper()):
+			get_viewport().set_input_as_handled()
+			pick_letter(letter)
+			return
+	if not UiKit.is_enter(event, get_viewport()):
 		return
 	if _results != null:
 		get_viewport().set_input_as_handled()
@@ -775,6 +842,9 @@ func _input(event: InputEvent) -> void:
 	elif _next != null and _next.visible:
 		get_viewport().set_input_as_handled()
 		_on_next()
+	elif _validate != null and _validate.visible and not _validate.disabled:
+		get_viewport().set_input_as_handled()
+		validate()
 
 
 func _on_next() -> void:

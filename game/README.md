@@ -235,6 +235,16 @@ on copie un bloc dans la liste `questions` et on le modifie :
   Le bouton n'apparaît que si l'appareil a une voix anglaise ; les questions en français ne sont
   jamais lues.
 
+**Répondre** : dans une question à choix, toucher une réponse la **choisit** (elle devient bleue,
+on peut changer d'avis), puis le bouton **« Valider »** la vérifie. Cela évite les erreurs d'un
+doigt qui glisse sur téléphone. Au clavier : touches **A, B, C, D** pour choisir, **Entrée** pour
+valider puis passer à la question suivante.
+
+**Sur téléphone** (`UiKit.fit_screen`, appelé au lancement et quand l'écran tourne) : l'affichage
+est agrandi d'environ 20 % (le jeu est dessiné pour 600 points de haut au lieu de 720), les cases
+de réponse sont plus hautes et le texte plus gros. Tenu en hauteur, le jeu demande de tourner le
+téléphone.
+
 **Les autres modes de question** (champ `type`, en plus des champs ci-dessus) :
 
 - **Plusieurs bonnes réponses** : l'enfant touche toutes les bonnes réponses puis « Valider ».

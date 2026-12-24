@@ -1,6 +1,8 @@
 extends SceneTree
 ## Prend des captures d'écran du prototype (nécessite un affichage, pas --headless) :
-##   godot --path game -s res://tests/screenshots.gd -- <dossier_de_sortie>
+##   godot --path game -s res://tests/screenshots.gd -- <dossier_de_sortie> [telephone]
+## Avec « telephone » : affichage agrandi comme sur un téléphone tenu en largeur
+## (1067 × 600 points, voir UiKit.fit_screen).
 
 var out_dir := "user://captures"
 
@@ -9,6 +11,8 @@ func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		out_dir = args[0]
+	if args.has("telephone"):
+		UiKit.phone = true
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	_run.call_deferred()
 
@@ -22,6 +26,8 @@ func _shot(name: String) -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
+	if UiKit.phone:
+		root.content_scale_size = Vector2i(1067, 600)
 	var gs: Node = root.get_node("GameState")
 	gs.save_path = "user://captures_sauvegarde.json"
 	gs.flags = {}
@@ -104,6 +110,9 @@ func _run() -> void:
 	var simple: Array = quiz.bank["questions"].filter(func(x): return not x.has("type") and not x.has("image"))
 	quiz.questions[0] = simple[0]
 	quiz._show_question()
+	await _shot("4c0_question_anglais_debut")
+	quiz.pick_answer(String(quiz.current()["reponse"]))
+	await _shot("4c1_question_anglais_choisie")
 	quiz.answer_wrong()
 	await _shot("4c_question_anglais")
 	quiz.solve_current()

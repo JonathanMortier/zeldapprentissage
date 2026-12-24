@@ -13,13 +13,65 @@ const WorldScene := preload("res://scenes/world.tscn")
 
 var _layer: CanvasLayer
 var _current: Node
+var _rotate: CanvasLayer   ## « Tourne ton téléphone » (téléphone tenu en hauteur)
 
 
 func _ready() -> void:
 	_layer = CanvasLayer.new()
 	_layer.layer = 10
 	add_child(_layer)
+	_build_rotate_hint()
+	get_tree().root.size_changed.connect(_fit_screen)
+	_fit_screen()
 	_show_title()
+
+
+## Taille de l'affichage selon l'écran ; en hauteur sur un téléphone, on demande de le tourner
+## (tous les écrans du jeu sont pensés en largeur).
+func _fit_screen() -> void:
+	_rotate.visible = UiKit.fit_screen(get_window())
+
+
+func _build_rotate_hint() -> void:
+	_rotate = CanvasLayer.new()
+	_rotate.layer = 200
+	_rotate.visible = false
+	add_child(_rotate)
+	var bg := ColorRect.new()
+	bg.color = UiKit.NIGHT
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_STOP   # le jeu derrière ne reçoit rien
+	_rotate.add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_rotate.add_child(center)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 60)
+	center.add_child(column)
+	var phone := Control.new()
+	phone.custom_minimum_size = Vector2(420, 420)
+	phone.draw.connect(func(): _draw_rotate(phone))
+	column.add_child(phone)
+	var text := UiKit.label("Tourne ton téléphone\npour jouer !", 110, Color.WHITE)
+	text.autowrap_mode = TextServer.AUTOWRAP_OFF
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(text)
+
+
+## Un téléphone couché et une flèche qui tourne.
+func _draw_rotate(c: Control) -> void:
+	var mid := c.size / 2.0
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color("3a4870")
+	box.border_color = Color.WHITE
+	box.set_border_width_all(14)
+	box.set_corner_radius_all(40)
+	c.draw_style_box(box, Rect2(mid - Vector2(190, 105), Vector2(380, 210)))
+	c.draw_circle(mid + Vector2(150, 0), 12, Color.WHITE)
+	c.draw_arc(mid, 200, -PI * 0.95, -PI * 0.55, 24, UiKit.GOLD, 16, true)
+	var tip := mid + Vector2(cos(-PI * 0.55), sin(-PI * 0.55)) * 200
+	c.draw_colored_polygon(PackedVector2Array([tip + Vector2(30, 10), tip + Vector2(-14, -30), tip + Vector2(-20, 26)]), UiKit.GOLD)
 
 
 func _swap(node: Node, on_layer := true) -> void:

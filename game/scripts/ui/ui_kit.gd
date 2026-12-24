@@ -8,6 +8,10 @@ const GOLD := Color("f2c75c")
 const PAPER := Color("fbf8f0")
 const MUTED := Color("5f5f5f")
 
+## Vrai sur un téléphone (écran tactile dont le petit côté fait moins de 560 points) :
+## l'affichage y est agrandi et les réponses sont de plus gros boutons.
+static var phone := false
+
 static var _theme: Theme
 
 
@@ -102,3 +106,26 @@ static func centered_card(root: Control, background: Color, width := 760, scroll
 	else:
 		card.add_child(column)
 	return column
+
+
+## Téléphone ou tablette (navigateur mobile ou application).
+static func is_touch_device() -> bool:
+	return OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")
+
+
+## Adapte la taille de l'affichage à l'écran. Le jeu est dessiné pour 1280 × 720 ; sur un
+## téléphone tenu en largeur, on le dessine pour 600 points de haut au lieu de 720 : tout est
+## environ 20 % plus grand (texte, boutons). Renvoie vrai si l'écran est en hauteur sur un
+## appareil tactile (il faut alors tourner le téléphone).
+static func fit_screen(window: Window) -> bool:
+	var size := Vector2(DisplayServer.window_get_size())
+	if size.x <= 0 or size.y <= 0:
+		return false
+	var dpr := DisplayServer.screen_get_scale()
+	if dpr <= 0.0:
+		dpr = 1.0
+	var touch := is_touch_device()
+	phone = touch and minf(size.x, size.y) / dpr < 560.0
+	var short := 600 if phone else 720
+	window.content_scale_size = Vector2i(roundi(short * 16.0 / 9.0), short)
+	return touch and size.y > size.x
