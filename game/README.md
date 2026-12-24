@@ -58,6 +58,11 @@ une petite zone isométrique, le héros, Plume la chouette-lanterne et une premi
    Plume donne l'aide, les indices et le « Bravo ». La carte prend la hauteur de son contenu
    (`scripts/puzzles/quiz.gd`). Les images SVG sont aussi exportées telles quelles pour dessiner
    le gardien en grand sans flou (filtre d'export `assets/images/*.svg`).
+   **Fin de série** : les étoiles, les étincelles gagnées et l'état du cristal (« 3 questions
+   réussies sur 21 »), puis deux boutons : **« Encore 3 questions »** (nouvelle série chez le même
+   gardien) ou **« Retour sur l'île »** (aussi avec Entrée). Plume ne parle plus après une série
+   ordinaire ; elle ne parle que s'il y a du nouveau : page du Grand Livre, île terminée, chapeau
+   gagné.
 5c. **Pour jouer** : des **étincelles** à ramasser en marchant dessus, des **buissons** à couper en
    les touchant (certains cachent une étincelle), des **chapeaux** à débloquer (5, 12, 20 et
    30 étincelles ; toucher le héros change de chapeau), des papillons, des confettis, et

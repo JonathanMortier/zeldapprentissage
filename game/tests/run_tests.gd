@@ -531,6 +531,7 @@ func test_gardien(gs: Node) -> void:
 	quiz._finish()
 	check(world.overlay == null, "série terminée : retour au jeu")
 	check(gs.sparks() == sparks_before + 2, "chaque étoile donne une étincelle")
+	check(not world.dialogue.is_open() or not world.dialogue._text.text.contains("questions réussies"), "Plume ne commente plus une série ordinaire")
 	var progress: Vector2i = world.bank_progress("maths")
 	check(progress.x == 3 and progress.y >= 9, "3 questions réussies sur toutes celles du gardien")
 	check(is_equal_approx(world.hud.crystal_part("maths"), 3.0 / progress.y), "le cristal du gardien se remplit dans le bandeau du haut")
@@ -555,6 +556,20 @@ func test_gardien(gs: Node) -> void:
 	check(quiz.stars == 3, "trois étoiles quand tout est juste du premier coup")
 	check(gs.has_flag("gardien_fini_maths") and gs.pages.has("page_maths"), "toutes les questions réussies : le gardien confie une page")
 	check(world.props[maths_cell].done, "le cristal du gardien devient doré")
+	# Fin de série : « Encore 3 questions » ou « Retour sur l'île ».
+	while world.dialogue.is_open():
+		world.dialogue._advance()
+	world.open_quiz(maths_cell)
+	quiz = world.overlay
+	for i in 3:
+		quiz.solve_current()
+		quiz._on_next()
+	check(quiz.find_child("encore", true, false) != null and quiz.find_child("retour", true, false) != null, "fin de série : boutons « Encore 3 questions » et « Retour sur l'île »")
+	var first: Control = quiz
+	quiz.continue_series()
+	check(world.overlay != null and world.overlay != first and world.overlay.get_script() == Quiz and world.overlay.questions.size() == 3, "« Encore 3 questions » ouvre une nouvelle série chez le même gardien")
+	check(not world.dialogue.is_open(), "pas de dialogue de Plume entre deux séries")
+	world._close_overlay()
 	# Une série de révision ne redonne pas de page.
 	world.open_quiz(maths_cell)
 	quiz = world.overlay

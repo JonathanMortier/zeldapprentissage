@@ -697,26 +697,38 @@ func open_quiz(cell: Vector2i) -> void:
 	var quiz := Control.new()
 	quiz.set_script(Quiz)
 	ui.add_child(quiz)
+	quiz.offer_more = true
 	quiz.setup(ContentDB.get_questions(bank_id), GameState.level)
 	quiz.finished.connect(_on_quiz_finished.bind(cell))
 	quiz.closed.connect(_close_overlay)
 	overlay = quiz
 
 
+## Fin d'une série chez un gardien. Plume ne parle que s'il y a du nouveau (page du Grand
+## Livre, monde terminé, chapeau gagné) : la progression du cristal est déjà affichée sur
+## l'écran de fin de série. « Encore 3 questions » rouvre aussitôt le même gardien.
 func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 	var earned: int = overlay.stars if overlay and overlay.get_script() == Quiz else 0
+	var again: bool = overlay.again if overlay and overlay.get_script() == Quiz else false
 	_close_overlay()
+	_series_end(bank_id, cell, earned)
+	if again:
+		if dialogue.is_open():
+			# D'abord la nouvelle (page, chapeau…), puis la série suivante.
+			dialogue.finished.connect(open_quiz.bind(cell), CONNECT_ONE_SHOT)
+		else:
+			open_quiz(cell)
+
+
+func _series_end(bank_id: String, cell: Vector2i, earned: int) -> void:
 	var bank := ContentDB.get_questions(bank_id)
 	_refresh_gardien(cell)
 	update_objective()
 	var p := bank_progress(bank_id)
 	var values := {"prenom": GameState.child_name, "gardien": bank.get("gardien", "Le gardien"),
 		"reste": p.y - p.x, "faites": p.x, "total": p.y}
-	if p.x < p.y:
-		_reward_series(earned, _lines("gardien_progres" if p.y - p.x > 1 else "gardien_progres_un", values))
-		return
-	if GameState.has_flag("gardien_fini_" + bank_id):
-		_reward_series(earned, _lines("gardien_revu", values))
+	if p.x < p.y or GameState.has_flag("gardien_fini_" + bank_id):
+		_reward_series(earned, PackedStringArray())
 		return
 	# Toutes les questions de ce gardien sont réussies : il confie une page du
 	# Grand Livre et son cristal s'illumine en doré.
@@ -742,7 +754,7 @@ func _on_quiz_finished(bank_id: String, cell: Vector2i) -> void:
 func _reward_series(earned: int, lines: PackedStringArray) -> void:
 	if earned > 0:
 		award_sparks(earned, lines)
-	else:
+	elif not lines.is_empty():
 		dialogue.show_lines(lines)
 
 

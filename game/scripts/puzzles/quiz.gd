@@ -17,6 +17,7 @@ signal finished(bank_id: String)   ## série terminée (toutes les réponses tro
 signal closed                      ## l'enfant a quitté avant la fin
 
 const SERIES := 3
+const MUTED_TEXT := Color("5f6578")
 const Effects := preload("res://scripts/world/effects.gd")
 const GOOD := Color("2e9e5b")
 const BAD := Color("c0392b")
@@ -37,6 +38,8 @@ var questions: Array = []
 var index := 0
 var hints_used := 0
 var stars := 0                  ## bonnes réponses du premier coup dans cette série
+var offer_more := false         ## gardiens : à la fin, proposer « Encore 3 questions »
+var again := false              ## l'enfant a choisi « Encore 3 questions »
 var _failed := false            ## une erreur a déjà été enregistrée pour cette question
 var _solved := false
 var _started_ms := 0
@@ -885,12 +888,48 @@ func _show_results() -> void:
 		var reward := UiKit.label("+%d étincelle%s" % [stars, "s" if stars > 1 else ""], 26, Color("b8860b"))
 		reward.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_column.add_child(reward)
-	var go := UiKit.button("Continuer", 240)
-	go.add_theme_stylebox_override("normal", UiKit._box(GOOD, 14))
-	go.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	go.pressed.connect(_finish)
-	_column.add_child(go)
+	# Où en est le cristal du gardien (ce que Plume disait avant, ici sans dialogue).
+	if offer_more:
+		var p := crystal_progress()
+		var info := UiKit.label("", 21, MUTED_TEXT)
+		info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if p.x >= p.y:
+			info.text = "Cristal : toutes les questions sont réussies !"
+		else:
+			info.text = "Cristal : %d question%s réussie%s sur %d" % [p.x, "s" if p.x > 1 else "", "s" if p.x > 1 else "", p.y]
+		_column.add_child(info)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 18)
+	_column.add_child(buttons)
+	if offer_more:
+		var more := _action("Encore 3 questions", 280, GOOD)
+		more.name = "encore"
+		more.pressed.connect(continue_series)
+		buttons.add_child(more)
+		var back := _action("Retour sur l'île", 250, Color("1f2c52"))
+		back.name = "retour"
+		back.pressed.connect(_finish)
+		buttons.add_child(back)
+	else:
+		var go := _action("Continuer", 240, GOOD)
+		go.pressed.connect(_finish)
+		buttons.add_child(go)
 	Sons.play("recompense" if stars == questions.size() else "bonne")
+
+
+## « Encore 3 questions » : la série compte (étoiles, cristal), puis une nouvelle série
+## du même gardien s'ouvre.
+func continue_series() -> void:
+	again = true
+	_finish()
+
+
+## Questions réussies / questions à réussir dans cette banque, au niveau de l'enfant.
+func crystal_progress() -> Vector2i:
+	var pool := pool_for(bank.get("questions", []), GameState.level)
+	var done := pool.filter(func(q): return GameState.is_question_solved(key(bank.get("id", ""), q))).size()
+	return Vector2i(done, pool.size())
 
 
 func _finish() -> void:
